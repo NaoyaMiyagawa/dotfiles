@@ -54,6 +54,9 @@
 !/.claude/hooks/dependency-assess-reminder.sh
 !/.claude/hooks/prefer-python3.sh
 !/.claude/hooks/prefer-rg-fd.sh
+!/.claude/hooks/ask-risky-rm.sh
+!/.claude/hooks/ask-risky-rm.test.sh
+!/.claude/hooks/search-and-wait-hooks.test.sh
 !/.claude/themes/
 !/.claude/themes/my-theme.json
 !/.claude/scheduled-tasks/

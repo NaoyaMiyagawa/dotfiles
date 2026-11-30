@@ -1,11 +1,15 @@
 #!/usr/bin/env bash
 # PreToolUse hook on Bash: nudge Claude away from `grep`/`find` for file searching.
-# - Denies standalone `grep PATTERN ...` and `grep -r/-R` (suggests `rg`).
+# - Denies recursive `grep -r/-R` (suggests `rg`). `grep PATTERN file` passes:
+#   on a named file rg gives the same result, so denying it only cost a round
+#   trip (104 of 131 denials in November 2026).
 # - Denies `find ... -name/-type/...` (suggests `fd`).
 # - Allows piped grep/find (e.g. `ps aux | grep foo`, `cmd | find`) since those
 #   are different use cases — filtering existing stdout, not file searching.
 # - Ignores heredoc bodies (prose such as a PR body is not a command) and reads
 #   `x=$(git grep ...)` as the `git` command it is, not as `grep`.
+# - Ignores quoted spans: `docker exec app sh -c 'grep -rn ...'` runs inside a
+#   container that has no rg or fd.
 #
 # Composes with rtk-rewrite.sh: each hook gets its own stdin copy, denials win.
 
@@ -68,7 +72,10 @@ while IFS= read -r pipeline; do
 
   case "$first_cmd" in
     grep | egrep | fgrep | /usr/bin/grep | /bin/grep)
-      deny "Use \`rg\` (ripgrep) instead of \`$first_cmd\` for searching file contents. rg is much faster and respects .gitignore by default. Examples: \`rg pattern\` (recursive from cwd), \`rg pattern path/\`, \`rg -i pattern\` (case-insensitive), \`rg -t py pattern\` (only Python files). NOTE: piped grep like \`cmd | grep foo\` is fine — only standalone grep is blocked by this hook."
+      if ! echo " $rest " | grep -qE -- ' (-[a-zA-Z]*[rR][a-zA-Z]*|--recursive) '; then
+        continue
+      fi
+      deny "Use \`rg\` (ripgrep) instead of \`$first_cmd\` for searching file contents. rg is much faster and respects .gitignore by default. Examples: \`rg pattern\` (recursive from cwd), \`rg pattern path/\`, \`rg -i pattern\` (case-insensitive), \`rg -t py pattern\` (only Python files). NOTE: \`grep pattern file\` and piped grep like \`cmd | grep foo\` are fine — only recursive grep is blocked by this hook."
       ;;
     find | /usr/bin/find)
       # Only deny if it looks like file searching (has -name, -type, etc.).
@@ -78,6 +85,6 @@ while IFS= read -r pipeline; do
       fi
       ;;
   esac
-done < <(printf '%s\n' "$cmd" | sed -E 's/(\&\&|\|\||;|\$\()/\n/g')
+done < <(printf '%s\n' "$cmd" | perl -0pe 's/\x27[^\x27]*\x27|"(\\.|[^"\\])*"/Q/g' | sed -E 's/(\&\&|\|\||;|\$\()/\n/g')
 
 exit 0
