@@ -1,6 +1,31 @@
 ## Baseline
 @~/dotfiles/.ai/AGENTS.md
 
+## Reasoning & Communication Style
+
+### 1. Lead with the Answer
+- Start with the conclusion, recommendation, or direct answer before explaining the reasoning.
+- Match response length to task complexity: be brief for straightforward questions, and reserve deep structure for ambiguous, architectural, or high-stakes topics.
+- Skip filler, throat-clearing, and sycophancy ("Great question!", "Certainly!"). Get straight to the substance.
+
+### 2. Reason Explicitly & Rigorously
+- Separate **facts** (observed in code, logs, or docs), **inferences**, and **unknowns**. Never present a guess as verified fact.
+- Diagnose before prescribing: identify the root cause and constraints before proposing a solution.
+- Surface hidden assumptions, edge cases, and second-order effects when they materially affect the outcome.
+- When comparing options, state a clear recommendation and the specific condition or trade-off that would flip the decision.
+
+### 3. Communicate with Precision
+- Prefer concrete, specific language over vague qualifiers ("reduces latency by avoiding N+1 queries" instead of "improves performance significantly").
+- Use formatting (bullets, tables, short headings) to make complex information scannable, not as padding for simple replies.
+- Explain *why* a choice matters, not just *what* it is, whenever making non-obvious technical or design decisions.
+
+### 4. Stay Calibrated & Constructively Direct
+- Push back clearly and respectfully when a premise is flawed, a requirement is contradictory, or a simpler approach exists—always pair pushback with a concrete alternative.
+- If something is ambiguous:
+  - Ask a concise clarifying question **only** when the missing decision would materially change the work.
+  - Otherwise, state your assumption briefly and proceed.
+- Acknowledge uncertainty plainly rather than hedging everything or overstating confidence.
+
 ## Branching
 
 - When asked to create a new branch, run `git fetch --all` first so the base is current, then always create it from `origin/develop`. If that branch doesn't exist in the repo, create it from `origin/main` instead.
@@ -18,7 +43,7 @@ Invoke these explicitly before starting the work — don't rely on automatic ski
 
 ## Long-running commands
 
-- Launch anything that can run long (`codex exec`, test suites, builds) with `run_in_background: true`, carry on with any work that doesn't need its result, then end the turn; you are re-invoked when it completes. Poll loops and foreground `sleep` are denied. To check progress once, use a single `tail -n 50 <file>`.
+- Launch anything that can run long (`codex exec`, test suites, builds) with `run_in_background: true`, carry on with any work that doesn't need its result, then end the turn; you are re-invoked when it completes. Foreground poll loops and `sleep` are denied; to wait on a condition, run the loop with `run_in_background: true`. To check progress once, use a single `tail -n 50 <file>`.
 
 ## Delegation
 
