@@ -144,7 +144,7 @@ values=$(jq -n --argjson judgement "$judgement" --slurpfile evidence "$evidence_
     "diff-outside-package-files": "Review these files as code; this assessment covers the packages only.",
     "lockfile-host-change": "Confirm the new host is a registry you trust.",
     "lockfile-install-code": "Read the install script of the package before merging.",
-    "lockfile-duplicate-copy": "Check the app still loads one copy, or dedupe the lockfile.",
+    "lockfile-duplicate-copy": "Check the app still loads one copy. If not, dedupe in a separate commit on top of the lockfile Dependabot made.",
     "downgrade": "Confirm the downgrade is intended.",
     "notes-missing": "Read the upstream commits for the range; no release notes were found.",
     "notes-incomplete": "Skim the upstream releases page for the range; the lines left out carried no breaking keyword. Safe if none touches a feature this app uses.",
