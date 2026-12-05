@@ -1,7 +1,7 @@
 DOTPATH    := $(realpath $(dir $(lastword $(MAKEFILE_LIST))))
 CANDIDATES := $(wildcard .??*)
 # Repo-only entries: linking them into ~ would, e.g., point ~/.vscode (VS Code's extensions dir) at this repo.
-EXCLUSIONS := .DS_Store .git .gitignore .gitattributes .ai .vscode
+EXCLUSIONS := .DS_Store .git .gitignore .gitattributes .ai .vscode .gemini
 DOTFILES   := $(filter-out $(EXCLUSIONS), $(CANDIDATES))
 PLISTS     := $(notdir $(wildcard $(DOTPATH)/.config/cmux/*.plist))
 
@@ -26,6 +26,10 @@ launchagents: ## Symlink launchd plists into ~/Library/LaunchAgents and load the
 t3themes: ## Symlink T3 Code's themes folder to .config/t3code/themes (run after T3 Code's first launch)
 	@rmdir $(HOME)/.t3/userdata/themes 2>/dev/null || true
 	@ln -sfnv $(DOTPATH)/.config/t3code/themes $(HOME)/.t3/userdata/themes
+
+gemini: ## Symlink ~/.gemini/config to dotfiles/.gemini/config (keeps auth tokens in ~/.gemini outside git)
+	@mkdir -p $(HOME)/.gemini
+	@ln -sfnv $(DOTPATH)/.gemini/config $(HOME)/.gemini/config
 
 clean: ## Remove the dotfile symlinks from the home directory (keeps this repo)
 	@echo 'Remove dot files in your home directory...'

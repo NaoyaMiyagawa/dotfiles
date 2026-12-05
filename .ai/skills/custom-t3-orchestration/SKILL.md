@@ -1,0 +1,35 @@
+---
+name: custom-t3-orchestration
+description: >-
+  Use when orchestrating multi-thread or multi-model work in T3 Code, spawning
+  worktree sessions per issue or feature, delegating planning, implementation,
+  advisory, or review tasks across Neon, Claude (Opus/Sonnet/Haiku/Fable), and
+  Codex, or running overnight/asynchronous agent supervision.
+---
+
+# T3 Code Multi-Model Orchestration
+
+## Role and Model Routing
+
+| Role | Model / Provider | Responsibilities |
+| --- | --- | --- |
+| **Main-thread orchestrator** | **Neon** (`antigravity` / `gemini-4-neon`) | User-facing communication, intent alignment, concise summaries, issue/thread coordination, and settling finished threads. Do not write implementation code or do heavy repo work here. |
+| **Sub-thread orchestrator** *(needs design, planning, or mockups)* | **Neon** (`antigravity` / `gemini-4-neon`) | Faces the user in the sub-thread, clarifies intent, presents mockup options clearly, and delegates all design, coding, and verification. Conserve Neon quota: do not write code yourself. |
+| **Planner / Designer** | **Claude Opus 5.5** (`claudeAgent` / `claude-opus-5-5`) | Architecture exploration, PR stack planning, and realistic HTML mockups. |
+| **Implementation Workers** | **Claude Opus 5.5 / Sonnet 5.5 / Haiku 5.5** (`claudeAgent`) | Choose model and `effort` by task complexity for best cost-performance. |
+| **Advisor** | **Claude Fable 5.2** (`claudeAgent` / `claude-fable-5-2`) | Design critiques, trade-off checks, and second-opinion advisory passes. |
+| **Reviewer** *(reviews only)* | **Codex** (`codex`, primary, sparingly) / **Claude Opus 5.5** (fallback) | Codex is strictly for reviews, never implementation. Conserve Codex quota for high-risk layers; fall back to Opus 5.5 when quota is tight or an extra pass is needed. |
+| **Direct sub-thread** *(no design or planning needed)* | **Claude Opus 5.5 or Sonnet 5.5** (`claudeAgent`) | Clear bugs, chores, and small fixes skip a Neon sub-orchestrator and start directly on Claude (using Fable 5.2 for advisor and Codex / Opus 5.5 for reviews only when warranted). |
+
+## Orchestration Lifecycle
+
+1. **One issue, one worktree thread:** Launch a dedicated top-level worktree thread (`t3_thread_launch` with `workspaceStrategy: { type: 'worktree', baseRef: 'origin/main', startFromOrigin: true, branch: 'feat/<issue>-<slug>' }`) so mockups and confirmations stay isolated and never get missed.
+2. **Link issues and threads:** Call `link_issue` on both the main orchestrator thread and the spawned thread. Always mention T3 threads by their verbatim `link` (`[Title](t3-thread://...)`).
+3. **Mockup-first for user-facing UI:** Any thread changing non-trivial UI must render realistic HTML mockups (`html_preview` + `html_render`) and pause with `status: needs_confirmation` before writing code.
+4. **Ping-back instead of polling:** Instruct every spawned thread to ping the main orchestrator thread via `t3_thread_send(threadId, mode: 'auto', ...)` on confirmation requests, blockers, milestones, and merges. Never poll running threads or delegates in a loop.
+5. **Coordinate parallel work:**
+   - Avoid launching concurrent threads that edit the same hot files.
+   - Track shared sequential resources (such as decision note numbers) and queue short heads-ups when `main` changes in ways that affect active branches (lint rules, E2E runners, base dependencies).
+6. **Verify, merge, and settle:** Once a PR passes the repo's full local verification suite and needs no further user sign-off, merge with `pull_request_merge` (not `gh` CLI), wait for the thread's turn to finish, and settle it via `t3_thread_organize(action: 'settle')`.
+7. **Overnight / autonomous mode:** When the user asks you to handle questions while they are away, resolve minor or routine engineering calls yourself (logging every call for the summary) and hold critical product, security, or destructive decisions cleanly for their return.
+8. **Track in Obsidian:** Keep the user's Obsidian TaskNotes in sync at spawn, `needs-you`, and `done` (see `custom-obsidian-tasknotes`).

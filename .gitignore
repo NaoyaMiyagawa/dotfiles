@@ -69,6 +69,12 @@
 !/.config
 /.config/zsh/secrets.local.zsh
 
+# .gemini (whitelist tracked config/symlinks only; keep runtime data/tokens ignored)
+!/.gemini/
+/.gemini/**
+!/.gemini/config/
+!/.gemini/config/skills
+
 # vim
 !/.vimrc
 !/.vim
