@@ -170,6 +170,15 @@
       {
         "hooks": [
           {
+            "command": "~/.claude/hooks/normalize-settings-json.sh",
+            "timeout": 10,
+            "type": "command"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
             "command": "[ -n \"$CMUX_SURFACE_ID\" ] && command -v cmux >/dev/null 2>&1 && cmux clear-progress >/dev/null 2>&1 || true",
             "timeout": 10,
             "type": "command"
