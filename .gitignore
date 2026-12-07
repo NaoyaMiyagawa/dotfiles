@@ -74,6 +74,7 @@
 # .gemini (whitelist tracked config/symlinks only; keep runtime data/tokens ignored)
 !/.gemini/
 /.gemini/**
+!/.gemini/GEMINI.md
 !/.gemini/config/
 !/.gemini/config/skills
 

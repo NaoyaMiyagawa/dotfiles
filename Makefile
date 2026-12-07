@@ -27,9 +27,10 @@ t3themes: ## Symlink T3 Code's themes folder to .config/t3code/themes (run after
 	@rmdir $(HOME)/.t3/userdata/themes 2>/dev/null || true
 	@ln -sfnv $(DOTPATH)/.config/t3code/themes $(HOME)/.t3/userdata/themes
 
-gemini: ## Symlink ~/.gemini/config to dotfiles/.gemini/config (keeps auth tokens in ~/.gemini outside git)
+gemini: ## Symlink ~/.gemini/config and GEMINI.md to dotfiles/.gemini (keeps auth tokens outside git)
 	@mkdir -p $(HOME)/.gemini
 	@ln -sfnv $(DOTPATH)/.gemini/config $(HOME)/.gemini/config
+	@ln -sfnv $(DOTPATH)/.gemini/GEMINI.md $(HOME)/.gemini/GEMINI.md
 
 clean: ## Remove the dotfile symlinks from the home directory (keeps this repo)
 	@echo 'Remove dot files in your home directory...'
