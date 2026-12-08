@@ -78,7 +78,7 @@ fssh() {
 }
 
 # ----------------------------------------------------------------------------
-# peco-cdr [Ctrl + U] : fuzzy search of recently visited directories
+# fzf-cdr [Ctrl + U] : fuzzy search of recently visited directories
 # ----------------------------------------------------------------------------
 # load the required shell functions
 autoload -Uz add-zsh-hook
@@ -94,16 +94,16 @@ if [[ -n $(echo ${^fpath}/chpwd_recent_dirs(N)) && -n $(echo ${^fpath}/cdr(N)) ]
     zstyle ':chpwd:*' recent-dirs-max 1000
     zstyle ':chpwd:*' recent-dirs-file "$HOME/.cache/chpwd-recent-dirs"
 fi
-# peco-cdr
-function peco-cdr () {
-    local selected_dir="$(cdr -l | sed 's/^[0-9]\+ \+//' | awk -F" " '{print $2}' | peco --prompt="cdr >" --query "$LBUFFER")"
-    if [ -n "$selected_dir" ]; then
+# fzf-cdr
+function fzf-cdr () {
+    local selected_dir="$(cdr -l | sed 's/^[0-9]\+ \+//' | awk -F" " '{print $2}' | fzf --prompt='cdr > ' --query "$LBUFFER")"
+    if [[ -n "$selected_dir" ]]; then
         BUFFER="cd ${selected_dir}"
         zle accept-line
     fi
 }
-zle -N peco-cdr
-# NOTE: the `bindkey '^U' peco-cdr` lives in .zshrc *after* `bindkey -e`.
+zle -N fzf-cdr
+# NOTE: the `bindkey '^U' fzf-cdr` lives in .zshrc *after* `bindkey -e`.
 # `bindkey -e` re-selects the emacs keymap and resets ^U to kill-whole-line,
 # so binding it here (function.zsh runs earlier) would be clobbered.
 
@@ -121,7 +121,7 @@ function ..() {
     done
     (( ${#parents} )) || return 0  # already at /
     local selected
-    selected="$(print -l -- "${parents[@]}" | peco --prompt='cd ↑ >')"
+    selected="$(print -l -- "${parents[@]}" | fzf --prompt='cd ↑ > ')"
     [[ -n "$selected" ]] && cd -- "$selected"
 }
 

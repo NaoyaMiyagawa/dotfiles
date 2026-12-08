@@ -1,5 +1,7 @@
 ##############################################################################
 # Env
+#
+# Shared non-secret environment variables loaded for both humans and agents.
 ##############################################################################
 
 # ls
@@ -10,8 +12,3 @@ export BAT_THEME="TwoDark"
 export OBSIDIAN_VAULT="$HOME/Documents/Obsidian/main"
 # git-branch-sweep: protect my worktree-home branches from being swept
 export GIT_BRANCH_SWEEP_PROTECT='local/*'
-
-if [[ "$OSTYPE" == darwin* ]]; then
-    export LDFLAGS="-L/opt/homebrew/opt/php@8.3/lib -L/opt/homebrew/opt/icu4c/lib"
-    export CPPFLAGS="-I/opt/homebrew/opt/php@8.3/include -I/opt/homebrew/opt/icu4c/include"
-fi

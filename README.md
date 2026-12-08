@@ -1,85 +1,53 @@
 # dotfiles
 
+macOS dotfiles designed for an **AI-agent-first** workflow: AI coding agents (Claude Code, Codex, Antigravity/Gemini) run in a plain, non-blocking shell with zero aliases or plugins, while interactive human terminals get a lean zsh setup (`fzf`, `starship`, Homebrew autosuggestions/syntax-highlighting).
+
 ## Repo layout
 
 | Path | What it holds |
-|------|---------------|
-| `.ai/AGENTS.md` | Global rules for coding agents (Claude Code and Codex) |
-| `.ai/skills/` | Agent skills. `~/.claude/skills` and `~/.codex/skills` symlink here. `custom-*` are maintained in this repo; the other entries are symlinks to third-party skills, so don't edit them here |
-| `.claude/` | `~/.claude` symlinks here. Gitignored except for files that are added on purpose (`settings.json`, `scheduled-tasks/`) |
-| `.claude/scheduled-tasks/<name>/` | Scheduled agent tasks: `SKILL.md` plus helper `scripts/` |
-| `.config/` | App configs (git, cmux, …) |
-| `.config/t3code/themes/` | T3 Code custom theme. `make t3themes` symlinks `~/.t3/userdata/themes` here |
-| `Brewfile` | Homebrew packages |
-| `Makefile` | `make install` / `make list` |
+| --- | --- |
+| `.ai/AGENTS.md` | Single source of truth for global agent rules (loaded by Claude Code, Codex, and Antigravity/Gemini) |
+| `.ai/skills/` | Shared agent skills (`custom-*` are tracked here; third-party skills are untracked symlinks) |
+| `.ai/agents/`, `.ai/commands/`, `.ai/docs/` | Shared subagent definitions, custom commands, and agent reference docs |
+| `.claude/` | Claude Code config (`CLAUDE.md`, `settings.json`, `hooks/`, `scheduled-tasks/`, `themes/`) |
+| `.gemini/` | Antigravity/Gemini config (`GEMINI.md`, `config/skills`) |
+| `.config/zsh/` | Split zsh config (`path.zsh`, `env.zsh`, `alias.zsh`, `function.zsh`, `prompt_theme.zsh`) |
+| `.config/git/` | Global git config (`config`, `ignore`, `conf.d/alias.conf`, `conf.d/delta.conf`) |
+| `.config/` | App configs (`cmux`, `zed`, `karabiner`, `lazygit`, `starship.toml`, `t3code/themes`, `phpantom_lsp`) |
+| `bin/` | Helper scripts referenced by hooks and launchd agents (`ccstatusline-rounded`, `cmux-pr-titles`) |
+| `Brewfile` | Curated Homebrew formulae and casks (`make brew`) |
+| `Makefile` | Symlink deployment and setup targets |
 
-## How to install
+## Shell architecture (Human vs. Agent)
 
-```bash
-# deploy dotfiles
-cd ~
-git clone https://github.com/NaoyaMiyagawa/dotfiles.git
-cd ~/dotfiles; make install; cd ~
-zsh
-```
+- **`.zshenv`** (every shell): detects whether the shell is human (`_dotfiles_is_human`: interactive + TTY + no agent env markers like `CLAUDECODE`, `AI_AGENT`, `CODEX_*`, `ANTIGRAVITY_AGENT`, `CI`). Loads shared `PATH` (`path.zsh`) and non-secret env (`env.zsh`). Sets `EDITOR=true`, `GIT_EDITOR=true`, `PAGER=cat`, `GIT_PAGER=cat` for agents and non-TTY shells.
+- **`.zshrc`** (interactive shells): returns immediately if `! _dotfiles_is_human`. Human terminals load `function.zsh`, `alias.zsh`, `fzf --zsh` (`Ctrl+R`/`Ctrl+T`/`Alt+C`), `fzf-cdr` (`Ctrl+U`), `direnv`, Homebrew `zsh-autosuggestions` & `zsh-syntax-highlighting`, and `starship`.
 
-#### for Linux
-The following utilities are required.
+## Setup on a new Mac
 
 ```bash
-# Redhel
-yum install -y \
-    git zip unzip tar make python3 zsh file gcc vim-enhanced
-
-# Debian
-apt-get update && apt-get install -y \
-    git zip unzip tar make python3 zsh file gcc vim
-```
-
-```
-# (optional) apply Japanese Launguage Pack
-yum install -y glibc-langpack-ja
-```
-
-#### Error Reference
-
-If you encounter this error while using zsh on amazonlinux, try it again on bash.
-```
-x x86_64 builds for amazonlinux are not yet available for Starship
-
-> If you would like to see a build for your configuration,
-> please create an issue requesting a build for x86_64-amazonlinux:
-> https://github.com/starship/starship/issues/new/
-```
-
-## How to see the list of dotfiles
-
-```bash
+git clone https://github.com/NaoyaMiyagawa/dotfiles.git ~/dotfiles
 cd ~/dotfiles
-make list
+make install        # Symlink dotfiles into ~
+make brew           # Install CLI tools, zsh plugins, and Laravel Herd from Brewfile
+make gemini         # Symlink ~/.gemini/config and GEMINI.md (keeps auth outside git)
+make t3themes       # Symlink T3 Code themes (run after T3 Code's first launch)
+make launchagents   # Symlink and load cmux launchd plists
 ```
 
-## How to test the result of applied dotfiles
+Other `Makefile` targets:
+- `make list`: show entries managed by `make install`
+- `make clean`: remove deployed symlinks from `~` (keeps this repo)
+- `make help`: list all targets
 
-```bash
-# run plain amazonlinux2 docker container
-docker run -it --rm amazonlinux:2 /bin/bash
+## Machine-local untracked files
 
-----
+This repo is public. Keep employer names, work emails, and secrets in untracked local files:
 
-# install necessary utilities to run installer of dotfiles
-yum install -y git unzip tar make python3 zsh file gcc vim-enhanced
-# (optional) apply Japanese Launguage Pack
-yum install -y glibc-langpack-ja
-
-# change shell to zsh
-zsh
-
-# deploy dotfiles
-cd ~
-git clone https://github.com/NaoyaMiyagawa/dotfiles.git
-cd ~/dotfiles; make install; cd ~
-
-# reload zsh
-source ~/.zshrc
-```
+| File | Purpose |
+| --- | --- |
+| `.config/git/conf.d/work.conf` | Work `[user]` identity, included automatically for repos under `~/dev/work/` |
+| `.config/zsh/secrets.local.zsh` | CLI tokens needed by both humans and agent CLIs (e.g., Jira, Sentry) |
+| `.config/zsh/secrets.human.local.zsh` | Optional human-only secrets (never sourced in agent shells) |
+| `.claude/settings.local.json` | Machine- or work-specific Claude Code overrides |
+| `.claude/scheduled-tasks/*/local.md` | Private repo/org lists referenced by tracked scheduled task skills |

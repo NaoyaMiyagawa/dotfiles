@@ -1,3 +1,7 @@
+## Baseline
+
+Follow the shared global agent rules in `~/dotfiles/.ai/AGENTS.md` (planning, core principles, plain writing, GitHub link formatting, and CLI tool preferences) in addition to the Antigravity-specific rules below.
+
 ## Efficient Code Reading & Editing (Hybrid: CLI Batching + Native Tools)
 
 - **Reading**:

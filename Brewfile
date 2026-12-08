@@ -12,8 +12,7 @@
 # --- Search / navigation ---
 brew "ripgrep"   # rg  — fast grep replacement
 brew "fd"        # fast find replacement
-brew "fzf"       # fuzzy finder (used by fuzzy-cd, fbr, fbrm, fshow, fssh)
-brew "peco"      # fuzzy finder (used by peco-cdr and the `de` alias)
+brew "fzf"       # fuzzy finder (used by Ctrl-R, fzf-cdr, fuzzy-cd, fbr, fbrm, fshow, fssh, de)
 brew "ast-grep"  # sg  — structural (AST) code search & rewrite
 
 # --- Files / text ---
@@ -24,9 +23,11 @@ brew "jq"        # JSON processor
 brew "yq"        # YAML/JSON/TOML processor
 
 # --- Shell / terminal ---
-brew "starship"  # prompt (eval'd in prompt_theme.zsh)
-brew "direnv"    # per-directory env (hooked in path.zsh)
-brew "tmux"      # terminal multiplexer
+brew "starship"                 # prompt (eval'd in prompt_theme.zsh)
+brew "zsh-autosuggestions"      # inline history suggestions (human-only .zshrc)
+brew "zsh-syntax-highlighting"  # command syntax highlighting (human-only .zshrc)
+brew "direnv"                   # per-directory env (human-only .zshrc)
+brew "tmux"                     # terminal multiplexer
 
 # --- Git / dev workflow ---
 brew "gh"        # GitHub CLI
@@ -41,6 +42,5 @@ brew "jira-cli"  # jira — Jira from the terminal
 brew "rtk"       # Rust Token Killer — token-optimizing CLI proxy
 brew "ffmpeg"    # agent-browser `record` encodes flow videos with it
 
-# --- Infra ---
-tap "hashicorp/tap"
-brew "hashicorp/tap/terraform"
+# --- PHP ---
+cask "herd"      # Laravel Herd (per-directory PHP shim for humans + agents)

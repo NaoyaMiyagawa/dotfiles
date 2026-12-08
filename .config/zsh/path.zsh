@@ -1,8 +1,9 @@
 ##############################################################################
 # Path
+#
+# Loaded once via .zshenv so humans and AI agents see the exact same PATH.
 ##############################################################################
 
-### paths ###
 typeset -gU PATH path
 typeset -gU FPATH fpath
 
@@ -19,13 +20,29 @@ fpath=("$HOME/.local/share/zsh/site-functions"(N-/) $fpath)
 # brew shellenv MUST run before the custom path arrays below: recent Homebrew
 # versions invoke /usr/libexec/path_helper, which rebuilds PATH and silently
 # drops any custom entries added before it.
-if [[ "$OSTYPE" == darwin* ]]; then
+if [[ "$OSTYPE" == darwin* ]] && [[ -x /opt/homebrew/bin/brew ]]; then
     eval "$(/opt/homebrew/bin/brew shellenv)"
+fi
+
+# Laravel Herd (full app) INI scan dirs — dynamically exported for every
+# installed PHP version so both humans and agents get the same extensions.
+if [[ -d "$HOME/Library/Application Support/Herd/config/php" ]]; then
+    for _herd_php_dir in "$HOME/Library/Application Support/Herd/config/php"/*(N/); do
+        _herd_ver="${_herd_php_dir:t}"
+        export "HERD_PHP_${_herd_ver}_INI_SCAN_DIR=$_herd_php_dir"
+    done
+    unset _herd_php_dir _herd_ver
+elif [[ -d "$HOME/.config/herd-lite/bin" ]]; then
+    # Fallback until full Herd is initialized.
+    export PHP_INI_SCAN_DIR="$HOME/.config/herd-lite/bin${PHP_INI_SCAN_DIR:+:$PHP_INI_SCAN_DIR}"
 fi
 
 # Custom entries first, whatever brew shellenv/the environment provided next,
 # system dirs last as a fallback (typeset -U dedupes, keeping first occurrence).
 path=(
+    # Laravel Herd (per-directory PHP shim for humans + agents; herd-lite fallback)
+    "$HOME/Library/Application Support/Herd/bin"(N-/)
+    "$HOME/.config/herd-lite/bin"(N-/)
     # asdf
     "$ASDF_DATA_DIR/shims"(N-/)
     # composer
@@ -33,8 +50,6 @@ path=(
     # yarn
     "$HOME/.yarn/bin"(N-/)
     "$HOME/.config/yarn/global/node_modules/.bin"(N-/)
-    "/opt/homebrew/opt/icu4c/bin"(N-/)
-    "/opt/homebrew/opt/icu4c/sbin"(N-/)
     # cargo
     "$HOME/.cargo/bin"(N-/)
     # console-ninja
@@ -55,8 +70,3 @@ path=(
     '/bin'(N-/)
     '/sbin'(N-/)
 )
-
-# direnv
-if [[ -o interactive ]] && type direnv >/dev/null 2>&1; then
-    eval "$(direnv hook zsh)"
-fi

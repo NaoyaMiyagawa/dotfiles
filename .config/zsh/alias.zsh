@@ -29,12 +29,26 @@ alias cdg='cd-gitroot'
 alias pwdc='pwd | tr -d "\n" | pbcopy'
 
 # ----------------------------------------------------------------------------
-# Git
+# Git (human-only; replaces the subset of OMZ git aliases actually used)
 # ----------------------------------------------------------------------------
 alias gs='git switch'
 alias gsm='git switch master'
 alias grs='git restore'
 alias gop='git open'
+alias gst='git status'
+alias ga='git add'
+alias gaa='git add --all'
+alias gb='git branch'
+alias gc='git commit --verbose'
+alias gcmsg='git commit --message'
+alias gco='git checkout'
+alias gd='git diff'
+alias gds='git diff --staged'
+alias gf='git fetch'
+alias gl='git pull'
+alias gp='git push'
+alias gsta='git stash push'
+alias gstp='git stash pop'
 # lazygit
 alias lg='lazygit'
 # git town
@@ -76,7 +90,7 @@ fi
 # docker
 # ----------------------------------------------------------------------------
 alias d='docker'
-alias de='docker exec -it $(docker ps | peco | cut -d " " -f 1) /bin/bash' # enter a docker container
+alias de='docker exec -it $(docker ps | fzf | cut -d " " -f 1) /bin/bash' # enter a docker container
 alias dc='docker compose'
 
 # ----------------------------------------------------------------------------
@@ -90,10 +104,6 @@ alias sail='[ -f sail ] && sh sail || sh vendor/bin/sail'
 # ----------------------------------------------------------------------------
 # Others
 # ----------------------------------------------------------------------------
-
-# terraform
-alias tf='terraform'
-alias tfp='terraform plan'
 
 # fzf
 alias fzf='fzf --reverse'

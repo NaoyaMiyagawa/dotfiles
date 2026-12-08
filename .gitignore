@@ -70,6 +70,7 @@
 # .config
 !/.config
 /.config/zsh/secrets.local.zsh
+/.config/zsh/secrets.human.local.zsh
 
 # .gemini (whitelist tracked config/symlinks only; keep runtime data/tokens ignored)
 !/.gemini/

@@ -15,7 +15,7 @@
   "enabledPlugins": {
     "codex@openai-codex": true,
     "crit@crit": true,
-    "figma@claude-plugins-official": true,
+    "figma@claude-plugins-official": false,
     "frontend-design@claude-plugins-official": false,
     "mattpocock-skills@claude-plugins-official": true,
     "obsidian@obsidian-skills": true,
@@ -298,7 +298,6 @@
       "Bash(gh api repos/:owner/:repo/pulls/$(gh pr view --json number --jq .number)/comments:*)",
       "Bash(gh auth status*)",
       "Bash(gh pr *)",
-      "Bash(gh pr merge *)",
       "Bash(git *)",
       "Bash(grep *)",
       "Bash(head *)",
@@ -342,7 +341,6 @@
       "Edit(~/Documents/Obsidian/main/**)",
       "Grep(**)",
       "Read(**)",
-      "Read(~/.claude/*)",
       "Read(~/.zshrc)",
       "Read(~/dotfiles/.ai/skills/**)",
       "TodoWrite(**)"
@@ -391,8 +389,6 @@
       "Bash(*secrets.local.zsh*)",
       "Bash(git clone:*)",
       "Bash(rtk *git clone *)",
-      "Bash(rtk *vendor/bin/phpstan *)",
-      "Bash(vendor/bin/phpstan *)",
       "Read(~/.aws/**)",
       "Read(~/.codex/auth.json)",
       "Read(~/.config/zsh/secrets.local.zsh)",
