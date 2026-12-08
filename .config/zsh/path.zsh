@@ -17,11 +17,17 @@ export PNPM_HOME="${PNPM_HOME:-$HOME/.local/share/pnpm}"
 # compinit runs in .zshrc.
 fpath=("$HOME/.local/share/zsh/site-functions"(N-/) $fpath)
 
-# brew shellenv MUST run before the custom path arrays below: recent Homebrew
-# versions invoke /usr/libexec/path_helper, which rebuilds PATH and silently
-# drops any custom entries added before it.
-if [[ "$OSTYPE" == darwin* ]] && [[ -x /opt/homebrew/bin/brew ]]; then
-    eval "$(/opt/homebrew/bin/brew shellenv)"
+# Static Apple Silicon Homebrew env (avoids ~22ms `brew shellenv` subprocess
+# on every cold shell; re-verify with `/opt/homebrew/bin/brew shellenv` if
+# Homebrew ever changes its exported vars).
+if [[ "$OSTYPE" == darwin* ]] && [[ -d /opt/homebrew ]]; then
+    export HOMEBREW_PREFIX="/opt/homebrew"
+    export HOMEBREW_CELLAR="/opt/homebrew/Cellar"
+    export HOMEBREW_REPOSITORY="/opt/homebrew"
+    fpath=("/opt/homebrew/share/zsh/site-functions"(N-/) $fpath)
+    path=("/opt/homebrew/bin"(N-/) "/opt/homebrew/sbin"(N-/) $path)
+    [[ -n "${MANPATH:-}" ]] && export MANPATH=":${MANPATH#:}"
+    export INFOPATH="/opt/homebrew/share/info:${INFOPATH:-}"
 fi
 
 # Laravel Herd (full app) INI scan dirs — dynamically exported for every
