@@ -46,4 +46,4 @@ On top-tier models (Opus/Fable), act as orchestrator: plan, decide, review, synt
 - **Prose over scaffolding**: Match depth to stakes. Prefer connected prose for reasoning; use bullets or tables only for parallel items, steps, or comparisons. Skip boilerplate "caveats/edge cases" tails—only raise failure modes or second-order effects that would change the decision.
 - **Resolve ambiguity by reversibility**: Ask a concise question for missing references or hard-to-reverse forks; for reversible details, state your assumption briefly and proceed.
 
-@RTK.md
+@~/.claude/RTK.md

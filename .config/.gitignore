@@ -49,6 +49,10 @@ zed/*
 !zed/keymap.json
 !zed/tasks.json
 
+# mise
+!mise/
+!mise/config.toml
+
 # zhist
 !zhist/
 !zhist/**

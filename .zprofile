@@ -1,10 +1,13 @@
 ##############################################################################
 # .zprofile
 #
-# Runs for login shells (human terminals and some task runners).
-# Keep human-only interactive hooks out of here; .zshrc handles them behind
-# the _dotfiles_is_human guard.
+# Runs for login shells AFTER macOS /etc/zprofile (which invokes path_helper
+# and reorders /usr/bin ahead of /opt/homebrew/bin). Re-source path.zsh here
+# so Herd, mise, and Homebrew always beat /usr/bin in login shells too.
 ##############################################################################
+
+: "${DOTFILES_PATH:=$HOME/dotfiles}"
+source "$DOTFILES_PATH/.config/zsh/path.zsh"
 
 # Added by OrbStack: command-line tools and integration
 if _dotfiles_is_human; then

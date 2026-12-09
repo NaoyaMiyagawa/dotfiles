@@ -45,6 +45,7 @@ export PSQL_HISTORY="$XDG_STATE_HOME/psql_history"
 # ----------------------------------------------------------------------------
 if _dotfiles_is_human; then
     export EDITOR=vim
+    unset VISUAL GIT_EDITOR PAGER GIT_PAGER
 else
     export EDITOR=true
     export VISUAL=true
@@ -54,15 +55,14 @@ else
 fi
 
 # ----------------------------------------------------------------------------
-# Shared PATH & environment (loaded once per process tree)
+# Shared PATH & environment
 # ----------------------------------------------------------------------------
+# Always source path.zsh and env.zsh (no exported guard): path.zsh is pure
+# static array ops (<2ms), typeset -U dedupes idempotently, and fpath is not
+# exported so nested shells (exec zsh) must rebuild it.
 : "${DOTFILES_PATH:=$HOME/dotfiles}"
-
-if [[ -z "${DOTFILES_ZSH_PATH_BOOTSTRAPPED:-}" ]]; then
-    export DOTFILES_ZSH_PATH_BOOTSTRAPPED=1
-    source "$DOTFILES_PATH/.config/zsh/path.zsh"
-    source "$DOTFILES_PATH/.config/zsh/env.zsh"
-fi
+source "$DOTFILES_PATH/.config/zsh/path.zsh"
+source "$DOTFILES_PATH/.config/zsh/env.zsh"
 
 # Load machine-local CLI tokens (shared with agent CLIs like jira/sentry/gh).
 # Put human-only secrets that agents should never see in secrets.human.local.zsh.
