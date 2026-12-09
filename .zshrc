@@ -119,22 +119,26 @@ autoload -Uz compinit
 # ----------------------------------------------------------------------------
 # Interactive tooling (lean human zsh, no plugin manager)
 # ----------------------------------------------------------------------------
-# fzf: clean top-down rounded UI with standout blue active-row highlight
+# fzf: borderless Tokyo-Night / twilight-blue styling matching zhist
 export FZF_DEFAULT_OPTS="\
 --height=45% \
 --layout=reverse \
---border=rounded \
+--border=none \
 --margin=0,1 \
---padding=0,1 \
+--padding=0 \
 --info=inline-right \
---pointer='▶' \
+--pointer='▎' \
 --marker='✓' \
---color=bg+:#1d4ed8,fg+:#ffffff,hl:#93c5fd,hl+:#fde047,pointer:#60a5fa,prompt:#60a5fa,border:#3b82f6,info:#94a3b8"
+--color=bg+:#283457,fg:#c0caf5,fg+:#ffffff,hl:#e0af68,hl+:#ffcf70,pointer:#7aa2f7,prompt:#7aa2f7,gutter:-1,separator:#2f3549,info:#565f89"
 
-# fzf: Ctrl-T file search, Alt-C cd (Ctrl-R is bound below to fzf-history-buckets)
+# fzf: Ctrl-T file search, Alt-C cd (zhist below owns Ctrl-R)
 if command -v fzf >/dev/null 2>&1; then
     source <(fzf --zsh)
-    bindkey '^R' fzf-history-buckets
+fi
+
+# zhist (babarot/zsh-history): Ctrl-R history search with date separators & repo/worktree scopes
+if command -v zhist >/dev/null 2>&1; then
+    eval "$(zhist init zsh)"
 fi
 
 # mise: direct PATH activation in interactive shells (agents use mise/shims from path.zsh)

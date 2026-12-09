@@ -78,55 +78,6 @@ fssh() {
 }
 
 # ----------------------------------------------------------------------------
-# fzf-history-buckets [Ctrl + R] : fuzzy history search with recency buckets
-# ----------------------------------------------------------------------------
-# Labels each unique command as Today / Past 3d / Past week / Older using
-# extended_history epoch timestamps, while limiting fuzzy matching to the
-# command column (--nth=2..) so bucket labels never pollute search.
-function fzf-history-buckets() {
-    local today_start three_days week_ago selected
-    today_start=$(date -j -f "%Y-%m-%d %H:%M:%S" "$(date +%Y-%m-%d) 00:00:00" +%s)
-    three_days=$(( today_start - 3 * 86400 ))
-    week_ago=$(( today_start - 7 * 86400 ))
-
-    selected=$(
-        fc -rt '%s' -l 1 | awk \
-            -v today="$today_start" \
-            -v d3="$three_days" \
-            -v d7="$week_ago" '
-            {
-                ts = $2 + 0
-                sub(/^[[:space:]]*[0-9]+[[:space:]]+[0-9]+[[:space:]]+/, "")
-                if ($0 == "" || seen[$0]++) next
-                if (ts >= today)   { c = "\033[38;5;75m";  b = "Today    " }
-                else if (ts >= d3) { c = "\033[38;5;116m"; b = "Past 3d  " }
-                else if (ts >= d7) { c = "\033[38;5;246m"; b = "Past week" }
-                else               { c = "\033[38;5;240m"; b = "Older    " }
-                printf "%s%s\033[0m │ %s\n", c, b, $0
-            }' | fzf \
-            --ansi \
-            --no-sort \
-            --delimiter='│' \
-            --nth=2.. \
-            --tiebreak=index \
-            --prompt='history > ' \
-            --query="$LBUFFER" \
-            --preview='echo {2..}' \
-            --preview-window=up:3:hidden:wrap \
-            --bind='?:toggle-preview'
-    )
-
-    if [[ -n "$selected" ]]; then
-        # Strip the leading "<bucket> │ " prefix and unescape literal \n from fc.
-        selected="${selected#*│ }"
-        BUFFER="${selected//\\n/$'\n'}"
-        CURSOR=${#BUFFER}
-    fi
-    zle reset-prompt
-}
-zle -N fzf-history-buckets
-
-# ----------------------------------------------------------------------------
 # fzf-cdr [Ctrl + U] : fuzzy search of recently visited directories
 # ----------------------------------------------------------------------------
 # load the required shell functions

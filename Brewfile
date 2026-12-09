@@ -28,6 +28,8 @@ brew "zsh-autosuggestions"      # inline history suggestions (human-only .zshrc)
 brew "zsh-syntax-highlighting"  # command syntax highlighting (human-only .zshrc)
 brew "direnv"                   # per-directory env (human-only .zshrc)
 brew "mise"                     # runtime version manager (Node, etc.)
+tap "babarot/tap"
+brew "babarot/tap/zhist"        # Ctrl-R zsh history TUI with date separators & repo scopes
 
 # --- Git / dev workflow ---
 brew "gh"        # GitHub CLI
