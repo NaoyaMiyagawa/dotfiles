@@ -16,11 +16,6 @@ karabiner/*
 !karabiner/assets
 !karabiner/assets/**
 
-# iterm2
-!iterm2/
-iterm2/*
-!iterm2/com.googlecode.iterm2.plist
-
 # lazygit
 !lazygit/
 !lazygit/**
@@ -30,10 +25,6 @@ iterm2/*
 !git/**
 # work identity holds an employer email address — keep it out of this public repo
 git/conf.d/work.conf
-
-# tmux
-!tmux/
-!tmux/**
 
 # cmux
 !cmux/
@@ -62,6 +53,7 @@ zed/*
 !zsh/
 !zsh/**
 zsh/secrets.local.zsh
+zsh/secrets.human.local.zsh
 
 # t3code (custom theme only; ~/.t3/userdata/themes symlinks to t3code/themes)
 !t3code/

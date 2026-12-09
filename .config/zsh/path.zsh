@@ -7,9 +7,6 @@
 typeset -gU PATH path
 typeset -gU FPATH fpath
 
-# asdf (0.16+) uses a binary; keep data dir explicit for shim path.
-export ASDF_DATA_DIR="${ASDF_DATA_DIR:-$HOME/.asdf}"
-
 # pnpm <11 put global bins directly in $PNPM_HOME; pnpm 11 uses $PNPM_HOME/bin.
 export PNPM_HOME="${PNPM_HOME:-$HOME/.local/share/pnpm}"
 
@@ -49,8 +46,8 @@ path=(
     # Laravel Herd (per-directory PHP shim for humans + agents; herd-lite fallback)
     "$HOME/Library/Application Support/Herd/bin"(N-/)
     "$HOME/.config/herd-lite/bin"(N-/)
-    # asdf
-    "$ASDF_DATA_DIR/shims"(N-/)
+    # mise shims (non-interactive / agent shells; human shells activate mise directly)
+    "$HOME/.local/share/mise/shims"(N-/)
     # composer
     "$HOME/.composer/vendor/bin"(N-/)
     # yarn

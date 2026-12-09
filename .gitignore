@@ -82,13 +82,3 @@
 !/.gemini/GEMINI.md
 !/.gemini/config/
 !/.gemini/config/skills
-
-# vim
-!/.vimrc
-!/.vim
-/.vim/**
-!/.vim/colors
-!/.vim/colors/*
-
-# linter
-!/.stylelintrc.js

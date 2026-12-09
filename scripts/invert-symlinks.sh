@@ -135,7 +135,7 @@ print "  OK"
 # Step 2: Invert .config, .claude, and .codex
 # ----------------------------------------------------------------------------
 print "==> Step 2: Inverting whole-directory symlinks..."
-invert_dir ".config" .gitignore cmux git iterm2 karabiner lazygit phpantom_lsp starship.toml t3code tmux vscode zed zsh
+invert_dir ".config" .gitignore cmux git karabiner lazygit phpantom_lsp starship.toml t3code vscode zed zsh
 invert_dir ".claude" CLAUDE.md settings.json hooks scheduled-tasks themes
 invert_dir ".codex"
 

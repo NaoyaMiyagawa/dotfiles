@@ -4,8 +4,8 @@ PLISTS  := $(notdir $(wildcard $(DOTPATH)/.config/cmux/*.plist))
 # Explicit symlink manifest: ~/.config, ~/.claude, and ~/.codex stay real
 # directories so runtime data (auth.json, sqlite DBs, caches) never lives
 # inside this public repo. Only tracked leaf dirs and config files are linked.
-HOME_LINKS      := .zshenv .zprofile .zshrc .vimrc .vim .stylelintrc.js
-CONFIG_LINKS    := cmux git iterm2 karabiner lazygit phpantom_lsp starship.toml tmux zed zsh
+HOME_LINKS      := .zshenv .zprofile .zshrc
+CONFIG_LINKS    := cmux git karabiner lazygit phpantom_lsp starship.toml zed zsh
 CLAUDE_LINKS    := CLAUDE.md settings.json hooks scheduled-tasks themes
 CLAUDE_AI_LINKS := agents commands skills
 CODEX_AI_LINKS  := commands skills

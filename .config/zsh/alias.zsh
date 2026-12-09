@@ -105,12 +105,6 @@ alias sail='[ -f sail ] && sh sail || sh vendor/bin/sail'
 # Others
 # ----------------------------------------------------------------------------
 
-# fzf
-alias fzf='fzf --reverse'
-
-# tmux
-alias tm='tmux'
-
 # vscode
 alias c.='code .'
 

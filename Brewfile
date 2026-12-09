@@ -27,7 +27,7 @@ brew "starship"                 # prompt (eval'd in prompt_theme.zsh)
 brew "zsh-autosuggestions"      # inline history suggestions (human-only .zshrc)
 brew "zsh-syntax-highlighting"  # command syntax highlighting (human-only .zshrc)
 brew "direnv"                   # per-directory env (human-only .zshrc)
-brew "tmux"                     # terminal multiplexer
+brew "mise"                     # runtime version manager (Node, etc.)
 
 # --- Git / dev workflow ---
 brew "gh"        # GitHub CLI

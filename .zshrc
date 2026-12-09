@@ -119,9 +119,34 @@ autoload -Uz compinit
 # ----------------------------------------------------------------------------
 # Interactive tooling (lean human zsh, no plugin manager)
 # ----------------------------------------------------------------------------
+# fzf: clean top-down rounded UI with clear active-row highlight (replaces peco look)
+export FZF_DEFAULT_OPTS="\
+--height=45% \
+--layout=reverse \
+--border=rounded \
+--margin=0,1 \
+--padding=0,1 \
+--info=inline-right \
+--pointer='▶' \
+--marker='✓' \
+--color=bg+:#2b3240,fg+:#ffffff,hl:#e5c07b,hl+:#ffd580,pointer:#61afef,prompt:#61afef,border:#4b5263,info:#7f848e"
+
+# Ctrl-R history search: hide leading history numbers, wrap long commands in preview (?)
+export FZF_CTRL_R_OPTS="\
+--prompt='history > ' \
+--with-nth=2.. \
+--preview='echo {}' \
+--preview-window=up:3:hidden:wrap \
+--bind='?:toggle-preview'"
+
 # fzf: Ctrl-R fuzzy history search, Ctrl-T file search, Alt-C cd
 if command -v fzf >/dev/null 2>&1; then
     source <(fzf --zsh)
+fi
+
+# mise: direct PATH activation in interactive shells (agents use mise/shims from path.zsh)
+if command -v mise >/dev/null 2>&1; then
+    eval "$(mise activate zsh)"
 fi
 
 # direnv (human interactive shells only)
