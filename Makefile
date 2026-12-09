@@ -1,18 +1,17 @@
 DOTPATH := $(realpath $(dir $(lastword $(MAKEFILE_LIST))))
-PLISTS  := $(notdir $(wildcard $(DOTPATH)/.config/cmux/*.plist))
 
-# Explicit symlink manifest: ~/.config, ~/.claude, and ~/.codex stay real
-# directories so runtime data (auth.json, sqlite DBs, caches) never lives
+# Explicit symlink manifest: ~/.config, ~/.claude, ~/.codex, and ~/.gemini stay
+# real directories so runtime data (auth.json, sqlite DBs, caches) never lives
 # inside this public repo. Only tracked leaf dirs and config files are linked.
 HOME_LINKS      := .zshenv .zprofile .zshrc
-CONFIG_LINKS    := cmux git karabiner lazygit phpantom_lsp starship.toml zed zhist zsh
+CONFIG_LINKS    := cmux git karabiner mise phpantom_lsp starship.toml zed zhist zsh
 CLAUDE_LINKS    := CLAUDE.md settings.json hooks scheduled-tasks themes
 CLAUDE_AI_LINKS := agents commands skills
 CODEX_AI_LINKS  := commands skills
 
 .DEFAULT_GOAL := help
 
-.PHONY: list install brew launchagents t3themes gemini clean help check-uninverted
+.PHONY: setup install brew test list clean help check-uninverted
 
 check-uninverted:
 	@for dir in .config .claude .codex; do \
@@ -22,6 +21,48 @@ check-uninverted:
 			exit 1; \
 		fi; \
 	done
+
+setup: install brew ## Full new-Mac bootstrap (symlinks, Brewfile, mise runtimes)
+	@if command -v mise >/dev/null 2>&1; then \
+		echo '==> Installing runtimes via mise.'; \
+		mise install; \
+	fi
+
+install: check-uninverted ## Symlink dotfiles, agent configs, T3 themes, and enable repo git hooks
+	@echo '==> Deploying dotfiles symlinks to home directory.'
+	@mkdir -p $(HOME)/.config $(HOME)/.claude $(HOME)/.codex $(HOME)/.gemini
+	@$(foreach val,$(HOME_LINKS),ln -sfnv $(DOTPATH)/$(val) $(HOME)/$(val);)
+	@$(foreach val,$(CONFIG_LINKS),ln -sfnv $(DOTPATH)/.config/$(val) $(HOME)/.config/$(val);)
+	@$(foreach val,$(CLAUDE_LINKS),ln -sfnv $(DOTPATH)/.claude/$(val) $(HOME)/.claude/$(val);)
+	@$(foreach val,$(CLAUDE_AI_LINKS),ln -sfnv $(DOTPATH)/.ai/$(val) $(HOME)/.claude/$(val);)
+	@ln -sfnv $(DOTPATH)/.ai/AGENTS.md $(HOME)/.codex/AGENTS.md
+	@$(foreach val,$(CODEX_AI_LINKS),ln -sfnv $(DOTPATH)/.ai/$(val) $(HOME)/.codex/$(val);)
+	@ln -sfnv $(DOTPATH)/.gemini/config $(HOME)/.gemini/config
+	@ln -sfnv $(DOTPATH)/.gemini/GEMINI.md $(HOME)/.gemini/GEMINI.md
+	@if [ -d "$(HOME)/.t3/userdata" ]; then \
+		rmdir "$(HOME)/.t3/userdata/themes" 2>/dev/null || true; \
+		ln -sfnv $(DOTPATH)/.config/t3code/themes $(HOME)/.t3/userdata/themes; \
+	fi
+	@git -C $(DOTPATH) config core.hooksPath .githooks
+
+brew: ## Install CLI tools, zsh plugins, mise, zhist, and Herd from Brewfile
+	@echo '==> Installing CLI tools via brew bundle.'
+	brew bundle --file=$(DOTPATH)/Brewfile
+
+test: ## Verify zsh syntax, login/agent shell invariants, and Claude hook tests
+	@echo '==> Checking zsh syntax...'
+	@zsh -n $(DOTPATH)/.zshenv $(DOTPATH)/.zprofile $(DOTPATH)/.zshrc $(DOTPATH)/.config/zsh/*.zsh
+	@echo '==> Checking login shell PATH order...'
+	@env -i HOME="$(HOME)" PATH=/usr/bin:/bin zsh -lc '[[ "$$(command -v git)" == /opt/homebrew/* ]] || { echo "FAIL: git=$$(command -v git)" >&2; exit 1; }'
+	@echo '==> Checking agent shell isolation...'
+	@env -i HOME="$(HOME)" PATH=/usr/bin:/bin CLAUDECODE=1 zsh -c ' \
+		source "$(HOME)/.zshenv"; source "$(HOME)/.zshrc"; \
+		[[ "$$EDITOR" == "true" && "$$PAGER" == "cat" ]] || { echo "FAIL: EDITOR=$$EDITOR PAGER=$$PAGER" >&2; exit 1; }; \
+		n=$$(alias | grep -vE "^(run-help|which-command)=" | wc -l | tr -d " "); \
+		[[ "$$n" == "0" ]] || { echo "FAIL: custom aliases=$$n" >&2; exit 1; }'
+	@echo '==> Running Claude hook test suites...'
+	@for t in $(DOTPATH)/.claude/hooks/*.test.sh; do bash "$$t"; done
+	@echo '==> All checks passed.'
 
 list: ## Show all managed dotfile symlinks
 	@echo "==> Home (~):"
@@ -34,33 +75,11 @@ list: ## Show all managed dotfile symlinks
 	@echo "==> Codex (~/.codex):"
 	@echo "  ~/.codex/AGENTS.md -> $(DOTPATH)/.ai/AGENTS.md"
 	@$(foreach val,$(CODEX_AI_LINKS),echo "  ~/.codex/$(val) -> $(DOTPATH)/.ai/$(val)";)
-
-install: check-uninverted ## Symlink tracked dotfiles and agent configs into ~
-	@echo '==> Deploying dotfiles symlinks to home directory.'
-	@mkdir -p $(HOME)/.config $(HOME)/.claude $(HOME)/.codex
-	@$(foreach val,$(HOME_LINKS),ln -sfnv $(DOTPATH)/$(val) $(HOME)/$(val);)
-	@$(foreach val,$(CONFIG_LINKS),ln -sfnv $(DOTPATH)/.config/$(val) $(HOME)/.config/$(val);)
-	@$(foreach val,$(CLAUDE_LINKS),ln -sfnv $(DOTPATH)/.claude/$(val) $(HOME)/.claude/$(val);)
-	@$(foreach val,$(CLAUDE_AI_LINKS),ln -sfnv $(DOTPATH)/.ai/$(val) $(HOME)/.claude/$(val);)
-	@ln -sfnv $(DOTPATH)/.ai/AGENTS.md $(HOME)/.codex/AGENTS.md
-	@$(foreach val,$(CODEX_AI_LINKS),ln -sfnv $(DOTPATH)/.ai/$(val) $(HOME)/.codex/$(val);)
-
-brew: ## Install CLI tools, zsh plugins, and Herd from the Brewfile
-	@echo '==> Installing CLI tools via brew bundle.'
-	brew bundle --file=$(DOTPATH)/Brewfile
-
-launchagents: ## Symlink launchd plists into ~/Library/LaunchAgents and load them
-	@$(foreach val,$(PLISTS),ln -sfnv $(DOTPATH)/.config/cmux/$(val) $(HOME)/Library/LaunchAgents/$(val);)
-	@$(foreach val,$(PLISTS),launchctl bootstrap gui/$$(id -u) $(HOME)/Library/LaunchAgents/$(val) 2>/dev/null || true;)
-
-t3themes: ## Symlink T3 Code's themes folder to .config/t3code/themes (run after T3 Code's first launch)
-	@rmdir $(HOME)/.t3/userdata/themes 2>/dev/null || true
-	@ln -sfnv $(DOTPATH)/.config/t3code/themes $(HOME)/.t3/userdata/themes
-
-gemini: ## Symlink ~/.gemini/config and GEMINI.md to dotfiles/.gemini (keeps auth tokens outside git)
-	@mkdir -p $(HOME)/.gemini
-	@ln -sfnv $(DOTPATH)/.gemini/config $(HOME)/.gemini/config
-	@ln -sfnv $(DOTPATH)/.gemini/GEMINI.md $(HOME)/.gemini/GEMINI.md
+	@echo "==> Gemini (~/.gemini):"
+	@echo "  ~/.gemini/config -> $(DOTPATH)/.gemini/config"
+	@echo "  ~/.gemini/GEMINI.md -> $(DOTPATH)/.gemini/GEMINI.md"
+	@echo "==> T3 Code:"
+	@echo "  ~/.t3/userdata/themes -> $(DOTPATH)/.config/t3code/themes"
 
 clean: check-uninverted ## Remove managed dotfile symlinks from ~ (keeps repo and runtime data)
 	@echo '==> Removing managed dotfile symlinks from home directory...'
@@ -70,6 +89,9 @@ clean: check-uninverted ## Remove managed dotfile symlinks from ~ (keeps repo an
 	@$(foreach val,$(CLAUDE_AI_LINKS),[ -L $(HOME)/.claude/$(val) ] && rm -v $(HOME)/.claude/$(val) || true;)
 	@[ -L $(HOME)/.codex/AGENTS.md ] && rm -v $(HOME)/.codex/AGENTS.md || true
 	@$(foreach val,$(CODEX_AI_LINKS),[ -L $(HOME)/.codex/$(val) ] && rm -v $(HOME)/.codex/$(val) || true;)
+	@[ -L $(HOME)/.gemini/config ] && rm -v $(HOME)/.gemini/config || true
+	@[ -L $(HOME)/.gemini/GEMINI.md ] && rm -v $(HOME)/.gemini/GEMINI.md || true
+	@[ -L $(HOME)/.t3/userdata/themes ] && rm -v $(HOME)/.t3/userdata/themes || true
 
 help: ## Self-documented Makefile
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \

@@ -1,0 +1,67 @@
+#!/usr/bin/env zsh
+#
+# Local pre-commit guard for this public dotfiles repo.
+#
+# Steps:
+#   1. Privacy check: grep added lines in the staged diff against an untracked
+#      local blocklist (.git/private-terms.txt, one pattern per line). Blocks
+#      accidental commits of employer/org/work repo names or emails.
+#   2. Zsh syntax check: run `zsh -n` on any staged zsh config files.
+#
+# Exit 0 proves no blocked private terms were added and all staged zsh files
+# parse cleanly.
+
+set -euo pipefail
+
+GIT_DIR="$(git rev-parse --git-dir)"
+BLOCKLIST="$GIT_DIR/private-terms.txt"
+FAILED=0
+
+# Check added lines in the staged diff against the local private blocklist.
+check_privacy() {
+    if [[ ! -f "$BLOCKLIST" ]]; then
+        return 0
+    fi
+    local patterns
+    patterns="$(grep -vE '^[[:space:]]*(#|$)' "$BLOCKLIST" || true)"
+    if [[ -z "$patterns" ]]; then
+        return 0
+    fi
+    local hits
+    hits="$(git diff --cached -U0 -- . | grep -E '^\+[^+]' | grep -inF -f <(print -r -- "$patterns") || true)"
+    if [[ -n "$hits" ]]; then
+        print -u2 "ERROR: Staged diff matches private term(s) in $BLOCKLIST:"
+        print -u2 "$hits"
+        FAILED=1
+    fi
+}
+
+# Validate syntax of any staged zsh files.
+check_zsh_syntax() {
+    local -a zsh_files
+    zsh_files=(${(f)"$(git diff --cached --name-only --diff-filter=ACM | grep -E '(^|/)\.(zshenv|zprofile|zshrc)$|\.zsh$' || true)"})
+    local f
+    for f in "${zsh_files[@]}"; do
+        [[ -n "$f" && -f "$f" ]] || continue
+        if ! zsh -n "$f"; then
+            FAILED=1
+        fi
+    done
+}
+
+# ----------------------------------------------------------------------------
+# Step 1: Privacy check
+# ----------------------------------------------------------------------------
+check_privacy
+
+# ----------------------------------------------------------------------------
+# Step 2: Zsh syntax check
+# ----------------------------------------------------------------------------
+check_zsh_syntax
+
+if (( FAILED )); then
+    print -u2 ""
+    print -u2 "--------- Result ---------"
+    print -u2 "pre-commit failed. Fix the issues above before committing."
+    exit 1
+fi

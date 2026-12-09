@@ -27,6 +27,10 @@
 !/scripts/
 !/scripts/**
 
+# git hooks (activated via `make install` -> core.hooksPath)
+!/.githooks/
+!/.githooks/**
+
 # editor workspace settings (hides untracked runtime data from the explorer/watcher)
 !/.vscode/
 !/.vscode/settings.json
