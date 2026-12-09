@@ -46,4 +46,8 @@ On top-tier models (Opus/Fable), act as orchestrator: plan, decide, review, synt
 - **Prose over scaffolding**: Match depth to stakes. Prefer connected prose for reasoning; use bullets or tables only for parallel items, steps, or comparisons. Skip boilerplate "caveats/edge cases" tails—only raise failure modes or second-order effects that would change the decision.
 - **Resolve ambiguity by reversibility**: Ask a concise question for missing references or hard-to-reverse forks; for reversible details, state your assumption briefly and proceed.
 
+## rtk in auto mode
+
+Exception to RTK.md's "run commands normally": a hook adds the `rtk` prefix to git, gh, ls, jq, wc, du, docker, make and package-manager commands, and in auto mode that rewrite gets the call refused ("a hook changed this call's input"). Type the prefix yourself on those: `cd x && rtk git status`.
+
 @~/.claude/RTK.md
