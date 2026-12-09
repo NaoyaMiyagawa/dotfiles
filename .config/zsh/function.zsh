@@ -37,9 +37,8 @@ zshaddhistory() {
     local line="${1%%$'\n'}"
     local lsCmds="ls|ll|lla"
     local gitCmds="ga|gd|gds|gf|gst"
-    local lazygitCmds="lazygit|lg"
 
-    [[ ! "$line" =~ "^(cd|$lsCmds|$gitCmds|$lazygitCmds)($| )" ]]
+    [[ ! "$line" =~ "^(cd|$lsCmds|$gitCmds)($| )" ]]
 }
 
 # ----------------------------------------------------------------------------

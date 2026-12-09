@@ -16,10 +16,6 @@ karabiner/*
 !karabiner/assets
 !karabiner/assets/**
 
-# lazygit
-!lazygit/
-!lazygit/**
-
 # git
 !git/
 !git/**

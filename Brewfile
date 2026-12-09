@@ -33,7 +33,6 @@ brew "babarot/tap/zhist"        # Ctrl-R zsh history TUI with date separators & 
 
 # --- Git / dev workflow ---
 brew "gh"        # GitHub CLI
-brew "lazygit"   # git TUI
 brew "git-delta" # delta — syntax-highlighting diff pager
 brew "git-town"  # high-level git branch workflows
 brew "hyperfine" # command-line benchmarking

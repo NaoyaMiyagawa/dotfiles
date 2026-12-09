@@ -49,8 +49,6 @@ alias gl='git pull'
 alias gp='git push'
 alias gsta='git stash push'
 alias gstp='git stash pop'
-# lazygit
-alias lg='lazygit'
 # git town
 alias gt='git town'
 
