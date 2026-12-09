@@ -185,8 +185,8 @@ if (( ! DRY_RUN )); then
     done
 fi
 
-print ""
-print "--------- Result ---------"
+print -- ""
+print -- "--------- Result ---------"
 if (( DRY_RUN )); then
     print "Dry run complete. Re-run without --dry-run from a plain terminal (agents quit) to apply."
 elif (( failed )); then
