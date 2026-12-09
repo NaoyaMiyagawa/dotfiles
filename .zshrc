@@ -119,7 +119,7 @@ autoload -Uz compinit
 # ----------------------------------------------------------------------------
 # Interactive tooling (lean human zsh, no plugin manager)
 # ----------------------------------------------------------------------------
-# fzf: clean top-down rounded UI with clear active-row highlight (replaces peco look)
+# fzf: clean top-down rounded UI with standout blue active-row highlight
 export FZF_DEFAULT_OPTS="\
 --height=45% \
 --layout=reverse \
@@ -129,19 +129,12 @@ export FZF_DEFAULT_OPTS="\
 --info=inline-right \
 --pointer='▶' \
 --marker='✓' \
---color=bg+:#2b3240,fg+:#ffffff,hl:#e5c07b,hl+:#ffd580,pointer:#61afef,prompt:#61afef,border:#4b5263,info:#7f848e"
+--color=bg+:#1d4ed8,fg+:#ffffff,hl:#93c5fd,hl+:#fde047,pointer:#60a5fa,prompt:#60a5fa,border:#3b82f6,info:#94a3b8"
 
-# Ctrl-R history search: hide leading history numbers, wrap long commands in preview (?)
-export FZF_CTRL_R_OPTS="\
---prompt='history > ' \
---with-nth=2.. \
---preview='echo {}' \
---preview-window=up:3:hidden:wrap \
---bind='?:toggle-preview'"
-
-# fzf: Ctrl-R fuzzy history search, Ctrl-T file search, Alt-C cd
+# fzf: Ctrl-T file search, Alt-C cd (Ctrl-R is bound below to fzf-history-buckets)
 if command -v fzf >/dev/null 2>&1; then
     source <(fzf --zsh)
+    bindkey '^R' fzf-history-buckets
 fi
 
 # mise: direct PATH activation in interactive shells (agents use mise/shims from path.zsh)
