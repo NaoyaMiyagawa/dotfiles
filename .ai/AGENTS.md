@@ -19,9 +19,10 @@ rather than pushing through.
 - **Separate Pre-Existing From Introduced**: Distinguish defects introduced by the current change from pre-existing ones. Don't fold drive-by fixes, unrelated renames, whole-file reformatting, or dropped comments into the current branch; park deferred work in a GitHub issue or wiki note, not in chat. Keep changes small and split larger work into sequenced PRs.
 - **Keep Reviewed PRs In Scope**: Non-blocking review feedback and small corrections go on the approved PR; only new scope goes in a later PR in the stack.
 - **Write Plainly**: Everything a human reads reads like a senior engineer writing to a colleague: short declarative sentences, ordinary words, active voice, concrete numbers over adjectives. Avoid em-dashes (`—`); use parentheses, commas, colons, or separate sentences instead. For AI-register audits, use `humanizer`.
-- **GitHub Links On Their Own Bullet**: In GitHub comments, issues, and PR bodies, put each issue/PR link on its own `- ` bullet line so GitHub expands its title (never inline). In chat replies, never write a bare PR/issue number: use a clickable link labelled with the PR title, one per sub-bullet under its group.
+- **GitHub Links On Their Own Bullet**: In GitHub comments, issues, and PR bodies, put each issue/PR link on its own `- ` bullet line so GitHub expands its title (never inline). In chat replies, never write a bare PR/issue number: use a clickable link labelled with the PR title, one per sub-bullet under its group. Write a commit as its short hash linked to the commit on GitHub, never the full URL or a bare hash.
 - **Show Design Choices As Mockups**: When the user chooses between UI/visual options, show rendered mockups to compare rather than prose lists.
 - **Ask For A Reference You Can't See**: If output must match an artifact you lack access to (design, spec, auth-gated ticket), ask for it before building rather than guessing.
+- **Prune As You Add**: When a change makes a doc or note stale or duplicated, cut or delete it in the same change; docs must not only grow.
 - **Code Wins Over Stale Docs**: When repo docs (CLAUDE.md, AGENTS.md, READMEs, skills) disagree with existing code, follow the code and list every mismatch in your final reply.
 
 ## CLI Tool Calling

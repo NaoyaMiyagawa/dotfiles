@@ -31,7 +31,7 @@ Keep user-facing orchestrator threads thin and scannable: report only sub-task s
 
 1. **One issue, one worktree thread:** Launch a dedicated top-level worktree thread (`t3_thread_launch` with `workspaceStrategy: { type: 'worktree', baseRef: 'origin/main', startFromOrigin: true, branch: 'feat/<issue>-<slug>' }`) so mockups and confirmations stay isolated and never get missed.
 2. **Link issues and threads:** Call `link_issue` on both the main orchestrator thread and the spawned thread. Always mention T3 threads by their verbatim `link` (`[Title](t3-thread://...)`).
-3. **Mockup-first for user-facing UI:** Any thread changing non-trivial UI must render realistic HTML mockups (`html_preview` + `html_render`) and pause with `status: needs_confirmation` before writing code.
+3. **Mockup-first for user-facing UI:** Any thread changing non-trivial UI must render realistic HTML mockups (`html_preview` + `html_render`) and pause with `status: needs_confirmation` before writing code. The child shows the mockups and takes the pick in its own thread; the main orchestrator only tells the user which thread is waiting and never relays the mockups.
 4. **Ping-back instead of polling:** Instruct every spawned thread to ping the main orchestrator thread via `t3_thread_send(threadId, mode: 'auto', ...)` only on meaningful state transitions (confirmation requests, blockers, ready to merge, or failures), sending a compact summary instead of raw logs. Never poll running threads or delegates in a loop.
 5. **Coordinate parallel work:**
    - Avoid launching concurrent threads that edit the same hot files.
