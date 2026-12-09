@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Keeps the qmd search index current with the Obsidian vault, whoever
+         wrote to it (agents, scheduled tasks, edits in the Obsidian app).
+         An idle run costs about 1s; embedding changed notes loads a ~2GB model.
+         Install: symlink into ~/Library/LaunchAgents/ then
+           launchctl bootstrap gui/$(id -u) <that symlink>
+         Remove: launchctl bootout gui/$(id -u)/com.miyagawa.qmd-reindex
+         qmd is a pnpm launcher that execs `node`, and neither pnpm's bin nor
+         the mise shims are on launchd's default PATH, so PATH is set explicitly. -->
+    <key>Label</key>
+    <string>com.miyagawa.qmd-reindex</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/sh</string>
+        <string>-c</string>
+        <string>qmd update &amp;&amp; qmd embed</string>
+    </array>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/Users/miyagawa/.local/share/pnpm/bin:/Users/miyagawa/.local/share/mise/shims:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    </dict>
+
+    <key>StartInterval</key>
+    <integer>600</integer>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>ProcessType</key>
+    <string>Background</string>
+
+    <key>StandardOutPath</key>
+    <string>/dev/null</string>
+
+    <key>StandardErrorPath</key>
+    <string>/tmp/qmd-reindex.err</string>
+</dict>
+</plist>

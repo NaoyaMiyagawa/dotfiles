@@ -30,6 +30,10 @@ cmux/*
 !cmux/sidebars/**
 !cmux/com.miyagawa.cmux-pr-titles.plist
 
+# launchd
+!launchd/
+!launchd/**
+
 # vscode
 !vscode/
 !vscode/**
