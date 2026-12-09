@@ -19,7 +19,7 @@ model. Override per task:
 |---|---|
 | Deep reasoning | `codex exec -p delegated -c model_reasoning_effort=high "..."` — `xhigh` for the hardest problems |
 | Mechanical execution | `codex exec -p delegated -m "$luna" -c model_reasoning_effort=low "..."` — drop `-m` (config default) if luna struggles |
-| Code / cross review | `timeout 600 codex exec -p delegated review -m gpt-6.2-sol -c model_reasoning_effort=medium -o <file>` (current repo; `-m gpt-6.2-astra` for security-sensitive or large refactors, `high` only if medium misses) or `codex exec -p delegated -m gpt-6.2-sol -c model_reasoning_effort=medium "..."` |
+| Code / cross review | `timeout 600 codex exec -p delegated review -m gpt-6.2-astra -c model_reasoning_effort=low -o <file>` (current repo; `medium` only if low misses) or `codex exec -p delegated -m gpt-6.2-astra -c model_reasoning_effort=low "..."`. `gpt-6.2-sol` is not available on this account; never fall back to an older model. |
 | Quick lookup / small Q&A | `codex exec -p delegated -m "$luna" -c model_reasoning_effort=low "..."` |
 
 `-p delegated` loads `~/.codex/delegated.config.toml`, which turns off plugins and MCP servers not needed for disk-based reviews or exploration (drop `-p delegated` only if a Codex task explicitly needs a Codex plugin/MCP).
