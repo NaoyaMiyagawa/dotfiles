@@ -14,7 +14,13 @@
     "surfaceOverlay": "#ffffff",
     "messageSurface": "#f1f4fb",
     "accentSurface": "#f1f4fb",
-    "codeBackground": "#f8fafd"
+    "codeBackground": "#f8fafd",
+    "terminalBackground": "#363b47",
+    "terminalForeground": "#eceef4",
+    "terminalCursor": "#aab8ff",
+    "terminalSelection": "#52608a",
+    "terminalScrollbar": "rgba(255, 255, 255, 0.15)",
+    "terminalScrollbarHover": "rgba(255, 255, 255, 0.3)"
   },
   "css": ":root:not(.dark) [data-right-panel-surface-content], :root:not(.dark) [data-pull-request-summary-scroll], :root:not(.dark) [data-thread-details-card], :root:not(.dark) [data-pull-request-summary-section] > :first-child { background: #f8fafd !important; }\n[data-pull-request-summary-section] > :first-child { padding-bottom: 8px !important; }\n[data-pr-description] { border: 1px solid rgba(0, 0, 0, 0.08) !important; border-radius: 8px !important; padding: 12px 14px !important; }\n.dark [data-pr-description] { border-color: rgba(255, 255, 255, 0.1) !important; }\n:root:not(.dark) [data-pr-description] { background: #ffffff !important; }\n:root:not(.dark) [data-slot=\"popover-popup\"], :root:not(.dark) [data-slot=\"tooltip-popup\"], :root:not(.dark) [data-slot=\"menu-popup\"] { background: #ffffff !important; }\n.dark [data-right-panel-surface-content] { background: rgba(255, 255, 255, 0.04) !important; }\n/* Diff panel: show the Files tree on the left. The app has no setting for this; the handle is moved to the inner edge, but the app still resizes as if the pane were on the right, so dragging toward the diff shrinks it. */\naside[aria-label=\"File explorer\"] { order: -1 !important; border-left-width: 0 !important; border-right: 1px solid var(--border) !important; }\naside[aria-label=\"File explorer\"] > [role=\"separator\"] { left: auto !important; right: 0 !important; }"
 }
