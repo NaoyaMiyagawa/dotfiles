@@ -63,11 +63,6 @@
     "terminal": {
         "font_weight": 400.0,
         "dock": "left",
-        "env": {
-            "Q_NEW_SESSION": "\"1\"",
-            "FIG_NEW_SESSION": "\"1\"",
-            "CW_NEW_SESSION": "\"1\"",
-        },
         "font_size": 12.0,
         "copy_on_select": true,
     },
@@ -179,6 +174,16 @@
             // the GUI doesn't always inherit the full shell PATH.
             "binary": {
                 "path": "~/.cargo/bin/phpantom_lsp",
+            },
+        },
+        "x18n": {
+            // Local checkout build (~/dev/assets/ide/x18n) instead of the npm
+            // release; no "path" means the extension uses Zed's bundled node.
+            "binary": {
+                "arguments": [
+                    "/Users/miyagawa/dev/assets/ide/x18n/packages/lsp/bin.mjs",
+                    "--stdio",
+                ],
             },
         },
         "tailwindcss-language-server": {
