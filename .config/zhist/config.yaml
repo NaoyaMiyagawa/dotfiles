@@ -1,0 +1,9 @@
+ui:
+  # Preset themes: tokyonight, catppuccin, dracula, nord, gruvbox
+  # catppuccin and gruvbox have higher-contrast date headings on gray backgrounds.
+  theme: catppuccin
+  # Disable command syntax coloring so matched query highlights stand out cleanly.
+  syntax: none
+  match: background
+  # Show only relative time on the right to leave maximum width for long commands.
+  columns: [time]

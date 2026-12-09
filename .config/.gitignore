@@ -49,6 +49,10 @@ zed/*
 !zed/keymap.json
 !zed/tasks.json
 
+# zhist
+!zhist/
+!zhist/**
+
 # zsh
 !zsh/
 !zsh/**
