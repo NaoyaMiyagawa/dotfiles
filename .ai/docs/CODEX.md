@@ -4,23 +4,33 @@ Local rules for running Codex. They win over the `codex` skill where the two
 disagree. The skill is third-party (`dzhng/skills`) and `npx skills update -g`
 overwrites it, so local rules live here, not in the skill.
 
-- Use for second-opinion / different-perspective code and PR reviews per the Delegation section of `~/.claude/CLAUDE.md` (the skill's "explicit ask only" gate does not apply for reviews). Keep general delegation on Claude Sonnet/Haiku.
+- Use for code and PR reviews only when `CODE-REVIEW.md` (same folder) routes the diff to Codex. That overrides the skill's "proactively review every substantive change". Keep general delegation on Claude Sonnet/Haiku.
 - Pin model and effort per the table below; the skill says to leave both at their defaults.
 - Done = process exited and the `-o` file is non-empty.
 
 Run from the repo root: `cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)"`.
 Plain `codex exec "..."` inherits the `~/.codex/config.toml` defaults, and
 those drift: the model and the effort both changed during 2026. For delegated runs
-always pass an explicit effort so a config change can't silently turn a routine
-task into a 30-minute run. Tighten the prompt before reaching for a bigger
-model. Override per task:
+always pass an explicit model and effort so a config change can't silently turn a
+routine task into a 30-minute run or an astra run. Tighten the prompt before
+reaching for a bigger model. Pick per task:
 
 | Task | Invocation |
 |---|---|
-| Deep reasoning | `codex exec -p delegated -c model_reasoning_effort=high "..."` — `xhigh` for the hardest problems |
-| Mechanical execution | `codex exec -p delegated -m "$luna" -c model_reasoning_effort=low "..."` — drop `-m` (config default) if luna struggles |
-| Code / cross review | `timeout 600 codex exec -p delegated review -m gpt-6.2-astra -c model_reasoning_effort=low -o <file>` (current repo; `medium` only if low misses) or `codex exec -p delegated -m gpt-6.2-astra -c model_reasoning_effort=low "..."`. `gpt-6.2-sol` is not available on this account; never fall back to an older model. |
+| Code / cross review | `timeout 600 codex exec -p delegated review -m gpt-6.2-sol -c model_reasoning_effort=medium -o <file>` (current repo) or `codex exec -p delegated -m gpt-6.2-sol -c model_reasoning_effort=medium "..."`. `high` only for security-sensitive changes or large refactors. |
+| Deep reasoning | `codex exec -p delegated -m gpt-6.2-sol -c model_reasoning_effort=high "..."` |
+| Mechanical execution | `codex exec -p delegated -m "$luna" -c model_reasoning_effort=low "..."`; rerun on `gpt-6.2-sol` at `low` if luna struggles |
 | Quick lookup / small Q&A | `codex exec -p delegated -m "$luna" -c model_reasoning_effort=low "..."` |
+
+The plan is ChatGPT Plus, with one weekly usage window. The model drives the
+drain, not the effort: measured in 2026-12, `gpt-6.2-astra` used about 7 times the
+weekly quota per input token that `gpt-6.2-sol` did (11M tokens on astra took 52%
+of the week; 12M on sol took 8%), while reasoning tokens were under 0.1% of the
+total at any effort. So:
+
+- Never pass `-m gpt-6.2-astra` (or omit `-m`) unless the user asks for astra on that task.
+- On a usage-limit error, stop calling Codex and follow `CODE-REVIEW.md`. A retry cannot succeed before the reset time in the message.
+- `model_not_in_accessible_catalog` ("not supported when using Codex with a ChatGPT account") means the `codex` binary is too old for that model, not that the account lacks it. Update the CLI (`pnpm add -g @openai/codex@latest`); don't switch to another model.
 
 `-p delegated` loads `~/.codex/delegated.config.toml`, which turns off plugins and MCP servers not needed for disk-based reviews or exploration (drop `-p delegated` only if a Codex task explicitly needs a Codex plugin/MCP).
 
@@ -32,8 +42,7 @@ luna=$(jq -r '.models[].slug | select(test("^gpt-[0-9.]+-luna$"))' ~/.codex/mode
 ```
 
 Accepted `model_reasoning_effort` values: none, low, medium, high, xhigh, max. When a task
-doesn't clearly fit a row, leave the model unset but still pass a medium effort —
-the config default has changed before, so an unset effort is not a neutral choice.
+doesn't clearly fit a row, use `gpt-6.2-sol` at `medium`.
 
 Reviews get a wall-clock budget: wrap them in `timeout 600` (Homebrew coreutils).
 A review that hasn't exited in 10 minutes is rerun with a narrower scope or at

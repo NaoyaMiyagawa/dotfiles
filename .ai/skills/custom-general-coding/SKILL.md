@@ -42,7 +42,7 @@ Core rules to hold in mind while writing. Detailed comment, naming, and formatti
 Applies when the language skill has a `references/checklist.md`. Changed code is not done until it passes these steps in order before presenting or committing. For a small diff, skip the workers and do steps 2–3 in-session.
 
 1. **Tooling.** Run the repo's formatter, linter, static analysis, and tests. No model reviews what tooling enforces.
-2. **Bug review.** Send the diff to Codex for bugs and missed requirements per `~/dotfiles/.ai/docs/CODEX.md` (fall back to Claude Opus on Codex rate/usage limits). Fix findings yourself.
+2. **Bug review.** Review the diff for bugs and missed requirements with the reviewer `~/dotfiles/.ai/docs/CODE-REVIEW.md` picks for it. Fix findings yourself.
 3. **Style pass.** `git add` changed paths, then hand a cheap worker (Claude Haiku; Sonnet if Haiku misses rules) the staged diff, [references/checklist.md](references/checklist.md), and the language skill's core rules + checklist. Brief:
    - Edit only lines the diff changed.
    - Apply a fix only when it leaves every signature, file, query, and output unchanged; otherwise report file, line, and rule.

@@ -57,7 +57,7 @@ it apart from the circle severity headings:
 - 🟧 **Medium** — wrong result in a reachable but uncommon case, or a common case with a workaround.
 - 🟦 **Low** — rare edge case, or the effect is cosmetic or corrects itself on retry.
 
-**Codex pass:** run a Codex review of the same diff per the `codex` skill. Give it the diff
+**Codex pass:** run a Codex review of the same diff per `~/dotfiles/.ai/docs/CODEX.md`. Give it the diff
 only, no PR body and no summary, so it judges the code unprimed. Confirm each Codex finding
 against the code before merging it in; drop duplicates and say in `Not checked` if Codex
 failed or timed out.

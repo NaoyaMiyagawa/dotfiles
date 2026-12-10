@@ -18,7 +18,7 @@ description: >-
 | **Planner / Designer** | **Claude Opus 5.5** (`claudeAgent` / `claude-opus-5-5`) | Architecture exploration, PR stack planning, and realistic HTML mockups. |
 | **Implementation Workers** | **Claude Opus 5.5 / Sonnet 5.5 / Haiku 5.5** (`claudeAgent`) | Choose model and `effort` by task complexity for best cost-performance. |
 | **Advisor** | **Claude Fable 5.2** (`claudeAgent` / `claude-fable-5-2`) | Design critiques, trade-off checks, and second-opinion advisory passes. |
-| **Reviewer** *(reviews only)* | **Codex** (`codex`, primary, sparingly) / **Claude Opus 5.5** (fallback) | Codex is strictly for reviews, never implementation. Conserve Codex quota for high-risk layers; fall back to Opus 5.5 when quota is tight or an extra pass is needed. |
+| **Reviewer** *(reviews only)* | Per `~/dotfiles/.ai/docs/CODE-REVIEW.md` | Codex is strictly for reviews, never implementation. The doc decides which diffs get Codex, an in-session read, or no review. |
 | **Direct sub-thread** *(no design or planning needed)* | **Claude Opus 5.5 or Sonnet 5.5** (`claudeAgent`) | Clear bugs, chores, and small fixes skip the design/mockup orchestration loop and start directly on Claude (using Fable 5.2 for advisor and Codex / Opus 5.5 for reviews only when warranted). |
 
 ## Orchestrator Communication

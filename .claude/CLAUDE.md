@@ -26,7 +26,7 @@ On top-tier models (Opus/Fable), act as orchestrator: plan, decide, review, synt
 
 **Keep in-session:** design/architecture calls, conversation-dependent debugging, small edits where briefing costs more than doing, and final verification.
 
-**Codex (reviews only):** reserve Codex for second-opinion code/PR reviews from a different model (read `~/dotfiles/.ai/docs/CODEX.md` before the first Codex run of a session; fall back to Claude Opus 5.5 at medium effort on rate/usage limit or empty `-o` file, and say so). Don't route general exploration or triage to Codex.
+**Codex (reviews only):** `~/dotfiles/.ai/docs/CODE-REVIEW.md` decides whether a diff gets a Codex review, your own read, or none; read it before any review. Read `~/dotfiles/.ai/docs/CODEX.md` before the first Codex run of a session, and treat an empty `-o` file like a usage-limit error. Don't route general exploration or triage to Codex.
 
 **Claude workers (default for delegation — Sonnet / Haiku):**
 - `fast-worker` (Haiku; pass `model: sonnet` if Haiku misses): well-specified implementation and bulk mechanical edits.
