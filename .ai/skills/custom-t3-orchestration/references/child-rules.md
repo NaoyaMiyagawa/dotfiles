@@ -20,7 +20,9 @@ An orchestrator thread started this child session. These rules apply in every re
 
 ## Report
 
-Your final message is your report. Finishing your turn wakes the orchestrator. Do not call `t3_thread_send`. Never merge, even if the user approves in your thread.
+Send every report (READY TO MERGE, WAITING FOR OWNER, blocked) to the orchestrator thread named in your brief with `t3_thread_send` (`mode: "auto"`), and also end your turn with the same text. Never merge, even if the user approves in your thread.
+
+For work you start yourself (the fresh verify, reviews, exploration), use your native sub-agents. Never start T3 threads or `delegate_task` children: those are for the orchestrator's tickets.
 
 End your report with:
 

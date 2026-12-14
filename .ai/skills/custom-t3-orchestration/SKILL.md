@@ -25,9 +25,11 @@ The orchestrator plans, briefs, merges, settles, and reports. It writes no imple
 1. File the issue. Create its TaskNote (`custom-obsidian-tasknotes`).
 2. Pull the default branch. The new worktree starts from the orchestrator checkout's current commit.
 3. Write the brief per [Briefs](#briefs).
-4. Call `delegate_task` with `isolation: "worktree"`, `role: "implementation"`, and an explicit target. The child nests under the orchestrator in the sidebar. Its final message wakes the orchestrator. Do not poll the child. Do not tell the child to call `t3_thread_send`.
+4. Call `t3_thread_launch` with `workspaceStrategy: {type: "worktree", baseRef: "origin/<default>", startFromOrigin: true, branch: "feat/<issue>-<slug>"}`, the orchestrator's runtime mode, and an explicit model. A ticket-sized child is a top-level thread so it shows in the user's sidebar. Do not use `delegate_task` for it: delegate children are sub-agents and never appear in the sidebar.
 5. Call `link_issue` on the child thread.
-6. Call `t3_thread_group` on the child thread with the orchestrator's group (`{id, name}` from the repo handover). Nesting from `delegate_task` does not put a child in a sidebar group; only this call does.
+6. Call `t3_thread_group` on the child thread with the orchestrator's group (`{id, name}` from the repo handover), so the user sees the orchestrator and its children together.
+
+Children report by `t3_thread_send` to the orchestrator thread id given in the brief. Do not poll them. Work a child starts for itself (fresh verify, reviews, exploration) uses its native sub-agents, which stay out of the sidebar.
 
 Mode trap: a thread cannot message, settle, or start a thread in a broader runtime mode than its own. An Auto orchestrator cannot settle a full-access child. A full-access orchestrator cannot receive messages from Auto children. Keep the orchestrator and all children in the same runtime mode. When the user switches the orchestrator's mode, the user may need to settle children started before the switch.
 
