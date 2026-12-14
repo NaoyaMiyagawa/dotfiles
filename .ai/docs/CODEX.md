@@ -23,12 +23,12 @@ reaching for a bigger model. Pick per task:
 | Quick lookup / small Q&A | `codex exec -p delegated -m "$luna" -c model_reasoning_effort=low "..."` |
 
 The plan is ChatGPT Plus, with one weekly usage window. The model drives the
-drain, not the effort: measured in 2026-12, `gpt-6.2-astra` used about 7 times the
+drain, not the effort: measured in 2026-12, astra used about 7 times the
 weekly quota per input token that `gpt-6.2-sol` did (11M tokens on astra took 52%
 of the week; 12M on sol took 8%), while reasoning tokens were under 0.1% of the
 total at any effort. So:
 
-- Never pass an astra model (`gpt-6.3-astra`, `gpt-6.2-astra`), or omit `-m`, unless the user asks for astra on that task.
+- Never pass `-m gpt-6.3-astra`, or omit `-m`, unless the user asks for astra on that task.
 - On astra, use only `low` or `medium` effort (`model_reasoning_effort`, or `reasoningEffort` in a T3 `delegate_task`). `medium` handles any task; higher efforts drain quota faster.
 - On a usage-limit error, stop calling Codex and follow `CODE-REVIEW.md`. A retry cannot succeed before the reset time in the message.
 - `model_not_in_accessible_catalog` ("not supported when using Codex with a ChatGPT account") means the `codex` binary is too old for that model, not that the account lacks it. Update the CLI (`pnpm add -g @openai/codex@latest`); don't switch to another model.
