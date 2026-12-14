@@ -27,6 +27,7 @@ The orchestrator plans, briefs, merges, settles, and reports. It writes no imple
 3. Write the brief per [Briefs](#briefs).
 4. Call `delegate_task` with `isolation: "worktree"`, `role: "implementation"`, and an explicit target. The child nests under the orchestrator in the sidebar. Its final message wakes the orchestrator. Do not poll the child. Do not tell the child to call `t3_thread_send`.
 5. Call `link_issue` on the child thread.
+6. Call `t3_thread_group` on the child thread with the orchestrator's group (`{id, name}` from the repo handover). Nesting from `delegate_task` does not put a child in a sidebar group; only this call does.
 
 Mode trap: a thread cannot message, settle, or start a thread in a broader runtime mode than its own. An Auto orchestrator cannot settle a full-access child. A full-access orchestrator cannot receive messages from Auto children. Keep the orchestrator and all children in the same runtime mode. When the user switches the orchestrator's mode, the user may need to settle children started before the switch.
 
