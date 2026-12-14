@@ -25,7 +25,7 @@ The orchestrator plans, briefs, merges, settles, and reports. It writes no imple
 1. File the issue. Create its TaskNote (`custom-obsidian-tasknotes`).
 2. Pull the default branch. The new worktree starts from the orchestrator checkout's current commit.
 3. Write the brief per [Briefs](#briefs).
-4. Call `t3_thread_launch` with `workspaceStrategy: {type: "worktree", baseRef: "origin/<default>", startFromOrigin: true, branch: "feat/<issue>-<slug>"}`, the orchestrator's runtime mode, and an explicit model. A ticket-sized child is a top-level thread so it shows in the user's sidebar. Do not use `delegate_task` for it: delegate children are sub-agents and never appear in the sidebar.
+4. Call `t3_thread_launch` with `workspaceStrategy: {type: "worktree", baseRef: "origin/<default>", startFromOrigin: true, branch: "feat/<issue>-<slug>"}`, the orchestrator's runtime mode, an explicit model, and `notifyOnCompletion: true` as a backup wake. A ticket-sized child is a top-level thread so it shows in the user's sidebar. Do not use `delegate_task` for it: delegate children are sub-agents and never appear in the sidebar.
 5. Call `link_issue` on the child thread.
 6. Call `t3_thread_group` on the child thread with the orchestrator's group (`{id, name}` from the repo handover), so the user sees the orchestrator and its children together.
 
