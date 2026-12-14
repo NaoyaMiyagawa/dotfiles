@@ -9,66 +9,66 @@ description: >-
 
 # T3 Code Orchestration
 
-The orchestrator plans, briefs, merges, settles and reports. It writes no implementation code. Children build one issue each on their own branch and report ready. Nothing merges that the orchestrator did not check.
+The orchestrator plans, briefs, merges, settles, and reports. It writes no implementation code. Each child builds one issue on its own branch and reports ready. The orchestrator checks every PR before merging it.
 
 ## Models
 
 | Role | Model |
 | --- | --- |
 | Orchestrator, planner, designer | Claude Opus 5.5 (`claudeAgent` / `claude-opus-5-5`) |
-| Implementation child | Opus 5.5 by default. Sonnet 5.5 or Haiku 5.5 for chores. Fable 5.2 only when the user names it. |
+| Implementation child | Use Opus 5.5 by default. Use Sonnet 5.5 or Haiku 5.5 for chores. Use Fable 5.2 only when the user names it. |
 | Second opinion on a design | Fable 5.2 or Neon (`antigravity` / `gemini-4-neon`) |
-| Code review | Per `~/dotfiles/.ai/docs/CODE-REVIEW.md`. Codex reviews only, never implements. |
+| Code review | Follow `~/dotfiles/.ai/docs/CODE-REVIEW.md`. Codex reviews only and never implements. |
 
 ## Starting a child
 
 1. File the issue. Create its TaskNote (`custom-obsidian-tasknotes`).
-2. Pull the default branch. The worktree starts from this checkout's commit.
-3. `delegate_task` with `isolation: "worktree"`, `role: "implementation"` and an explicit target. The child nests under the orchestrator in the sidebar, and its final message wakes the orchestrator. Do not poll it, and do not tell it to `t3_thread_send`.
-4. `link_issue` on the child thread.
-5. Write the brief per [Briefs](#briefs).
+2. Pull the default branch. The new worktree starts from the orchestrator checkout's current commit.
+3. Write the brief per [Briefs](#briefs).
+4. Call `delegate_task` with `isolation: "worktree"`, `role: "implementation"`, and an explicit target. The child nests under the orchestrator in the sidebar. Its final message wakes the orchestrator. Do not poll the child. Do not tell the child to call `t3_thread_send`.
+5. Call `link_issue` on the child thread.
 
-Mode trap: a thread cannot message, settle or start a thread in a broader runtime mode than its own. An Auto orchestrator cannot settle a full-access child, and a full-access orchestrator cannot receive sends from Auto children. Keep the orchestrator and its children in the same mode. When the user switches the orchestrator's mode, children started before the switch may need the user to settle them.
+Mode trap: a thread cannot message, settle, or start a thread in a broader runtime mode than its own. An Auto orchestrator cannot settle a full-access child. A full-access orchestrator cannot receive messages from Auto children. Keep the orchestrator and all children in the same runtime mode. When the user switches the orchestrator's mode, the user may need to settle children started before the switch.
 
-Before starting, check whether a running child edits the same files. If one does, queue the new issue until that PR merges. Serialize shared machine resources (an e2e suite, a device) with a FIFO lock script, never a `pgrep` wait loop.
+Before starting a child, check whether any running child edits the same files. If one does, queue the new issue until that child's PR merges. Serialize shared machine resources (an e2e suite or a device) with a FIFO lock script. Never use a `pgrep` wait loop.
 
 ## Briefs
 
-The first line of every brief:
+Start every brief with this exact first line:
 
 ```
 Read ~/dotfiles/.ai/skills/custom-t3-orchestration/references/child-rules.md before anything else, then <the repo's own rules file>.
 ```
 
-Then, in this order:
+Then include these items in order:
 
 1. The goal in one sentence, the issue link, and the branch name `feat/<issue>-<slug>`.
-2. The playbook for the task type from [references/playbooks.md](references/playbooks.md), copied in verbatim.
-3. What only this task needs: files to start from, the approved mockup, what is out of scope.
-4. The repo's hard boundaries in one short list (security, write paths, test data), even when the rules file has them. Children skim files; they do not skim the brief.
+2. The matching playbook from [references/playbooks.md](references/playbooks.md), copied verbatim.
+3. Task-specific context: starting files, the approved mockup, and what is out of scope.
+4. The repo's hard boundaries in one short list (security, write paths, test data), even when the repo rules file already lists them. Children skim files; they do not skim briefs.
 
-Never point a brief at a scratchpad or `/tmp` file. Those get cleared while children still run.
+Never point a brief at a scratchpad or `/tmp` file. Cleanup can clear those paths while children still run.
 
 ## Merging
 
-On a ready report:
+When a child reports ready:
 
-1. Run the repo's merge check. It must prove the suite passed on the exact head being merged and that a review file exists for that head. On "rerun suite" or "conflict", send the child back with `t3_thread_send` to rebase.
-2. `pull_request_merge` with squash and `expectedHeadSha`.
+1. Run the repo's merge check. Confirm that the suite passed on the exact head SHA you are merging and that a review file exists for that head. If the check returns "rerun suite" or "conflict", call `t3_thread_send` to tell the child to rebase.
+2. Call `pull_request_merge` with squash and `expectedHeadSha`.
 3. Settle the child (`t3_thread_organize settle`) and set its TaskNote to done.
-4. Pull, then sweep the app's dev log for new errors. A new error gets its own issue and child without asking.
-5. Unfixed review notes go to the repo's running notes issue.
+4. Pull the default branch, then sweep the app's dev log for new errors. For each new error, file an issue and start a child without asking the user.
+5. Post unfixed review notes to the repo's running notes issue.
 
 Children never merge, even when the user approves in the child thread.
 
 ## Replies
 
-Read [references/opus-communication.md](references/opus-communication.md) before the first user-facing message. Merge replies open with "I merged <PR title link> as <short commit link>", then **Changes**, the suite table with per-step times, **Building now** and **Waiting on you**. An approval question goes in its own last paragraph.
+Read [references/opus-communication.md](references/opus-communication.md) before writing the first user-facing message. Open every merge reply with "I merged <PR title link> as <short commit link>". Follow it with **Changes**, the suite table with per-step times, **Building now**, and **Waiting on you**. Put any approval question in its own final paragraph.
 
 ## New repo or app
 
-Before the first child of a new repo, follow [references/new-repo.md](references/new-repo.md).
+Before starting the first child in a new repo, follow [references/new-repo.md](references/new-repo.md).
 
 ## Overnight
 
-When the user is away, make minor engineering calls yourself and log each for the summary. Hold product, security and destructive decisions for their return.
+When the user is away, make minor engineering calls yourself and log each call for the summary. Hold product, security, and destructive decisions until the user returns.
