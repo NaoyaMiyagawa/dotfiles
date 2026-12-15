@@ -31,5 +31,6 @@ End your report with:
 - the review file path and the fresh verifier's verdict
 - `| PR | check | unit tests | build | e2e |` with the wall-clock time of each step (replace column names with the repo's step names)
 - unfixed notes, one line each
+- `Lessons`: each non-obvious fact that would have saved you time (a gotcha, an unwritten rule, a decision and its reason), one line each with its evidence, or `none`
 
 Format every PR, issue, and commit reference as a clickable markdown link. Re-read this file and the repo rules file before every report.

@@ -61,6 +61,7 @@ When a child reports ready:
 3. Settle the child (`t3_thread_organize settle`) and set its TaskNote to done.
 4. Pull the default branch, then sweep the app's dev log for new errors. For each new error, file an issue and start a child without asking the user.
 5. Post unfixed review notes to the repo's running notes issue.
+6. Save each lasting lesson from the child's report: gotchas and working habits to the project's memory, specs and decisions to the wiki (`custom-obsidian-wiki-write`). Update an existing note before adding one. Drop anything the code, git history, or repo rules already record.
 
 Children never merge, even when the user approves in the child thread.
 
