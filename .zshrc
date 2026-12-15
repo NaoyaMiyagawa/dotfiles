@@ -170,3 +170,13 @@ _cmux_shell_exit() {
     [[ -n "$CMUX_SURFACE_ID" ]] && command -v cmux >/dev/null 2>&1 && cmux claude-hook stop 2>/dev/null || true
 }
 add-zsh-hook zshexit _cmux_shell_exit
+
+export PATH="$HOME/.local/bin:$PATH"
+
+
+# Herd injected PHP 8.5 configuration.
+export HERD_PHP_85_INI_SCAN_DIR="/Users/miyagawa/Library/Application Support/Herd/config/php/85"
+
+
+# Herd injected PHP 8.4 configuration.
+export HERD_PHP_84_INI_SCAN_DIR="/Users/miyagawa/Library/Application Support/Herd/config/php/84"
