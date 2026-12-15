@@ -104,6 +104,8 @@ autoload -Uz compinit
             (
                 zmodload zsh/system
                 local tmp=${zdump}.new.$sysparams[pid]
+                # compinit keeps inherited maps, which would carry uninstalled commands forward.
+                unset _comps _services _patcomps _postpatcomps _compautos
                 autoload -Uz compinit &&
                     compinit -i -d $tmp &&
                     mv -f $tmp $zdump &&
