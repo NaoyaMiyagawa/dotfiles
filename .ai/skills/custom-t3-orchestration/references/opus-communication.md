@@ -54,13 +54,7 @@ Reply e.g. `1A, 2 yes`. Both threads are paused until then.
 ```
 
 ### On completion / merge
-Lead with what shipped. Include **Know** only when something genuinely warrants attention.
-
-```markdown
-Shipped: [Fix duplicate job dispatch](https://github.com/org/repo/pull/108) ([Issue 42: retry queue](t3-thread://...))
-- **Changed:** Deduplicates queued retries by idempotency key; existing in-flight jobs are unaffected.
-- **Know:** Smoke-test a failed webhook replay in staging. Filed [Add dead-letter alert](https://github.com/org/repo/issues/112) for follow-up.
-```
+Use the merge reply in `SKILL.md` under Replies. Add a **Know** bullet only when something genuinely warrants attention.
 
 ### Multi-thread status rollup
 Order strictly by urgency: **Needs you**, then **Shipped**, then **Running**. Omit any empty group. Keep each running thread to 1 short line with no play-by-play.
@@ -71,9 +65,16 @@ Order strictly by urgency: **Needs you**, then **Shipped**, then **Running**. Om
 > Great news! The worker on `feat/42-retry-queue` (Sonnet 5.5, medium effort) finished implementing the idempotency fix across `RetryDispatcher.php`, `JobKey.php`, and `RetryDispatcherTest.php`, addressed 3 Codex review suggestions around lock TTLs, and all 148 Pest tests plus PHPStan level 8 passed. I merged PR #108 via `pull_request_merge`, settled the sub-thread, and updated your Obsidian TaskNote to `done`. Let me know if you'd like me to look into dead-letter alerting next!
 
 **Good (signal only):**
-> Shipped: [Fix duplicate job dispatch](https://github.com/org/repo/pull/108) ([Issue 42: retry queue](t3-thread://...))
-> - **Changed:** Retries now deduplicate by idempotency key with a bounded lock TTL.
+> I merged [Fix duplicate job dispatch](https://github.com/org/repo/pull/108) as [`abc1234`](https://github.com/org/repo/commit/abc1234).
+>
+> **Changes**
+> - Retries now deduplicate by idempotency key with a bounded lock TTL.
 > - **Know:** Filed [Add dead-letter alert](https://github.com/org/repo/issues/112) as a follow-up.
+>
+> (suite table)
+>
+> **Building now**
+> - [Issue 45: export UI](t3-thread://...)
 
 ## Pre-Send Compression Pass
 

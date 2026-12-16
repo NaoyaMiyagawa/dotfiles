@@ -16,20 +16,19 @@ The orchestrator plans, briefs, merges, settles, and reports. It writes no imple
 | Role | Model |
 | --- | --- |
 | Orchestrator, planner, designer | Claude Opus 5.5 (`claudeAgent` / `claude-opus-5-5`) |
-| Implementation child | Use Opus 5.5 by default. Use Sonnet 5.5 or Haiku 5.5 for chores. Use Fable 5.2 only when the user names it. |
+| Implementation child | Use Opus 5.5 by default. Use Sonnet 5.5 or Haiku 5.5 for chores. Implement with Fable 5.2 only when the user names it. |
 | Second opinion on a design | Fable 5.2 or Neon (`antigravity` / `gemini-4-neon`). Launch Neon in `auto-accept-edits`: its `auto` asks before every file write. |
 | Code review | Follow `~/dotfiles/.ai/docs/CODE-REVIEW.md`. Codex reviews only and never implements. |
 
 ## Starting a child
 
 1. File the issue. Create its TaskNote (`custom-obsidian-tasknotes`).
-2. Pull the default branch. The new worktree starts from the orchestrator checkout's current commit.
-3. Write the brief per [Briefs](#briefs).
-4. Call `t3_thread_launch` with `workspaceStrategy: {type: "worktree", baseRef: "origin/<default>", startFromOrigin: true, branch: "feat/<issue>-<slug>"}`, the orchestrator's runtime mode, an explicit model, and `notifyOnCompletion: true` as a backup wake. A ticket-sized child is a top-level thread so it shows in the user's sidebar. Do not use `delegate_task` for it: delegate children are sub-agents and never appear in the sidebar.
-5. Call `link_issue` on the child thread.
-6. Call `t3_thread_group` on the child thread with the orchestrator's group (`{id, name}` from the repo handover), so the user sees the orchestrator and its children together.
+2. Write the brief per [Briefs](#briefs).
+3. Call `t3_thread_launch` with `workspaceStrategy: {type: "worktree", baseRef: "origin/<default>", startFromOrigin: true, branch: "feat/<issue>-<slug>"}`, the orchestrator's runtime mode, an explicit model, and `notifyOnCompletion: true` as a backup wake. A ticket-sized child is a top-level thread so it shows in the user's sidebar. Do not use `delegate_task` for it: delegate children are sub-agents and never appear in the sidebar.
+4. Call `link_issue` on the child thread.
+5. Call `t3_thread_group` on the child thread with the orchestrator's group (`{id, name}` from the repo handover), so the user sees the orchestrator and its children together.
 
-Children report by `t3_thread_send` to the orchestrator thread id given in the brief. Do not poll them. Work a child starts for itself (fresh verify, reviews, exploration) uses its native sub-agents, which stay out of the sidebar.
+Children report by `t3_thread_send` to the orchestrator thread id given in the brief. Do not poll them, except for the check in [While the user is away](#while-the-user-is-away). Work a child starts for itself (fresh verify, reviews, exploration) uses its native sub-agents, which stay out of the sidebar.
 
 Mode trap: a thread cannot message, settle, or start a thread in a broader runtime mode than its own. An Auto orchestrator cannot settle a full-access child. A full-access orchestrator cannot receive messages from Auto children. Keep the orchestrator and all children in the same runtime mode. When the user switches the orchestrator's mode, the user may need to settle children started before the switch.
 
@@ -61,7 +60,11 @@ When a child reports ready:
 3. Settle the child (`t3_thread_organize settle`) and set its TaskNote to done.
 4. Pull the default branch, then sweep the app's dev log for new errors. For each new error, file an issue and start a child without asking the user.
 5. Post unfixed review notes to the repo's running notes issue.
-6. Save each lasting lesson from the child's report: gotchas and working habits to the project's memory, specs and decisions to the wiki (`custom-obsidian-wiki-write`). Update an existing note before adding one. Drop anything the code, git history, or repo rules already record.
+6. Route each lesson in the child's report to one place. Drop anything the code, git history, or rules already record.
+   - A fact children need goes in the repo's rules file, by PR, so every model sees it.
+   - An orchestrator habit goes to the project's memory.
+   - A spec or decision goes to the wiki (`custom-obsidian-wiki-write`).
+   - A lesson that comes up a second time becomes an issue for a script or check that enforces it. Delete the prose when that lands.
 
 Children never merge, even when the user approves in the child thread.
 
@@ -73,6 +76,12 @@ Read [references/opus-communication.md](references/opus-communication.md) before
 
 Before starting the first child in a new repo, follow [references/new-repo.md](references/new-repo.md).
 
-## Overnight
+## While the user is away
 
-When the user is away, make minor engineering calls yourself and log each call for the summary. Hold product, security, and destructive decisions until the user returns.
+Use this when the user says they are going to sleep or leaving and wants work to continue.
+
+1. Reply with the contract, then start without waiting: the issues you may start, the done condition, and what you will hold.
+2. Schedule a check with `schedule_task`: every 50 minutes, bound to this thread. Each check compares every running child's latest activity, PR head, and suite result with the previous check. A child waiting on the user or queued for a lock is not stalled. If a child stalled, message it once. If it is still stalled at the next check, interrupt it and resume it with `t3_thread_send`. If that fails too, leave it for the user. Post nothing when no child stalled.
+3. Make engineering calls yourself when they cost no money and can be undone. Log each one as a row in the repo's decisions issue: the call, the reason, and the PR. Create the issue if the repo has none.
+4. Hold product decisions, spending, and anything that cannot be undone. Also hold merges that touch auth or permissions, or that delete or migrate data: get those PRs verified and leave them under **Waiting on you**.
+5. Stop when the done condition is met or everything left waits on the user. Delete the scheduled check, then post one summary: what merged, what you decided, and what waits.

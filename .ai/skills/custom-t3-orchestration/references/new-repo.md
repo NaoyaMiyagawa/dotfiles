@@ -8,6 +8,6 @@ Complete these items before starting the first child. Each item names one job. B
 4. **Merge check script.** Accept a PR and output `MERGE`, `RERUN SUITE`, or `CONFLICT`. Output `MERGE` only when the suite result exists for the current head, the review file exists for that head, and the default branch has not changed the PR's files since the suite ran. Never merge.
 5. **Lock script.** Add this only if children share a machine resource (one simulator, a GUI app, or a port). Build a FIFO ticket queue around `lockf`. Plain `lockf` lets one waiter starve.
 6. **Running notes issue.** Keep one open issue to collect unfixed review notes.
-7. **Memory handover.** Keep one `handover.md` in the project's memory folder for the orchestrator thread, merge flow, and active items. Overwrite it; never add dated copies.
+7. **Memory handover.** Keep one `handover.md` in the project's memory folder. Hold only what a new orchestrator cannot read from GitHub or the repo: the sidebar group, merge commands, user decisions in force, open questions, and running children with their thread ids. Remove an item when it is done. Never add dated entries or copies.
 
 Copy these files from an existing repo that already has them (review-kit has all of them under `scripts/`) and adapt them instead of writing from scratch.
