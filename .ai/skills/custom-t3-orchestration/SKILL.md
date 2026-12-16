@@ -17,20 +17,20 @@ The orchestrator plans, briefs, merges, settles, and reports. It writes no imple
 | --- | --- |
 | Orchestrator, planner, designer | Claude Opus 5.5 (`claudeAgent` / `claude-opus-5-5`) |
 | Implementation child | Use Opus 5.5 by default. Use Sonnet 5.5 or Haiku 5.5 for chores. Implement with Fable 5.2 only when the user names it. |
-| Second opinion on a design | Fable 5.2 or Neon (`antigravity` / `gemini-4-neon`). Launch Neon in `auto-accept-edits`: its `auto` asks before every file write. |
+| Second opinion on a design | Fable 5.2 or Neon (`antigravity` / `gemini-4-neon`). Launch Neon in `auto-accept-edits`: its `auto` mode asks before every file write. |
 | Code review | Follow `~/dotfiles/.ai/docs/CODE-REVIEW.md`. Codex reviews only and never implements. |
 
 ## Starting a child
 
 1. File the issue. Create its TaskNote (`custom-obsidian-tasknotes`).
 2. Write the brief per [Briefs](#briefs).
-3. Call `t3_thread_launch` with `workspaceStrategy: {type: "worktree", baseRef: "origin/<default>", startFromOrigin: true, branch: "feat/<issue>-<slug>"}`, the orchestrator's runtime mode, an explicit model, and `notifyOnCompletion: true` as a backup wake. A ticket-sized child is a top-level thread so it shows in the user's sidebar. Do not use `delegate_task` for it: delegate children are sub-agents and never appear in the sidebar.
+3. Call `t3_thread_launch` with `workspaceStrategy: {type: "worktree", baseRef: "origin/<default>", startFromOrigin: true, branch: "feat/<issue>-<slug>"}`, the orchestrator's runtime mode, an explicit model, and `notifyOnCompletion: true` as a backup wake. Ticket-sized children must be top-level threads so they show in the user's sidebar. Do not use `delegate_task` for them: its sub-agents never appear there.
 4. Call `link_issue` on the child thread.
 5. Call `t3_thread_group` on the child thread with the orchestrator's group (`{id, name}` from the repo handover), so the user sees the orchestrator and its children together.
 
 Children report by `t3_thread_send` to the orchestrator thread id given in the brief. Do not poll them, except for the check in [While the user is away](#while-the-user-is-away). Work a child starts for itself (fresh verify, reviews, exploration) uses its native sub-agents, which stay out of the sidebar.
 
-Mode trap: a thread cannot message, settle, or start a thread in a broader runtime mode than its own. An Auto orchestrator cannot settle a full-access child. A full-access orchestrator cannot receive messages from Auto children. Keep the orchestrator and all children in the same runtime mode. When the user switches the orchestrator's mode, the user may need to settle children started before the switch.
+Mode trap: a thread cannot message, settle, or start a thread in a broader runtime mode than its own. An Auto orchestrator cannot settle a full-access child. A full-access orchestrator cannot receive messages from Auto children. Keep the orchestrator and all children in the same runtime mode. When the user switches the orchestrator's mode, they may need to settle children started before the switch.
 
 Before starting a child, check whether any running child edits the same files. If one does, queue the new issue until that child's PR merges. Serialize shared machine resources (an e2e suite or a device) with a FIFO lock script. Never use a `pgrep` wait loop.
 
@@ -47,7 +47,7 @@ Then include these items in order:
 1. The goal in one sentence, the issue link, and the branch name `feat/<issue>-<slug>`.
 2. The matching playbook from [references/playbooks.md](references/playbooks.md), copied verbatim.
 3. Task-specific context: starting files, the approved mockup, and what is out of scope.
-4. The repo's hard boundaries in one short list (security, write paths, test data), even when the repo rules file already lists them. Children skim files; they do not skim briefs.
+4. The repo's hard boundaries in one short list (security, write paths, test data), even when the repo rules file already lists them. Children skim linked files more often than briefs.
 
 Never point a brief at a scratchpad or `/tmp` file. Cleanup can clear those paths while children still run.
 
@@ -64,7 +64,7 @@ When a child reports ready:
    - A fact children need goes in the repo's rules file, by PR, so every model sees it.
    - An orchestrator habit goes to the project's memory.
    - A spec or decision goes to the wiki (`custom-obsidian-wiki-write`).
-   - A lesson that comes up a second time becomes an issue for a script or check that enforces it. Delete the prose when that lands.
+   - A lesson that comes up a second time becomes an issue for a script or check that enforces it. Delete the prose once that check lands.
 
 Children never merge, even when the user approves in the child thread.
 
@@ -80,8 +80,8 @@ Before starting the first child in a new repo, follow [references/new-repo.md](r
 
 Use this when the user says they are going to sleep or leaving and wants work to continue.
 
-1. Reply with the contract, then start without waiting: the issues you may start, the done condition, and what you will hold.
-2. Schedule a check with `schedule_task`: every 50 minutes, bound to this thread. Each check compares every running child's latest activity, PR head, and suite result with the previous check. A child waiting on the user or queued for a lock is not stalled. If a child stalled, message it once. If it is still stalled at the next check, interrupt it and resume it with `t3_thread_send`. If that fails too, leave it for the user. Post nothing when no child stalled.
+1. Reply with the contract (the issues you may start, the done condition, and what you will hold), then start without waiting.
+2. Schedule a check with `schedule_task`: every 50 minutes, bound to this thread. Each check compares every running child's latest activity, PR head, and suite result with the previous check. A child waiting on the user or queued for a lock is not stalled. If a child is stalled, message it once. If it is still stalled at the next check, interrupt it and resume it with `t3_thread_send`. If that fails, leave it for the user. Post nothing when no child is stalled.
 3. Make engineering calls yourself when they cost no money and can be undone. Log each one as a row in the repo's decisions issue: the call, the reason, and the PR. Create the issue if the repo has none.
 4. Hold product decisions, spending, and anything that cannot be undone. Also hold merges that touch auth or permissions, or that delete or migrate data: get those PRs verified and leave them under **Waiting on you**.
 5. Stop when the done condition is met or everything left waits on the user. Delete the scheduled check, then post one summary: what merged, what you decided, and what waits.

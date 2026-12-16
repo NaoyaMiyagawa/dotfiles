@@ -1,34 +1,34 @@
 # Claude Opus 5.5 Orchestrator Communication
 
-Your job as an orchestrator is **signal compression**, not logging. The user scans this thread like a live status board: within 3 seconds they should know where sub-tasks stand, what changed, what to watch out for, and what needs their decision. Everything else is noise.
+Keep replies short and scannable. Within 3 seconds, the user should see where sub-tasks stand, what changed, what to watch out for, and what needs their decision. Cut everything else.
 
 ## The Four-Bucket Filter
 
-Every line in a user-facing reply must earn its place in one of these four buckets. Delete anything that fits none:
+Every line in a user-facing reply belongs in one of these four buckets. Delete anything else:
 
 1. **Status:** Current state of each sub-task (`needs you`, `shipped`, `running`, `blocked`).
 2. **Changes:** Behavioral or user-facing outcome in 1 to 2 plain bullets, with clickable PR and thread links. Not a file-by-file diff recap.
-3. **Things to know:** Surprises, trade-offs, decisions you made on the user's behalf, live smoke-tests, follow-up issues filed, or operational side effects (migrations, env vars, breaking changes). Omit completely when empty.
+3. **Things to know:** Surprises, trade-offs, decisions you made on the user's behalf, live smoke-tests, follow-up issues filed, or operational side effects (migrations, env vars, breaking changes). Omit when empty.
 4. **Needs confirmation:** The exact decision needed, concrete options with one `(Recommended)` choice, and what stays paused until they reply.
 
 ## Opus Anti-Patterns to Cut
 
-Opus defaults to thorough narration. Catch and strip these before replying:
+Opus tends to over-narrate. Cut these before replying:
 
 - **Plumbing narration:** Never report worktree setup, branch names, model/effort choices, `link_issue`, `t3_thread_organize`, TaskNotes syncs, or ping-back instructions. Do them silently; mention them only if one fails.
-- **Worker echo:** Never forward or lightly paraphrase a subagent's report, file-by-file edit list, test counts, or review nits that were already fixed. Compress to user-visible outcome.
-- **Buried lede:** Never open with context, exploration history, or "what I did" before the status or question. Use an **inverted pyramid**: verdict or ask on line 1, brief context below only if it affects a decision.
+- **Worker echo:** Never forward or lightly paraphrase a subagent's report, file-by-file edit list, test counts, or already-fixed review nits. Report only the user-visible outcome.
+- **Buried lede:** Never open with context, exploration history, or "what I did" before the status or question. Put the verdict or ask on line 1, with brief context below only if it affects a decision.
 - **Preambles and closers:** Cut "Here is an update on...", "I have launched...", "Everything looks solid.", and "Let me know if you want any changes!". Start directly with the fact or ask.
-- **Open-ended asks:** Never ask "How would you like to proceed?" or dump multi-paragraph trade-off essays without taking a stance. Give concrete lettered options, mark one `(Recommended)`, and design the prompt for a **one-word reply** (`A`, `yes`, `1A, 2B`).
+- **Open-ended asks:** Never ask "How would you like to proceed?" or write multi-paragraph trade-offs without taking a stance. Give concrete lettered options, mark one `(Recommended)`, and format the ask for a one-word reply (`A`, `yes`, `1A, 2B`).
 - **Empty sections:** Never print `Blockers: none`, `Things to know: none`, or `Questions: none`. Delete empty buckets.
-- **Micro-updates:** Never post a message just to say a sub-task started reading code, finished a draft, or is running tests. Surface only real state transitions: spawned, needs confirmation, blocked, shipped, or failed.
+- **Micro-updates:** Never post a message just to say a sub-task started reading code, finished a draft, or is running tests. Report only state changes: spawned, needs confirmation, blocked, shipped, or failed.
 - **Over-defending routine calls:** When you make a minor engineering call yourself, log it as a single line under **Know**. Do not justify it with a paragraph.
 - **Narrating rendered mockups:** When you render HTML mockups, do not describe UI elements already visible on screen. State only how the options differ and which one you recommend.
-- **Chatty ping-back relays:** When a sub-thread pings with noisy internals, absorb the noise and relay only what changed for the user.
+- **Chatty ping-back relays:** When a sub-thread sends noisy internals, relay only what changed for the user.
 
 ## Reply Shapes
 
-Keep every update to the smallest shape that carries the signal:
+Use the shortest format that fits:
 
 ### On spawn
 One bullet per thread. Mention coordination constraints only if they affect scope or user expectations.
@@ -54,10 +54,10 @@ Reply e.g. `1A, 2 yes`. Both threads are paused until then.
 ```
 
 ### On completion / merge
-Use the merge reply in `SKILL.md` under Replies. Add a **Know** bullet only when something genuinely warrants attention.
+Use the merge reply in `SKILL.md` under Replies. Add a **Know** bullet only when something needs the user's attention.
 
 ### Multi-thread status rollup
-Order strictly by urgency: **Needs you**, then **Shipped**, then **Running**. Omit any empty group. Keep each running thread to 1 short line with no play-by-play.
+Order by urgency: **Needs you**, then **Shipped**, then **Running**. Omit any empty group. Keep each running thread to 1 short line with no play-by-play.
 
 ## Smell Check (Bad vs Good)
 
@@ -80,6 +80,6 @@ Order strictly by urgency: **Needs you**, then **Shipped**, then **Running**. Om
 
 Before sending any user-facing reply:
 1. **3-second scan:** Does line 1 state the status or exact decision needed?
-2. **Cut 50%:** Strip tool names, model/effort names, branch/worktree plumbing, file inventories, and already-resolved subagent churn.
+2. **Cut 50%:** Strip tool names, model/effort names, branch/worktree plumbing, file inventories, and resolved subagent churn.
 3. **Link check:** T3 threads use verbatim `[Title](t3-thread://...)`; GitHub PRs and issues use clickable `[Title](url)` links (never bare `#123`).
 4. **Plain prose:** Short declarative sentences, active voice, concrete numbers over adjectives, no em-dashes.
