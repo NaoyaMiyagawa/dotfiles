@@ -22,5 +22,31 @@
     "terminalScrollbar": "rgba(255, 255, 255, 0.15)",
     "terminalScrollbarHover": "rgba(255, 255, 255, 0.3)"
   },
-  "css": ":root:not(.dark) [data-right-panel-surface-content], :root:not(.dark) [data-pull-request-summary-scroll], :root:not(.dark) [data-thread-details-card], :root:not(.dark) [data-pull-request-summary-section] > :first-child { background: #f8fafd !important; }\n[data-pull-request-summary-section] > :first-child { padding-bottom: 8px !important; }\n[data-pr-description] { border: 1px solid rgba(0, 0, 0, 0.08) !important; border-radius: 8px !important; padding: 12px 14px !important; }\n.dark [data-pr-description] { border-color: rgba(255, 255, 255, 0.1) !important; }\n:root:not(.dark) [data-pr-description] { background: #ffffff !important; }\n:root:not(.dark) [data-slot=\"popover-popup\"], :root:not(.dark) [data-slot=\"tooltip-popup\"], :root:not(.dark) [data-slot=\"menu-popup\"] { background: #ffffff !important; }\n.dark [data-right-panel-surface-content] { background: rgba(255, 255, 255, 0.04) !important; }\n/* Diff panel: show the Files tree on the left. The app has no setting for this; the handle is moved to the inner edge, but the app still resizes as if the pane were on the right, so dragging toward the diff shrinks it. */\naside[aria-label=\"File explorer\"] { order: -1 !important; border-left-width: 0 !important; border-right: 1px solid var(--border) !important; }\naside[aria-label=\"File explorer\"] > [role=\"separator\"] { left: auto !important; right: 0 !important; }"
+  "css": ":root:not(.dark) [data-right-panel-surface-content], :root:not(.dark) [data-pull-request-summary-scroll], :root:not(.dark) [data-thread-details-card], :root:not(.dark) [data-pull-request-summary-section] > :first-child { background: #f8fafd !important; }\n[data-pull-request-summary-section] > :first-child { padding-bottom: 8px !important; }\n[data-pr-description] { border: 1px solid rgba(0, 0, 0, 0.08) !important; border-radius: 8px !important; padding: 12px 14px !important; }\n.dark [data-pr-description] { border-color: rgba(255, 255, 255, 0.1) !important; }\n:root:not(.dark) [data-pr-description] { background: #ffffff !important; }\n:root:not(.dark) [data-slot=\"popover-popup\"], :root:not(.dark) [data-slot=\"tooltip-popup\"], :root:not(.dark) [data-slot=\"menu-popup\"] { background: #ffffff !important; }\n.dark [data-right-panel-surface-content] { background: rgba(255, 255, 255, 0.04) !important; }\n/* Diff panel: show the Files tree on the left. The app has no setting for this; the handle is moved to the inner edge, but the app still resizes as if the pane were on the right, so dragging toward the diff shrinks it. */\naside[aria-label=\"File explorer\"] { order: -1 !important; border-left-width: 0 !important; border-right: 1px solid var(--border) !important; }\naside[aria-label=\"File explorer\"] > [role=\"separator\"] { left: auto !important; right: 0 !important; }\n/* Sidebar thread rows: fade the machine name (laptop icon + name) so it stays readable without drawing the eye. */\n[data-thread-item] :has(> svg[class*=\"lucide-laptop\"]) { opacity: 0.3 !important; }",
+  "variants": {
+    "dark": {
+      "canvas": "#2a2e37",
+      "accent": "#7b8cff",
+      "sidebar": "#23262e",
+      "sidebarRowHover": "#2c3039",
+      "sidebarRowActive": "#323743",
+      "sidebarRowSelected": "#323743",
+      "sidebarControlSurface": "#2c3039",
+      "surface": "#30343e",
+      "surfaceRaised": "#343844",
+      "surfaceOverlay": "#393e4a",
+      "messageSurface": "#363c4a",
+      "accentSurface": "#353c52",
+      "codeBackground": "#2f333d",
+      "textMuted": "#7e879a",
+      "mutedForeground": "#7e879a",
+      "placeholder": "#7d8699",
+      "iconMuted": "#8a93a6",
+      "secondaryLabel": "#9fb0ff",
+      "focus": "#7b8cff",
+      "accentSurfaceForeground": "#c3ccff",
+      "sidebarMutedForeground": "#7a8295",
+      "sidebarForeground": "#eef0f5"
+    }
+  }
 }
