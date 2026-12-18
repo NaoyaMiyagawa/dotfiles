@@ -1,6 +1,6 @@
 ---
 name: custom-general-coding
-description: Language-agnostic coding rules (guards, structure, logic placement, dependencies) and mandatory review gate. Use before writing, refactoring, or reviewing code in any language.
+description: Language-agnostic coding rules and mandatory review gate. Use before writing, refactoring, or reviewing code in any language.
 ---
 
 # General Coding Rules

@@ -1,6 +1,6 @@
 ---
 name: custom-gh-dependabot-assess
-description: Assess dependency bump PRs (Dependabot or manual) and post a risk comment with evidence. Use when asked to assess/review/reassess Dependabot PRs, check the Dependabot queue, or after creating a PR touching package.json, composer.json, or a lockfile.
+description: Assess dependency bump PRs (Dependabot/manual) and post a risk comment. Use when reviewing/reassessing Dependabot PRs or queue, or after PRs touching package.json, composer.json, or lockfiles.
 ---
 
 # Dependabot PR Assessment

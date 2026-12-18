@@ -1,6 +1,6 @@
 ---
 name: custom-user-flow-capture
-description: Capture user flows as step screenshots (ego-browser) or screen recordings (agent-browser), including DevTools console evidence, and review every frame. Use for visual PR evidence, before/after UI comparisons, or QA recordings.
+description: Capture user flows as screenshots (ego-browser) or recordings (agent-browser) with DevTools console evidence. Use when capturing visual PR evidence, before/after UI comparisons, or QA recordings.
 ---
 
 # User Flow Capture

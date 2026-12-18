@@ -1,6 +1,6 @@
 ---
 name: custom-php-sail
-description: Run PHP/Laravel tooling (Pint linter, PHPStan static analysis, Deptrac, Pest/PHPUnit tests, and non-interactive Tinker), preferring native host PHP when possible and Sail when Docker services or extensions are required. Use when linting, analyzing, testing, or evaluating PHP snippets in a Laravel project.
+description: Run PHP/Laravel tooling (Pint, PHPStan, Deptrac, Pest/PHPUnit, Tinker), native PHP first and Sail when Docker is needed. Use when linting, analyzing, testing, or evaluating PHP in Laravel.
 ---
 
 # PHP / Laravel Tooling (Native First, Sail When Needed)

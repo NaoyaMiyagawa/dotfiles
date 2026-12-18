@@ -1,6 +1,6 @@
 ---
 name: custom-pr-review-brief
-description: Pre-review brief for a PR, branch, or diff — plain-language "currently / after / why" summary plus bugs and concrete alternatives in chat or HTML. Use when reviewing or walking through someone else's PR/diff or checking changes since last review. Not for posting PR comments.
+description: Pre-review brief (summary, bugs, alternatives) in chat or HTML. Use when reviewing or walking through someone else's PR, branch, or diff, or changes since last review. Not for posting PR comments.
 model: opus
 ---
 

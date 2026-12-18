@@ -1,6 +1,6 @@
 ---
 name: custom-obsidian-wiki-query
-description: Read-only lookup in the personal Obsidian knowledge wiki via `qmd`. Use for project requirements, specs, business rules, flows, or architecture questions. Not for the LLM Wiki desktop app.
+description: Read-only Obsidian wiki lookup via `qmd`. Use when answering questions on project requirements, specs, business rules, flows, or architecture. Not for the LLM Wiki desktop app.
 ---
 
 # Custom Obsidian Wiki Query
