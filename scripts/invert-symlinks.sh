@@ -135,7 +135,7 @@ print "  OK"
 # Step 2: Invert .config, .claude, and .codex
 # ----------------------------------------------------------------------------
 print "==> Step 2: Inverting whole-directory symlinks..."
-invert_dir ".config" .gitignore cmux git karabiner lazygit phpantom_lsp starship.toml t3code vscode zed zhist zsh
+invert_dir ".config" .gitignore git karabiner lazygit phpantom_lsp starship.toml t3code vscode zed zhist zsh
 invert_dir ".claude" CLAUDE.md settings.json hooks scheduled-tasks themes
 invert_dir ".codex"
 
@@ -169,7 +169,7 @@ failed=0
 if (( ! DRY_RUN )); then
     expected=(
         "$HOME/.zshenv" "$HOME/.zprofile" "$HOME/.zshrc"
-        "$HOME/.config/zsh" "$HOME/.config/git" "$HOME/.config/cmux"
+        "$HOME/.config/zsh" "$HOME/.config/git"
         "$HOME/.config/zed" "$HOME/.config/karabiner" "$HOME/.config/starship.toml"
         "$HOME/.claude/CLAUDE.md" "$HOME/.claude/settings.json"
         "$HOME/.claude/hooks" "$HOME/.claude/scheduled-tasks" "$HOME/.claude/themes"

@@ -4,7 +4,7 @@ DOTPATH := $(realpath $(dir $(lastword $(MAKEFILE_LIST))))
 # real directories so runtime data (auth.json, sqlite DBs, caches) never lives
 # inside this public repo. Only tracked leaf dirs and config files are linked.
 HOME_LINKS      := .zshenv .zprofile .zshrc
-CONFIG_LINKS    := cmux git karabiner mise phpantom_lsp starship.toml zed zhist zsh
+CONFIG_LINKS    := git karabiner mise phpantom_lsp starship.toml zed zhist zsh
 CLAUDE_LINKS    := CLAUDE.md settings.json hooks scheduled-tasks themes
 CLAUDE_AI_LINKS := agents commands skills
 CODEX_AI_LINKS  := commands skills

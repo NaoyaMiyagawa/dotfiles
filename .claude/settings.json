@@ -69,15 +69,6 @@
       {
         "hooks": [
           {
-            "command": "[ -n \"$CMUX_SURFACE_ID\" ] && command -v cmux >/dev/null 2>&1 && { i=$(cat); printf '%s' \"$i\" | cmux claude-hook notification; m=$(printf '%s' \"$i\" | jq -r '.message // empty' 2>/dev/null); case \"$m\" in *\"waiting for your input\"*) : ;; *) cmux set-progress 0.5 --label waiting >/dev/null 2>&1 ;; esac; } || true",
-            "timeout": 10,
-            "type": "command"
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
             "command": "/Applications/Adrafinil.app/Contents/Helpers/adrafinil release $CLAUDE_CODE_SESSION_ID --tool claude-code",
             "type": "command"
           }
@@ -98,15 +89,6 @@
       }
     ],
     "PreToolUse": [
-      {
-        "hooks": [
-          {
-            "command": "[ -n \"$CMUX_SURFACE_ID\" ] && command -v cmux >/dev/null 2>&1 && cmux set-progress 0.5 --label working >/dev/null 2>&1 || true",
-            "timeout": 10,
-            "type": "command"
-          }
-        ]
-      },
       {
         "hooks": [
           {
@@ -142,15 +124,6 @@
       {
         "hooks": [
           {
-            "command": "[ -n \"$CMUX_SURFACE_ID\" ] && command -v cmux >/dev/null 2>&1 && cmux clear-progress >/dev/null 2>&1 || true",
-            "timeout": 10,
-            "type": "command"
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
             "command": "/Applications/Adrafinil.app/Contents/Helpers/adrafinil release $CLAUDE_CODE_SESSION_ID --tool claude-code",
             "type": "command"
           }
@@ -158,15 +131,6 @@
       }
     ],
     "SessionStart": [
-      {
-        "hooks": [
-          {
-            "command": "[ -n \"$CMUX_SURFACE_ID\" ] && command -v cmux >/dev/null 2>&1 && cmux claude-hook session-start || true",
-            "timeout": 10,
-            "type": "command"
-          }
-        ]
-      },
       {
         "hooks": [
           {
@@ -179,16 +143,6 @@
       {
         "hooks": [
           {
-            "command": "[ -n \"$CMUX_SURFACE_ID\" ] && command -v cmux >/dev/null 2>&1 && cmux clear-progress >/dev/null 2>&1 || true",
-            "timeout": 10,
-            "type": "command"
-          }
-        ],
-        "matcher": "startup|resume|clear"
-      },
-      {
-        "hooks": [
-          {
             "command": "/Applications/Adrafinil.app/Contents/Helpers/adrafinil acquire $CLAUDE_CODE_SESSION_ID --tool claude-code",
             "type": "command"
           }
@@ -197,15 +151,6 @@
       }
     ],
     "Stop": [
-      {
-        "hooks": [
-          {
-            "command": "[ -n \"$CMUX_SURFACE_ID\" ] && command -v cmux >/dev/null 2>&1 && { cmux claude-hook stop; cmux set-progress 1.0 --label done >/dev/null 2>&1; (~/dotfiles/bin/cmux-pr-titles >/dev/null 2>&1 &); } || true",
-            "timeout": 10,
-            "type": "command"
-          }
-        ]
-      },
       {
         "hooks": [
           {
@@ -236,15 +181,6 @@
       }
     ],
     "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "command": "[ -n \"$CMUX_SURFACE_ID\" ] && command -v cmux >/dev/null 2>&1 && { cmux claude-hook prompt-submit; cmux set-progress 0.01 --label working >/dev/null 2>&1; } || true",
-            "timeout": 10,
-            "type": "command"
-          }
-        ]
-      },
       {
         "hooks": [
           {
@@ -286,7 +222,6 @@
       "Bash(black --check*)",
       "Bash(black --diff*)",
       "Bash(cat *)",
-      "Bash(cmux *)",
       "Bash(cut *)",
       "Bash(diff *)",
       "Bash(dirname *)",
@@ -413,6 +348,7 @@
     "custom-gh-comment-footer": "off",
     "custom-gh-pr-reading-guide": "off",
     "custom-gh-pr-summary-comment": "off",
+    "difit-review": "off",
     "eval-skills": "off",
     "explore-unknowns": "off",
     "figma": "off",

@@ -22,14 +22,6 @@ karabiner/*
 # work identity holds an employer email address — keep it out of this public repo
 git/conf.d/work.conf
 
-# cmux
-!cmux/
-cmux/*
-!cmux/cmux.json
-!cmux/sidebars/
-!cmux/sidebars/**
-!cmux/com.miyagawa.cmux-pr-titles.plist
-
 # launchd
 !launchd/
 !launchd/**

@@ -13,9 +13,9 @@ macOS dotfiles designed for an **AI-agent-first** workflow: AI coding agents (Cl
 | `.gemini/` | Antigravity/Gemini config (`GEMINI.md`, `config/skills`) |
 | `.config/zsh/` | Split zsh config (`path.zsh`, `env.zsh`, `alias.zsh`, `function.zsh`, `prompt_theme.zsh`) |
 | `.config/git/` | Global git config (`config`, `ignore`, `conf.d/alias.conf`, `conf.d/delta.conf`) |
-| `.config/` | App configs (`cmux`, `zed`, `karabiner`, `mise`, `zhist`, `starship.toml`, `t3code/themes`, `phpantom_lsp`, `vscode/custom.css`) |
+| `.config/` | App configs (`zed`, `karabiner`, `mise`, `zhist`, `starship.toml`, `t3code/themes`, `phpantom_lsp`, `vscode/custom.css`) |
 | `.githooks/` | Local `pre-commit` hook (privacy blocklist check + `zsh -n`) |
-| `bin/` | Helper scripts referenced by hooks (`ccstatusline-rounded`, `cmux-pr-titles`) |
+| `bin/` | Helper scripts referenced by hooks (`ccstatusline-rounded`) |
 | `Brewfile` | Curated Homebrew formulae and casks (`make brew`) |
 | `Makefile` | Single-entry setup, explicit symlink manifest, and shell/hook tests |
 
