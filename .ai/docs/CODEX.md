@@ -17,10 +17,12 @@ reaching for a bigger model. Pick per task:
 
 | Task | Invocation |
 |---|---|
-| Code / cross review | `timeout 600 codex exec -p delegated review -m gpt-6.2-sol -c model_reasoning_effort=medium -o <file>` (current repo) or `codex exec -p delegated -m gpt-6.2-sol -c model_reasoning_effort=medium "..."`. `high` only for security-sensitive changes or large refactors. |
-| Deep reasoning | `codex exec -p delegated -m gpt-6.2-sol -c model_reasoning_effort=high "..."` |
-| Mechanical execution | `codex exec -p delegated -m "$luna" -c model_reasoning_effort=low "..."`; rerun on `gpt-6.2-sol` at `low` if luna struggles |
-| Quick lookup / small Q&A | `codex exec -p delegated -m "$luna" -c model_reasoning_effort=low "..."` |
+| Code / cross review | `timeout 600 codex exec -p delegated --sandbox read-only review --base <branch> -m gpt-6.2-sol -c model_reasoning_effort=medium -o <file> < /dev/null` (branch diff) or `timeout 600 codex exec -p delegated --sandbox read-only -m gpt-6.2-sol -c model_reasoning_effort=medium -o <file> "..." < /dev/null` (custom prompt). `high` only for security-sensitive changes or large refactors. |
+| Deep reasoning | `codex exec -p delegated --sandbox read-only -m gpt-6.2-sol -c model_reasoning_effort=high -o <file> "..." < /dev/null` |
+| Mechanical execution | `codex exec -p delegated -m "$luna" -c model_reasoning_effort=low -o <file> "..." < /dev/null`; rerun on `gpt-6.2-sol` at `low` if luna struggles |
+| Quick lookup / small Q&A | `codex exec -p delegated --sandbox read-only -m "$luna" -c model_reasoning_effort=low -o <file> "..." < /dev/null` |
+
+Always redirect stdin from `/dev/null` (`< /dev/null`) or a prompt file (`- < prompt.txt`): an inherited open stdin wedges `codex exec` forever on `Reading additional input from stdin...`. In `codex exec review`, scope flags (`--base`, `--commit`, `--uncommitted`) and a positional prompt are mutually exclusive: use `review --base <branch>` with no prompt, or omit `review` when passing custom instructions.
 
 The plan is ChatGPT Plus, with one weekly usage window. The model drives the
 drain, not the effort: measured in 2026-12, astra used about 7 times the

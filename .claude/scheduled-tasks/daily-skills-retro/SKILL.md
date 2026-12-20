@@ -25,14 +25,14 @@ It shortlists `~/.claude/projects/**/*.jsonl` changed in the last 24h (skipping 
 
 Skip transcripts whose only user turns are scheduled-task prompts — they contain no live feedback. A retro run re-reads earlier transcripts, so the same difit batch can show up under two sessions; check yesterday's skill commits before adopting something already absorbed.
 
-If you must run jq by hand: pass ABSOLUTE paths (the `<slug>` dirs start with `-`), use `fd --no-ignore` / `rg -u` (transcripts are gitignored via the `~/.claude` symlink), load programs with `-f <file>` written via the Write tool (heredocs with control chars trip a command guard), feed files through `xargs` (zsh doesn't word-split `$VAR`), and never stash anything in a shell variable across Bash calls — state doesn't persist.
+If you must run jq by hand: pass ABSOLUTE paths (the `<slug>` dirs start with `-`), use `fd -H --no-ignore` / `rg -uu` (transcripts sit under hidden gitignored `~/.claude`), load programs with `-f <file>` written via the Write tool (heredocs with control chars trip a command guard), feed files through `xargs` (zsh doesn't word-split `$VAR`), and never stash anything in a shell variable across Bash calls; state doesn't persist.
 
 ## Grounding (anti-hallucination)
 Before adopting anything, re-verify the supporting quote exists VERBATIM in the transcript (absolute file path + a grep that matches). Mining sub-agents hallucinate quotes; a candidate whose quote can't be located is rejected, not paraphrased into acceptance.
 
 ## What to adopt, and where
 Triage first: check whether an existing rule already covers the correction. If it does, that's a compliance failure, not a coverage gap — rewording or appending prose won't fix it. Route those instead:
-- Mechanically checkable → add a row to ~/dotfiles/.ai/skills/custom-laravel-coding/references/tooling-candidates.md (destined for lint tooling in the work repo).
+- Mechanically checkable → add a row to `~/dotfiles/.ai/docs/laravel-tooling-candidates.md` (destined for lint tooling in the work repo).
 - A judgment rule sitting in a long-tail checklist → promote it into the owning skill's core SKILL.md (move, don't copy).
 
 Otherwise route each verified essence to exactly one destination:
@@ -60,4 +60,4 @@ Keep instruction files lean: don't restate what a capable model already does by 
   - Stay within scope; if you can't finish, return partial findings, not a promise to continue.
 
 ## Report
-Leave changes to style guides and coding standards (AGENTS.md, the `custom-*-coding`, `custom-*-writing-tests`, `custom-shell-scripting` and `custom-github-actions-workflows` skills, `tooling-candidates.md`) uncommitted; I review and commit those myself. Commit any other change. End with a short summary: what was adopted (destination file + the verbatim evidence quote), what was added to or promoted from the ledger, and what was rejected (one-line reason each).
+Leave changes to style guides and coding standards (AGENTS.md, the `custom-*-coding`, `custom-*-writing-tests`, `custom-shell-scripting` and `custom-github-actions-workflows` skills, `laravel-tooling-candidates.md`) uncommitted; I review and commit those myself. Commit any other change. End with a short summary: what was adopted (destination file + the verbatim evidence quote), what was added to or promoted from the ledger, and what was rejected (one-line reason each).

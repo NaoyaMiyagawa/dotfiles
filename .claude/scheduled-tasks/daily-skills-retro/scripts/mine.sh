@@ -7,7 +7,7 @@ set -euo pipefail
 out=$1; self=${2:-__none__}
 here=${0:A:h}
 mkdir -p "$out"
-fd --no-ignore -e jsonl --changed-within 24h . ~/.claude/projects \
+fd -H --no-ignore -e jsonl --changed-within 24h . ~/.claude/projects \
   | grep -v -e "$self" -e /subagents/ > "$out/files.txt"
 xargs jq -c -f "$here/user-turns.jq" < "$out/files.txt" > "$out/turns.jsonl"
 xargs jq -rc -f "$here/difit-comments.jq" < "$out/files.txt" > "$out/difit.txt"

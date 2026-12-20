@@ -1,6 +1,11 @@
 ## Baseline
 
-Follow the shared global agent rules in `~/dotfiles/.ai/AGENTS.md` (planning, core principles, plain writing, GitHub link formatting, and CLI tool preferences) in addition to the Antigravity-specific rules below.
+Follow the shared global agent rules in `~/dotfiles/.ai/AGENTS.md` (planning, branching, skills to invoke first, core principles, reasoning & communication, and CLI tool preferences) in addition to the Antigravity-specific rules below.
+
+## Antigravity Sandbox & Runtimes
+
+- **Obsidian / `qmd`**: Prefer the `qmd` MCP server (`query`, `get`, `multi_get` with `collections: ["obsidian"]`) over running `qmd` in `run_command`. The `qmd` CLI invokes `mise` Node under `~/.local/share/mise`, which the standard sandbox blocks.
+- **`mise` runtimes (`node`, `npm`, `pnpm`, `npx`)**: Node is managed by `mise` under `~/.local/share/mise` (blocked in Standard Sandbox Mode). When a single command genuinely needs `node`, `npm`, `pnpm`, `vitest`, `tsc`, or `eslint`, run that command directly with `BypassSandbox: true` instead of burning a failed sandboxed turn on `node: not found`.
 
 ## Efficient Code Reading & Editing (Hybrid: CLI Batching + Native Tools)
 

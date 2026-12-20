@@ -24,7 +24,7 @@ Implements the **query** workflow of the vault's LLM Wiki method. The vault's ow
 
 ## Search with qmd
 
-Discovery goes through the local **qmd** CLI (see `qmd skill show` for full query craft). Default to the structured hybrid query — **you** author the fields, don't paste the user's sentence and lean on expansion:
+Prefer the **`qmd` MCP server tools** (`query`, `get`, `multi_get` with `collections: ["obsidian"]`) when exposed in your session (e.g. Antigravity, where the standard sandbox blocks `mise` Node and paths outside the workspace). Otherwise use the local **qmd** CLI below (see `qmd skill show` for full query craft). Default to a structured hybrid query; author the fields yourself instead of pasting the user's raw sentence:
 
 ```bash
 qmd query $'intent: <what to find, and the nearby-but-wrong concepts to avoid>\nlex: <exact page titles, entities, code symbols>\nvec: <the idea paraphrased in source-like wording>'

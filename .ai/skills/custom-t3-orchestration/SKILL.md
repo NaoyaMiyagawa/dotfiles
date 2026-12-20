@@ -28,7 +28,7 @@ The orchestrator plans, briefs, merges, settles, and reports. It writes no imple
 4. Call `link_issue` on the child thread.
 5. Call `t3_thread_group` on the child thread with the orchestrator's group (`{id, name}` from the repo handover), so the user sees the orchestrator and its children together.
 
-Children report by `t3_thread_send` to the orchestrator thread id given in the brief. Do not poll them, except for the check in [While the user is away](#while-the-user-is-away). Work a child starts for itself (fresh verify, reviews, exploration) uses its native sub-agents, which stay out of the sidebar.
+Children report by `t3_thread_send` to the orchestrator thread id given in the brief. Do not poll them, except for the check in [While the user is away](#while-the-user-is-away). Work a child starts for itself (fresh verify, reviews, exploration) uses its native sub-agents, which stay out of the sidebar. Children render and present UI mockups in their own thread and take the user's pick there; the orchestrator tells the user only which child thread is waiting and never displays or relays child mockups.
 
 Mode trap: a thread cannot message, settle, or start a thread in a broader runtime mode than its own. An Auto orchestrator cannot settle a full-access child. A full-access orchestrator cannot receive messages from Auto children. Keep the orchestrator and all children in the same runtime mode. When the user switches the orchestrator's mode, they may need to settle children started before the switch.
 

@@ -23,7 +23,7 @@ Opus tends to over-narrate. Cut these before replying:
 - **Empty sections:** Never print `Blockers: none`, `Things to know: none`, or `Questions: none`. Delete empty buckets.
 - **Micro-updates:** Never post a message just to say a sub-task started reading code, finished a draft, or is running tests. Report only state changes: spawned, needs confirmation, blocked, shipped, or failed.
 - **Over-defending routine calls:** When you make a minor engineering call yourself, log it as a single line under **Know**. Do not justify it with a paragraph.
-- **Narrating rendered mockups:** When you render HTML mockups, do not describe UI elements already visible on screen. State only how the options differ and which one you recommend.
+- **Relaying child mockups or narrating your own:** Never display or re-render design mockups produced by a child thread in the orchestrator thread; point the user to the waiting child thread link instead. When you render HTML mockups for your own thread, do not describe UI elements already visible on screen; state only how the options differ and which one you recommend.
 - **Chatty ping-back relays:** When a sub-thread sends noisy internals, relay only what changed for the user.
 
 ## Reply Shapes

@@ -10,7 +10,7 @@ Core rules to hold in mind while writing. Detailed comment, naming, and formatti
 ## Guards
 
 - **Prove It Before Guarding**: Don't add a guard, fallback, refetch, or `catch` for a state you haven't traced as reachable (e.g. optional constructor arg never omitted, null check on non-nullable value). Leave unreachable paths bare.
-- **Guard Clauses Over Nesting**: Invert the condition and bail early (`return`/`continue`), then write the main path unindented after a blank line. Consecutive guards sit together with no blank line between them.
+- **Guard Clauses Over Nesting**: Invert the condition and bail early (`return`/`continue`), then write the main path unindented after a blank line. Consecutive guards sit together with no blank line between them. When several independent checks apply only under one precondition, group them inside one `if` for that precondition (one `if` per check) instead of running them unconditionally or combining distinct checks with a ternary error message.
 - **Cheap Check First**: Run checks that can end work early (feature flag, in-memory field) before queries or fetches.
 - **Confirmations Default To No**: Interactive prompts confirming writes or sends default to no.
 

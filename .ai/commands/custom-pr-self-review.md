@@ -25,7 +25,8 @@ Read only the files that apply to the diff's changed paths (get the changed file
 
 **Other applicable standards (only when touched)**
 - React/TSX → `~/dotfiles/.ai/skills/custom-react-coding/SKILL.md` + `references/checklist.md`
-- Blade email templates → `~/dotfiles/.ai/skills/custom-email-html-template-review/SKILL.md`
+- Shell scripts → `~/dotfiles/.ai/skills/custom-shell-scripting/SKILL.md`
+- GitHub Actions → `~/dotfiles/.ai/skills/custom-github-actions-workflows/SKILL.md`
 - Any other relevant `custom-*` coding skill — list it under Scope.
 
 ## Get the change set to review
@@ -39,7 +40,7 @@ Scope the review to **files touched in that diff**. If the user’s intent is �
 
 In the **application repository** (the repo whose PR you are reviewing), when PHP is in scope for that project and `phpstan` is available:
 
-1. Follow `~/dotfiles/.ai/skills/custom-php-sail/SKILL.md` for **how** to invoke PHPStan (Sail).
+1. Follow `~/dotfiles/.ai/skills/custom-php-sail/SKILL.md` for **how** to invoke PHPStan (native host PHP first, Sail fallback when host extensions differ).
 2. Run analysis on an appropriate scope for this change set (at minimum: all PHP files touched in the branch diff vs base; use the skill’s file-targeted command; run full-app analysis only when the user explicitly asks).
 3. **Requirement**: PHPStan must complete with **no errors** (exit zero, no reported issues at the configured baseline/level). If it fails, treat that as **blocking**: overall summary is **fail**, list PHPStan findings first under **Findings**, and do not imply the branch passes review until those are resolved or you explicitly note why PHPStan could not be run (e.g. workspace is dotfiles-only, no `vendor`, or project does not use PHPStan).
 
@@ -49,7 +50,7 @@ You are doing a **self-review**: assume you authored or applied these changes. C
 
 - Conventions from the Laravel skill(s) (structure, naming, framework patterns, refactors).
 - Test conventions from the Laravel testing skill **for any test/factory changes**.
-- Formatting and lint expectations from the PHP linter skill; static analysis expectations from the PHP static analysis skill; test execution/conventions from the PHP test skill **where relevant**.
+- Formatting, static analysis, and test execution rules from `custom-php-sail` **where relevant**.
 - **Scope creep on refactors**: if the PR title says `[REFACTOR]`, `chore:`, or `refactor:`, confirm no behavior changed. If a behavior delta is intentional, it belongs in a separate PR or must be called out explicitly in the description.
 
 Flag **violations, risks, and gaps** (missing tests, silent edge cases, inconsistent patterns), not generic praise.

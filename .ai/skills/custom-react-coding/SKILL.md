@@ -55,16 +55,21 @@ The core rules below decide a component's shape, its files, and its signatures, 
     absence of fields; when the render logic follows the data lifecycle it reads
     top to bottom.
 
-## Unavailable states
+## Unavailable states & UI defaults
 
 11. **Disable at the point of choice, and say why.** When an option or input is
     unavailable under the current state, disable it where the user would pick it and
     state the governing rule in a tooltip. Don't hide it, and don't let the user
     select it only to reject it later.
+12. **Self-explanatory controls and consistent modals.** Prefer clear controls and labels
+    a user understands without helper-text paragraphs. Modals dismiss on outside click
+    and `Escape` by default through the shared modal primitive (prompting before discard
+    only when a form inside has unsaved input). Scope visual or theme changes strictly to
+    the requested panel or component rather than altering global tokens unasked.
 
 ## Checking a design fix in the browser
 
-12. **Load the page past every cache, then confirm which build it loaded.** A stale
+13. **Load the page past every cache, then confirm which build it loaded.** A stale
     copy looks exactly like a fix that didn't work. A hard reload is not enough: it
     skips the cache only for the top page, not for an iframe whose `src` script sets
     later, which is how rendered certificates and embeds load.

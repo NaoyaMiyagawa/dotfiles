@@ -25,6 +25,7 @@ A `flowchart LR` mermaid block — GitHub renders mermaid in PR descriptions nat
 - One node per *concept*, not per class. Group a family of types into a single node labelled with what the family is for.
 - Draw the system's key property as a **dotted edge back to where it closes** — the round-trip, the idempotency, the invalidation. That edge is usually the thing a reviewer most needs to see and least likely to infer.
 - Seven nodes is the ceiling. If it won't fit, the PR wants splitting, not a bigger diagram.
+- When simplifying or redrawing an existing diagram, keep every real branch, condition, and domain term; never collapse distinct conditions into vague umbrella labels or drop edges into prose.
 
 ## Reading order
 

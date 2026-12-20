@@ -12,12 +12,12 @@ Use skills for writing code and creating PR. When creating a git branch, run `gi
 Fix CI errors until linter and tests pass on CI.
 
 ## Review
-Do in this flow:
+Follow the `custom-general-coding` review gate:
 
-1. Self-review
-2. Fix + Push
-3. Cross-review using different ai model (Codex) + Leave a comment about review
-4. Fix + Push
+1. Self-review against the loaded coding skills and fix any findings.
+2. Route any second-model review per `~/dotfiles/.ai/docs/CODE-REVIEW.md` and `~/dotfiles/.ai/docs/CODEX.md` (never call unpinned `codex`).
+3. If posting an autonomous review summary comment on the PR, append the footer from `~/dotfiles/.ai/skills/custom-gh-comment-footer/SKILL.md`.
+4. Fix any real findings and push.
 
 ## "Do not" s
 - Don't create more than 2 PR per run. Limiting the number so as not to mess with the PR listing.

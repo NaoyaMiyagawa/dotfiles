@@ -11,9 +11,9 @@ End every GitHub comment you post on your own with this line:
 <sub>Posted by {tool} ({model}) at {datetime}</sub>
 ```
 
-- `{tool}` — the agent that ran: `Claude Code`, `Codex`.
-- `{model}` — the model ID you are running as, from your own system context, without a context-size suffix: `claude-opus-5-5`, not `claude-opus-5-5[1m]`.
-- `{datetime}` — Singapore time from `TZ=Asia/Singapore date '+%Y-%m-%d %H:%M +08 (SGT)'`, taken just before posting.
+- `{tool}`: the agent that ran (`Claude Code`, `Codex`, `Antigravity`, or `T3 Code`).
+- `{model}`: the model ID you are running as, from your own system context, without a context-size suffix (`claude-opus-5-5`, not `claude-opus-5-5[1m]`).
+- `{datetime}`: Singapore time from `TZ=Asia/Singapore date '+%Y-%m-%d %H:%M +08 (SGT)'`, taken just before posting.
 
 Example: `<sub>Posted by Claude Code (claude-opus-5-5) at 2026-09-24 14:05 +08 (SGT)</sub>`
 
