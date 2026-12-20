@@ -161,11 +161,5 @@
     "unbind": {
       "cmd-shift-l": "workspace::ToggleRightDock"
     }
-  },
-  {
-    "context": "AgentPanel || MessageEditor > Editor",
-    "unbind": {
-      "cmd-shift-l": "workspace::ToggleRightDock"
-    }
   }
 ]

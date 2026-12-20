@@ -101,19 +101,7 @@
       {
         "hooks": [
           {
-            "command": "~/.claude/hooks/ask-risky-rm.sh",
-            "type": "command"
-          },
-          {
-            "command": "~/.claude/hooks/no-poll-loops.sh",
-            "type": "command"
-          },
-          {
-            "command": "~/.claude/hooks/prefer-python3.sh",
-            "type": "command"
-          },
-          {
-            "command": "~/.claude/hooks/prefer-rg-fd.sh",
+            "command": "~/.claude/hooks/bash-guards.sh",
             "type": "command"
           }
         ],
@@ -201,7 +189,7 @@
       }
     ]
   },
-  "model": "fable",
+  "model": "opus",
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "medium"
@@ -218,6 +206,7 @@
       "Bash(* | wc*)",
       "Bash(./vendor/bin/pint *)",
       "Bash(./vendor/bin/sail *)",
+      "Bash(ast-grep run *)",
       "Bash(basename *)",
       "Bash(black --check*)",
       "Bash(black --diff*)",
@@ -230,12 +219,12 @@
       "Bash(false *)",
       "Bash(fd *)",
       "Bash(find *)",
-      "Bash(gh api repos/:owner/:repo/pulls/$(gh pr view --json number --jq .number)/comments:*)",
       "Bash(gh auth status*)",
       "Bash(gh pr *)",
       "Bash(git *)",
       "Bash(grep *)",
       "Bash(head *)",
+      "Bash(hyperfine *)",
       "Bash(jira issue link:*)",
       "Bash(jira issue move:*)",
       "Bash(jira issue view *)",
@@ -256,14 +245,23 @@
       "Bash(pydoc *)",
       "Bash(pylint *)",
       "Bash(pytest *)",
+      "Bash(qmd get *)",
+      "Bash(qmd multi-get *)",
+      "Bash(qmd query *)",
+      "Bash(qmd search *)",
+      "Bash(qmd status*)",
       "Bash(readlink *)",
       "Bash(realpath *)",
       "Bash(rg *)",
       "Bash(rtk *gh pr merge *)",
       "Bash(sed -n *)",
+      "Bash(sonar api get *)",
+      "Bash(sonar auth status*)",
+      "Bash(sonar list *)",
       "Bash(sort *)",
       "Bash(tail *)",
       "Bash(test *)",
+      "Bash(tldr *)",
       "Bash(tree *)",
       "Bash(true *)",
       "Bash(type *)",
@@ -339,38 +337,12 @@
   "preferredNotifChannel": "terminal_bell",
   "skillOverrides": {
     "agent-browser": "off",
-    "ccc": "off",
-    "claude": "off",
-    "close-spec": "off",
-    "cmux": "off",
-    "compare-screenshots": "off",
+    "codex": "off",
     "custom-code-review-html": "off",
     "custom-gh-comment-footer": "off",
     "custom-gh-pr-reading-guide": "off",
     "custom-gh-pr-summary-comment": "off",
-    "difit-review": "off",
-    "eval-skills": "off",
-    "explore-unknowns": "off",
-    "figma": "off",
-    "figma-implement-design": "off",
-    "find-docs": "off",
-    "find-skills": "off",
-    "gh-fix-ci": "off",
-    "implement-spec": "off",
-    "implement-spec-with-codex": "off",
-    "llm-wiki": "off",
-    "no-ai-slop": "off",
-    "playwright": "off",
-    "playwright-cli": "off",
-    "playwright-interactive": "off",
-    "preview-shots": "off",
-    "renderer": "off",
-    "screenshot-critique": "off",
-    "sentry": "off",
-    "sentry-cli": "off",
-    "write-docs": "off",
-    "write-spec": "off",
-    "write-tests": "off"
+    "difit-review": "off"
   },
   "skipAutoPermissionPrompt": true,
   "statusLine": {

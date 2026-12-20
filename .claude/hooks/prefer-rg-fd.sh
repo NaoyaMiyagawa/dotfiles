@@ -13,11 +13,14 @@
 #
 # Composes with rtk-rewrite.sh: each hook gets its own stdin copy, denials win.
 
+input=$(cat)
+[[ $input != *grep* && $input != *find* ]] && exit 0
+
 if ! command -v jq >/dev/null 2>&1; then
   exit 0
 fi
 
-cmd=$(jq -r '.tool_input.command // empty')
+cmd=$(jq -r '.tool_input.command // empty' <<<"$input")
 [ -z "$cmd" ] && exit 0
 
 deny() {
@@ -63,7 +66,7 @@ while IFS= read -r pipeline; do
     tok="${tokens[$i]}"
     case "$tok" in
       *=*) i=$((i + 1)); continue ;;
-      sudo|time|nice|env|command|builtin|exec) i=$((i + 1)); continue ;;
+      sudo|time|nice|env|command|builtin|exec|rtk) i=$((i + 1)); continue ;;
       *) break ;;
     esac
   done

@@ -56,12 +56,14 @@ is_risky_target() {
   return 1
 }
 
+# 1. Read the command and the session's working directory from stdin.
+input=$(cat)
+[[ $input != *rm* ]] && exit 0
+
 if ! command -v jq >/dev/null 2>&1; then
   exit 0
 fi
 
-# 1. Read the command and the session's working directory from stdin.
-input=$(cat)
 cmd=$(jq -r '.tool_input.command // empty' <<<"$input")
 [[ $cmd != *rm* ]] && exit 0
 

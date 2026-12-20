@@ -38,11 +38,6 @@
     },
     "agent": {
         "default_width": 300.0,
-        "default_model": {
-            "provider": "copilot_chat",
-            "model": "gpt-4.1",
-            "enable_thinking": false,
-        },
         "dock": "right",
         "favorite_models": [],
         "model_parameters": [],
@@ -133,7 +128,6 @@
             "storage/framework",
         ],
     },
-    "file_scan_exclusions": ["vendor/accredify/**"],
     "agent_servers": {
         "github-copilot-cli": {
             "type": "registry",
@@ -213,7 +207,6 @@
             "formatter": {
                 "language_server": { "name": "phpantom" },
             },
-            // "language_servers": ["intelephense", "!phpantom", "!phpactor", "!phptools", "..."],
             "soft_wrap": "none",
             "format_on_save": "on",
         },

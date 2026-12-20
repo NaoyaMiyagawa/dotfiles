@@ -21,9 +21,6 @@ _dotfiles_is_human || return 0
 source "$DOTFILES_PATH/.config/zsh/function.zsh"
 source "$DOTFILES_PATH/.config/zsh/alias.zsh"
 
-# Restore last directory for this cmux workspace
-cmux-restore-dir
-
 # ----------------------------------------------------------------------------
 # General & Keybindings
 # ----------------------------------------------------------------------------
@@ -40,7 +37,6 @@ REPORTTIME=3
 # ----------------------------------------------------------------------------
 # Completion
 # ----------------------------------------------------------------------------
-autoload -Uz add-zsh-hook
 autoload -U colors && colors
 zstyle ':completion:*' list-colors "${LS_COLORS}"
 zstyle ':completion:*:default' menu select=2
@@ -133,25 +129,44 @@ export FZF_DEFAULT_OPTS="\
 --marker='✓' \
 --color=bg+:#283457,fg:#c0caf5,fg+:#ffffff,hl:#e0af68,hl+:#ffcf70,pointer:#7aa2f7,prompt:#7aa2f7,gutter:-1,separator:#2f3549,info:#565f89"
 
+# Cache static shell-init scripts by resolved binary version + mtime so new tabs
+# source byte-compiled zsh (~1ms) instead of forking four `init zsh` processes (~35ms).
+_dotfiles_cached_init() {
+    local cmd=$1; shift
+    local bin=${commands[$cmd]:-}
+    [[ -n $bin ]] || return 1
+    local cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
+    local ver=${${${bin:A}:h:h}:t}
+    local cache="$cache_dir/${cmd}-${ver}.zsh"
+    if [[ ! -f $cache || $bin -nt $cache ]]; then
+        local tmp="$cache_dir/.${cmd}.tmp.$$"
+        if mkdir -p "$cache_dir" 2>/dev/null && "$@" >"$tmp" 2>/dev/null && [[ -s $tmp ]]; then
+            rm -f "$cache_dir/${cmd}-"*.zsh*(N)
+            mv -f "$tmp" "$cache"
+            zcompile "$cache" 2>/dev/null || true
+        else
+            rm -f "$tmp" 2>/dev/null
+            eval "$("$@")"
+            return
+        fi
+    fi
+    source "$cache"
+}
+
 # fzf: Ctrl-T file search, Alt-C cd (zhist below owns Ctrl-R)
-if command -v fzf >/dev/null 2>&1; then
-    source <(fzf --zsh)
-fi
+(( $+commands[fzf] )) && _dotfiles_cached_init fzf fzf --zsh
 
 # zhist (babarot/zsh-history): Ctrl-R history search with date separators & repo/worktree scopes
-if command -v zhist >/dev/null 2>&1; then
-    eval "$(zhist init zsh)"
-fi
+(( $+commands[zhist] )) && _dotfiles_cached_init zhist zhist init zsh
 
-# mise: direct PATH activation in interactive shells (agents use mise/shims from path.zsh)
-if command -v mise >/dev/null 2>&1; then
+# mise: direct PATH activation in interactive shells (computes live PATH, so never cached;
+# agents use mise/shims from path.zsh)
+if (( $+commands[mise] )); then
     eval "$(mise activate zsh)"
 fi
 
 # direnv (human interactive shells only)
-if command -v direnv >/dev/null 2>&1; then
-    eval "$(direnv hook zsh)"
-fi
+(( $+commands[direnv] )) && _dotfiles_cached_init direnv direnv hook zsh
 
 # Homebrew zsh plugins (install via `make brew`)
 if [[ -f /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
@@ -164,12 +179,7 @@ fi
 
 # Prompt theme (starship)
 source "$DOTFILES_PATH/.config/zsh/prompt_theme.zsh"
-
-# cmux: clear sidebar state when shell exits so stale Claude info doesn't linger
-_cmux_shell_exit() {
-    [[ -n "$CMUX_SURFACE_ID" ]] && command -v cmux >/dev/null 2>&1 && cmux claude-hook stop 2>/dev/null || true
-}
-add-zsh-hook zshexit _cmux_shell_exit
+unfunction _dotfiles_cached_init
 
 export PATH="$HOME/.local/bin:$PATH"
 

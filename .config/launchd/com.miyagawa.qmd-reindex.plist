@@ -15,6 +15,11 @@
 
     <key>ProgramArguments</key>
     <array>
+        <string>/usr/bin/lockf</string>
+        <string>-s</string>
+        <string>-t</string>
+        <string>0</string>
+        <string>/tmp/qmd-reindex.lock</string>
         <string>/bin/sh</string>
         <string>-c</string>
         <string>qmd update &amp;&amp; qmd embed</string>

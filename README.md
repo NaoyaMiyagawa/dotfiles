@@ -6,15 +6,15 @@ macOS dotfiles designed for an **AI-agent-first** workflow: AI coding agents (Cl
 
 | Path | What it holds |
 | --- | --- |
-| `.ai/AGENTS.md` | Single source of truth for global agent rules (loaded by Claude Code, Codex, and Antigravity/Gemini) |
+| `.ai/AGENTS.md` | Single source of truth for global agent rules, branching, skill triggers, review routing, and communication (loaded by Claude Code, Codex, and Antigravity/Gemini) |
 | `.ai/skills/` | Shared agent skills (`custom-*` are tracked here; third-party skills are untracked symlinks) |
-| `.ai/agents/`, `.ai/commands/`, `.ai/docs/` | Shared subagent definitions, custom commands, and agent reference docs |
-| `.claude/` | Claude Code config (`CLAUDE.md`, `settings.json`, `hooks/`, `scheduled-tasks/`, `themes/`) |
-| `.gemini/` | Antigravity/Gemini config (`GEMINI.md`, `config/skills`) |
+| `.ai/agents/`, `.ai/commands/`, `.ai/docs/` | Shared subagent definitions, custom commands, and reviewer/Codex routing docs |
+| `.claude/` | Claude Code config (`CLAUDE.md`, `settings.json`, fast-path `hooks/`, `scheduled-tasks/`, `themes/`) |
+| `.gemini/` | Antigravity/Gemini config (`GEMINI.md`, `config/skills.json`) |
 | `.config/zsh/` | Split zsh config (`path.zsh`, `env.zsh`, `alias.zsh`, `function.zsh`, `prompt_theme.zsh`) |
 | `.config/git/` | Global git config (`config`, `ignore`, `conf.d/alias.conf`, `conf.d/delta.conf`) |
-| `.config/` | App configs (`zed`, `karabiner`, `mise`, `zhist`, `starship.toml`, `t3code/themes`, `phpantom_lsp`, `vscode/custom.css`) |
-| `.githooks/` | Local `pre-commit` hook (privacy blocklist check + `zsh -n`) |
+| `.config/` | App configs (`zed`, `karabiner`, `mise`, `zhist`, `starship.toml`, `t3code/themes`, `phpantom_lsp`, `vscode/custom.css`, `launchd`) |
+| `.githooks/` | Local `pre-commit` hook (privacy blocklist, shell/JSON syntax, and hook self-tests) |
 | `bin/` | Helper scripts referenced by hooks (`ccstatusline-rounded`) |
 | `Brewfile` | Curated Homebrew formulae and casks (`make brew`) |
 | `Makefile` | Single-entry setup, explicit symlink manifest, and shell/hook tests |
@@ -23,7 +23,7 @@ macOS dotfiles designed for an **AI-agent-first** workflow: AI coding agents (Cl
 
 - **`.zshenv`** (every shell): detects whether the shell is human (`_dotfiles_is_human`: interactive + TTY + no agent env markers like `CLAUDECODE`, `AI_AGENT`, `CODEX_*`, `ANTIGRAVITY_AGENT`, `CI`). Loads shared `PATH` (`path.zsh`) and non-secret env (`env.zsh`). Sets `EDITOR=true`, `GIT_EDITOR=true`, `PAGER=cat`, `GIT_PAGER=cat` for agents and non-TTY shells, and unsets them for human TTYs.
 - **`.zprofile`** (login shells): re-sources `path.zsh` after macOS `path_helper` so Herd, `mise`, and Homebrew always beat `/usr/bin`.
-- **`.zshrc`** (interactive shells): returns immediately if `! _dotfiles_is_human`. Human terminals load `function.zsh`, `alias.zsh`, `fzf` (`Ctrl+U` `fzf-cdr`, `Ctrl+T`, `Alt+C`), `zhist` (`Ctrl+R`), `mise activate zsh`, `direnv`, Homebrew `zsh-autosuggestions` & `zsh-syntax-highlighting`, and `starship`.
+- **`.zshrc`** (interactive shells): returns immediately if `! _dotfiles_is_human`. Human terminals load `function.zsh`, `alias.zsh`, byte-compiled cached shell inits (`fzf`, `zhist`, `direnv`, `starship`, auto-invalidated on binary upgrades), dynamic `mise activate zsh`, and Homebrew `zsh-autosuggestions` & `zsh-syntax-highlighting`.
 
 ## Setup on a new Mac
 

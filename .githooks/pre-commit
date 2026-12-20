@@ -6,10 +6,15 @@
 #   1. Privacy check: grep added lines in the staged diff against an untracked
 #      local blocklist (.git/private-terms.txt, one pattern per line). Blocks
 #      accidental commits of employer/org/work repo names or emails.
-#   2. Zsh syntax check: run `zsh -n` on any staged zsh config files.
+#   2. Shell syntax check: run `zsh -n` on staged zsh files and `bash -n` on
+#      staged bash scripts.
+#   3. JSON check: run `jq empty` on staged standard JSON files (skipping JSONC
+#      editor configs under `.config/zed/` and `.vscode/`).
+#   4. Hook test suite: when any file under `.claude/hooks/` is staged, run the
+#      hook self-tests so broken guards cannot land.
 #
-# Exit 0 proves no blocked private terms were added and all staged zsh files
-# parse cleanly.
+# Exit 0 proves no blocked private terms were added and all staged configs and
+# hooks parse and pass self-tests.
 
 set -euo pipefail
 
@@ -36,16 +41,43 @@ check_privacy() {
     fi
 }
 
-# Validate syntax of any staged zsh files.
-check_zsh_syntax() {
-    local -a zsh_files
-    zsh_files=(${(f)"$(git diff --cached --name-only --diff-filter=ACM | grep -E '(^|/)\.(zshenv|zprofile|zshrc)$|\.zsh$' || true)"})
-    local f
-    for f in "${zsh_files[@]}"; do
+# Validate syntax of any staged zsh or bash files.
+check_shell_syntax() {
+    local -a staged
+    staged=(${(f)"$(git diff --cached --name-only --diff-filter=ACM || true)"})
+    local f first_line
+    for f in "${staged[@]}"; do
         [[ -n "$f" && -f "$f" ]] || continue
-        if ! zsh -n "$f"; then
-            FAILED=1
+        first_line="$(head -n 1 "$f" 2>/dev/null || true)"
+        if [[ "$f" =~ '(^|/)\.(zshenv|zprofile|zshrc)$|\.zsh$' || "$first_line" == *zsh* ]]; then
+            zsh -n "$f" || FAILED=1
+        elif [[ "$f" == *.sh || "$first_line" == *bash* || "$first_line" == "#!/bin/sh"* ]]; then
+            bash -n "$f" || FAILED=1
         fi
+    done
+}
+
+# Validate syntax of staged strict JSON files (excluding Zed/VS Code JSONC files).
+check_json_syntax() {
+    (( $+commands[jq] )) || return 0
+    local -a json_files
+    json_files=(${(f)"$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.json$' | grep -vE '^(\.config/zed|\.vscode)/' || true)"})
+    local f
+    for f in "${json_files[@]}"; do
+        [[ -n "$f" && -f "$f" ]] || continue
+        jq empty "$f" || FAILED=1
+    done
+}
+
+# Run Claude hook test suites when any hook script or test is staged.
+check_hook_tests() {
+    local touched
+    touched="$(git diff --cached --name-only --diff-filter=ACM | grep -E '^\.claude/hooks/' || true)"
+    [[ -n "$touched" ]] || return 0
+    local t
+    for t in .claude/hooks/*.test.sh; do
+        [[ -f "$t" ]] || continue
+        bash "$t" >/dev/null || FAILED=1
     done
 }
 
@@ -55,9 +87,19 @@ check_zsh_syntax() {
 check_privacy
 
 # ----------------------------------------------------------------------------
-# Step 2: Zsh syntax check
+# Step 2: Shell syntax check
 # ----------------------------------------------------------------------------
-check_zsh_syntax
+check_shell_syntax
+
+# ----------------------------------------------------------------------------
+# Step 3: JSON check
+# ----------------------------------------------------------------------------
+check_json_syntax
+
+# ----------------------------------------------------------------------------
+# Step 4: Hook test suite
+# ----------------------------------------------------------------------------
+check_hook_tests
 
 if (( FAILED )); then
     print -u2 ""

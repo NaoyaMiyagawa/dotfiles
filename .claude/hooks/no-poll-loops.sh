@@ -15,11 +15,13 @@
 # Composes with prefer-rg-fd.sh / rtk-rewrite.sh: each hook gets its own stdin
 # copy, denials win.
 
+input=$(cat)
+[[ $input != *sleep* ]] && exit 0
+
 if ! command -v jq >/dev/null 2>&1; then
   exit 0
 fi
 
-input=$(cat)
 cmd=$(jq -r '.tool_input.command // empty' <<<"$input")
 [ -z "$cmd" ] && exit 0
 

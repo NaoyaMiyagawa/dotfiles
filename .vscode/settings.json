@@ -1,8 +1,9 @@
 {
-  // ~/.claude, ~/.codex and ~/.config are symlinks INTO this repo, so their runtime data
-  // (transcripts, plugin clones, caches) lands here. Git ignores it; the editor's watcher
-  // and explorer do not, so hide it explicitly. Tracked config and skills stay visible.
+  // Hide untracked runtime data, caches, and symlinked tool directories (such as
+  // ~/.gemini/config -> .gemini/config) from the VS Code explorer, watcher, and search.
+  // Tracked config and skills stay visible.
   "files.exclude": {
+    "node_modules": true,
     ".claude/backups": true,
     ".claude/cache": true,
     ".claude/daemon": true,
@@ -42,9 +43,14 @@
     ".codex/worktrees": true,
     ".codex/*-locks": true,
     ".config/opencode": true,
-    ".config/raycast": true
+    ".config/raycast": true,
+    ".gemini/config/node_modules": true,
+    ".gemini/config/plugins": true,
+    ".gemini/config/projects": true,
+    ".gemini/config/sidecars": true
   },
   "files.watcherExclude": {
+    "**/node_modules/**": true,
     "**/.claude/backups/**": true,
     "**/.claude/cache/**": true,
     "**/.claude/daemon/**": true,
@@ -82,9 +88,14 @@
     "**/.codex/worktrees/**": true,
     "**/.codex/*-locks/**": true,
     "**/.config/opencode/**": true,
-    "**/.config/raycast/**": true
+    "**/.config/raycast/**": true,
+    "**/.gemini/config/node_modules/**": true,
+    "**/.gemini/config/plugins/**": true,
+    "**/.gemini/config/projects/**": true,
+    "**/.gemini/config/sidecars/**": true
   },
   "search.exclude": {
+    "node_modules": true,
     ".claude/plugins": true,
     ".claude/projects": true,
     ".claude/file-history": true,
@@ -95,6 +106,10 @@
     ".codex/archived_sessions": true,
     ".codex/vendor_imports": true,
     ".config/opencode": true,
-    ".config/raycast": true
+    ".config/raycast": true,
+    ".gemini/config/node_modules": true,
+    ".gemini/config/plugins": true,
+    ".gemini/config/projects": true,
+    ".gemini/config/sidecars": true
   }
 }

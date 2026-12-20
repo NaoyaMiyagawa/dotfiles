@@ -18,9 +18,10 @@
 MARKER='<!-- dependabot-assessment -->'
 MANIFEST_RE='(^|/)(package\.json|package-lock\.json|npm-shrinkwrap\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|composer\.json|composer\.lock)$'
 
-command -v jq >/dev/null 2>&1 && command -v gh >/dev/null 2>&1 || exit 0
-
 input=$(cat)
+[[ $input == *gh* || $input == *git* ]] || exit 0
+
+command -v jq >/dev/null 2>&1 && command -v gh >/dev/null 2>&1 || exit 0
 
 # --- 1. Only PR creation and pushes ---
 cmd=$(printf '%s' "$input" | jq -r '.tool_input.command // empty' | tr '\n' ' ')

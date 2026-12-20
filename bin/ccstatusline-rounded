@@ -1,5 +1,19 @@
 #!/bin/sh
-# ccstatusline hardcodes one decimal place on its percentage widgets
-# (toFixed(1) in every usage/context widget, no precision setting),
-# so round NN.N% -> NN% here instead.
-npx -y ccstatusline@latest "$@" | perl -pe 's/(\d+\.\d+)%/sprintf("%.0f%%", $1)/ge'
+# Render the Claude Code statusline with integer percentages.
+#
+# ccstatusline hardcodes one decimal place on percentage widgets (toFixed(1)
+# with no precision setting). Prefer a local `ccstatusline` binary to avoid
+# `npx` resolution overhead on every status refresh, falling back to `npx`.
+#
+# Flow:
+#   1. Run `ccstatusline` directly when installed, otherwise `npx -y ccstatusline@latest`.
+#   2. Round every `NN.N%` widget value to `NN%`.
+#
+# Exit 0 prints the rounded statusline.
+
+# 1. Invoke ccstatusline (local binary first, npx fallback) and 2. round percentages.
+if command -v ccstatusline >/dev/null 2>&1; then
+    ccstatusline "$@"
+else
+    npx -y ccstatusline@latest "$@"
+fi | perl -pe 's/(\d+\.\d+)%/sprintf("%.0f%%", $1)/ge'

@@ -23,10 +23,6 @@
 !/bin/
 !/bin/**
 
-# scripts (repo maintenance / migration helpers)
-!/scripts/
-!/scripts/**
-
 # git hooks (activated via `make install` -> core.hooksPath)
 !/.githooks/
 !/.githooks/**
@@ -58,6 +54,7 @@
 !/.claude/CLAUDE.md
 !/.claude/settings.json
 !/.claude/hooks/
+!/.claude/hooks/bash-guards.sh
 !/.claude/hooks/no-poll-loops.sh
 !/.claude/hooks/dependency-assess-reminder.sh
 !/.claude/hooks/prefer-python3.sh
@@ -80,9 +77,9 @@
 /.config/zsh/secrets.local.zsh
 /.config/zsh/secrets.human.local.zsh
 
-# .gemini (whitelist tracked config/symlinks only; keep runtime data/tokens ignored)
+# .gemini (whitelist tracked config only; keep runtime data/tokens ignored)
 !/.gemini/
 /.gemini/**
 !/.gemini/GEMINI.md
 !/.gemini/config/
-!/.gemini/config/skills
+!/.gemini/config/skills.json

@@ -6,31 +6,13 @@
 # zsh hooks
 # ----------------------------------------------------------------------------
 
-# update terminal (and cmux sidebar) with current working directory via OSC 7
-# also persist last CWD per cmux workspace for session restore
+# Emit OSC 7 so modern terminals (T3 Code, Ghostty, WezTerm, iTerm2) track $PWD.
 _update_cwd() {
     printf "\e]7;file://%s%s\a" "$HOST" "$PWD"
-    if [[ -n "$CMUX_WORKSPACE_ID" ]]; then
-        local dir="${XDG_CACHE_HOME:-$HOME/.cache}/cmux-dirs"
-        mkdir -p "$dir"
-        echo "$PWD" > "$dir/$CMUX_WORKSPACE_ID"
-    fi
 }
 autoload -Uz add-zsh-hook
 add-zsh-hook chpwd _update_cwd
 _update_cwd  # emit once on shell start
-
-# restore last saved directory for this cmux workspace (call from shell startup or manually)
-cmux-restore-dir() {
-    if [[ -n "$CMUX_WORKSPACE_ID" ]]; then
-        local saved="${XDG_CACHE_HOME:-$HOME/.cache}/cmux-dirs/$CMUX_WORKSPACE_ID"
-        if [[ -f "$saved" ]]; then
-            local dir
-            dir=$(cat "$saved")
-            [[ -d "$dir" ]] && cd "$dir"
-        fi
-    fi
-}
 
 # control commands to record in history
 zshaddhistory() {
@@ -44,21 +26,26 @@ zshaddhistory() {
 # ----------------------------------------------------------------------------
 # fuzzy-cd : change directory using fuzzy search
 # ----------------------------------------------------------------------------
-# the -o -path entries are exclusion paths
 # NOTE: named `fuzzy-cd` (not `fd`) to avoid shadowing the sharkdp/fd binary
 fuzzy-cd() {
     local dir
-    dir=$(find ${1:-.} \( -path '*/\.*' \
-        -o -path '\./Music/*' \
-        -o -path '\./Library/*' \
-        -o -path '*/vendor/*' \
-        -o -path '*/vendors/*' \
-        -o -path '*/node_modules/*' \
-        -o -path '*/.git/*' \
-        -o -path '*/dist/*' \
-        -o -path '*/build/*' \
-        \) -prune -o -type d -print 2>/dev/null | fzf +m) &&
-        cd "$dir"
+    if (( $+commands[fd] )); then
+        dir=$(fd --type d \
+            --exclude Music --exclude Library --exclude vendor --exclude vendors \
+            --exclude node_modules --exclude dist --exclude build \
+            . "${1:-.}" 2>/dev/null | fzf +m)
+    else
+        dir=$(find "${1:-.}" \( -path '*/\.*' \
+            -o -path '\./Music/*' \
+            -o -path '\./Library/*' \
+            -o -path '*/vendor/*' \
+            -o -path '*/vendors/*' \
+            -o -path '*/node_modules/*' \
+            -o -path '*/.git/*' \
+            -o -path '*/dist/*' \
+            -o -path '*/build/*' \
+            \) -prune -o -type d -print 2>/dev/null | fzf +m)
+    fi && [[ -n "$dir" ]] && cd "$dir"
 }
 
 # ----------------------------------------------------------------------------
@@ -79,20 +66,12 @@ fssh() {
 # ----------------------------------------------------------------------------
 # fzf-cdr [Ctrl + U] : fuzzy search of recently visited directories
 # ----------------------------------------------------------------------------
-# load the required shell functions
-autoload -Uz add-zsh-hook
-autoload -Uz cdr
-autoload -Uz chpwd_recent_dirs
-
-# cdr
-if [[ -n $(echo ${^fpath}/chpwd_recent_dirs(N)) && -n $(echo ${^fpath}/cdr(N)) ]]; then
-    autoload -Uz chpwd_recent_dirs cdr add-zsh-hook
-    add-zsh-hook chpwd chpwd_recent_dirs
-    zstyle ':completion:*' recent-dirs-insert both
-    zstyle ':chpwd:*' recent-dirs-default true
-    zstyle ':chpwd:*' recent-dirs-max 1000
-    zstyle ':chpwd:*' recent-dirs-file "$HOME/.cache/chpwd-recent-dirs"
-fi
+autoload -Uz cdr chpwd_recent_dirs
+add-zsh-hook chpwd chpwd_recent_dirs
+zstyle ':completion:*' recent-dirs-insert both
+zstyle ':chpwd:*' recent-dirs-default true
+zstyle ':chpwd:*' recent-dirs-max 1000
+zstyle ':chpwd:*' recent-dirs-file "${XDG_CACHE_HOME:-$HOME/.cache}/chpwd-recent-dirs"
 # fzf-cdr
 function fzf-cdr () {
     local selected_dir="$(cdr -l | sed 's/^[0-9]\+ \+//' | awk -F" " '{print $2}' | fzf --prompt='cdr > ' --query "$LBUFFER")"

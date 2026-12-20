@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "exclude": [
+        "agent-browser",
+        "custom-code-review-html",
+        "custom-gh-comment-footer",
+        "custom-gh-pr-reading-guide",
+        "custom-gh-pr-summary-comment",
+        "difit-review"
+      ],
+      "path": "~/dotfiles/.ai/skills"
+    }
+  ]
+}

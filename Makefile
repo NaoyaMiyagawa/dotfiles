@@ -16,8 +16,7 @@ CODEX_AI_LINKS  := commands skills
 check-uninverted:
 	@for dir in .config .claude .codex; do \
 		if [ -L "$(HOME)/$$dir" ]; then \
-			echo "ERROR: $(HOME)/$$dir is still a whole-directory symlink." >&2; \
-			echo "Run ./scripts/invert-symlinks.sh from a plain terminal (with agents quit) first." >&2; \
+			echo "ERROR: $(HOME)/$$dir is a whole-directory symlink. Replace it with a real directory before running make install." >&2; \
 			exit 1; \
 		fi; \
 	done
@@ -49,9 +48,12 @@ brew: ## Install CLI tools, zsh plugins, mise, zhist, and Herd from Brewfile
 	@echo '==> Installing CLI tools via brew bundle.'
 	brew bundle --file=$(DOTPATH)/Brewfile
 
-test: ## Verify zsh syntax, login/agent shell invariants, and Claude hook tests
-	@echo '==> Checking zsh syntax...'
-	@zsh -n $(DOTPATH)/.zshenv $(DOTPATH)/.zprofile $(DOTPATH)/.zshrc $(DOTPATH)/.config/zsh/*.zsh
+test: ## Verify shell/JSON syntax, login/agent shell invariants, and Claude hook tests
+	@echo '==> Checking zsh & bash syntax...'
+	@zsh -n $(DOTPATH)/.zshenv $(DOTPATH)/.zprofile $(DOTPATH)/.zshrc $(DOTPATH)/.config/zsh/*.zsh $(DOTPATH)/.githooks/pre-commit
+	@bash -n $(DOTPATH)/.claude/hooks/*.sh $(DOTPATH)/bin/ccstatusline-rounded
+	@echo '==> Checking JSON configs...'
+	@jq empty $(DOTPATH)/.claude/settings.json $(DOTPATH)/.claude/themes/*.json $(DOTPATH)/.config/t3code/themes/*.json $(DOTPATH)/.gemini/config/skills.json
 	@echo '==> Checking login shell PATH order...'
 	@env -i HOME="$(HOME)" PATH=/usr/bin:/bin zsh -lc '[[ "$$(command -v git)" == /opt/homebrew/* ]] || { echo "FAIL: git=$$(command -v git)" >&2; exit 1; }'
 	@echo '==> Checking agent shell isolation...'
@@ -60,6 +62,18 @@ test: ## Verify zsh syntax, login/agent shell invariants, and Claude hook tests
 		[[ "$$EDITOR" == "true" && "$$PAGER" == "cat" ]] || { echo "FAIL: EDITOR=$$EDITOR PAGER=$$PAGER" >&2; exit 1; }; \
 		n=$$(alias | grep -vE "^(run-help|which-command)=" | wc -l | tr -d " "); \
 		[[ "$$n" == "0" ]] || { echo "FAIL: custom aliases=$$n" >&2; exit 1; }'
+	@echo '==> Checking cached interactive init helper...'
+	@tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; \
+		XDG_CACHE_HOME="$$tmp" DOTPATH="$(DOTPATH)" zsh -f -i -c ' \
+			source "$$DOTPATH/.config/zsh/path.zsh"; \
+			eval "$$(sed -n "/^_dotfiles_cached_init()/,/^}/p" "$$DOTPATH/.zshrc")"; \
+			for item in "fzf:fzf --zsh" "zhist:zhist init zsh" "direnv:direnv hook zsh" "starship:starship init zsh"; do \
+				cmd=$${item%%:*}; args=($${=item#*:}); \
+				(( $$+commands[$$cmd] )) || continue; \
+				_dotfiles_cached_init "$$cmd" "$${args[@]}"; \
+				files=("$$XDG_CACHE_HOME/zsh/$${cmd}-"*.zsh(N)); \
+				(( $${#files} == 1 )) || { echo "FAIL: cache missing for $$cmd" >&2; exit 1; }; \
+			done' </dev/null >/dev/null 2>&1
 	@echo '==> Running Claude hook test suites...'
 	@for t in $(DOTPATH)/.claude/hooks/*.test.sh; do bash "$$t"; done
 	@echo '==> All checks passed.'

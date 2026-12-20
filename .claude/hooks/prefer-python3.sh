@@ -10,11 +10,14 @@
 #
 # Composes with the other Bash hooks: each gets its own stdin copy, denials win.
 
+input=$(cat)
+[[ $input != *python* ]] && exit 0
+
 if ! command -v jq >/dev/null 2>&1; then
   exit 0
 fi
 
-cmd=$(jq -r '.tool_input.command // empty')
+cmd=$(jq -r '.tool_input.command // empty' <<<"$input")
 [ -z "$cmd" ] && exit 0
 
 # Analyze only real command positions, not prose: drop everything from the
@@ -35,7 +38,7 @@ while IFS= read -r segment; do
     tok="${tokens[$i]}"
     case "$tok" in
       *=*) i=$((i + 1)); continue ;;
-      sudo|time|nice|env|command|builtin|exec|xargs) i=$((i + 1)); continue ;;
+      sudo|time|nice|env|command|builtin|exec|xargs|rtk) i=$((i + 1)); continue ;;
       *) break ;;
     esac
   done
@@ -43,7 +46,7 @@ while IFS= read -r segment; do
 
   case "$first_cmd" in
     python | */bin/python)
-      jq -n --arg reason "Use \`python3\` instead of \`python\`: this machine has no unversioned \`python\` binary, so the command would fail with exit 127. Rerun the identical command with \`python3\` (it is on the Bash allowlist)." '{
+      jq -n --arg reason "Use \`python3\` instead of \`python\`: this machine has no unversioned \`python\` binary, so the command would fail with exit 127. Rerun the identical command with \`python3\`." '{
         hookSpecificOutput: {
           hookEventName: "PreToolUse",
           permissionDecision: "deny",
