@@ -6,7 +6,7 @@ description: Review my feedbacks to generated code or review comments and extrac
 Mine my feedback from the past 24 hours for coding-standard essence, and adopt what's durable into my dotfiles instructions.
 
 ## Sources
-- Claude Code session transcripts: my corrections/feedback on generated code.
+- Agent session transcripts (Claude Code, Codex user threads, and Antigravity/Gemini threads, including T3 Code): my corrections/feedback on generated code.
 - GitHub review comments I authored: for each repo inferred from the transcripts, e.g.
   `gh api "repos/<owner>/<repo>/pulls/comments?sort=created&direction=desc&per_page=100" --jq '[.[] | select(.user.login=="<my-login>" and .created_at > "<24h-ago ISO>") | {path, body, html_url}]'`
 
@@ -19,9 +19,9 @@ Run the bundled extractor — it already handles every trap below:
 ~/dotfiles/.claude/scheduled-tasks/daily-skills-retro/scripts/mine.sh <scratchpad>/mine <this-session-id>
 ```
 
-It shortlists `~/.claude/projects/**/*.jsonl` changed in the last 24h (skipping this run's own transcript and `subagents/`), then runs two jq programs from `scripts/` in one pass each:
-- `user-turns.jq` → `turns.jsonl`: user text turns, one JSON string per line, prefixed `### [<session>]`. Drops `<system-reminder>`, `<command-*>`, `<scheduled-task>` and skill-body blocks at the block level (dropping whole turns loses feedback that arrived with an attached reminder).
-- `difit-comments.jq` → `difit.txt`: inline review comments left through difit. These arrive as a **tool_result**, not a text turn, matching `=====\n<path>:L<n>\n<comment>`. This stream carried ~200 comments in Aug 2026 against ~30 in text turns — it is the primary source, not a supplement. Blocks mix authors: the agent preloads its own findings with `difit --comment`. A block is user feedback only when it sits under a `Reply N (User)` marker or reads in the user's terse imperative voice; multi-sentence explanatory prose and "Applied — …" notes are agent-authored and are not evidence.
+It shortlists recent (<24h) transcripts across `~/.claude/projects/**/*.jsonl` (skipping `subagents/`), `~/.codex/sessions/**/*.jsonl` (user threads only, skipping `codex_exec`, subagent, and `guardian_review` files), and Antigravity `transcript_full.jsonl` files under `~/.t3/userdata/providers/antigravity` and `~/.gemini/antigravity/brain` (skipping this run's own transcript). Then it runs two jq programs from `scripts/` in one pass each:
+- `user-turns.jq` → `turns.jsonl`: user text turns, one JSON string per line, prefixed `### [<provider>:<8-char-uuid>]` (`claude:`, `codex:`, `agy:`). Drops system/harness wrappers (`<system-reminder>`, `<t3_code_instructions>`, `<environment_context>`, `<command-*>`, `<scheduled-task>`, T3 orchestrator child briefs, and skill-body blocks) at the block level while keeping user text (including `<assistant_citations>` inline quote comments) verbatim.
+- `difit-comments.jq` → `difit.txt`: inline review comments left through difit across Claude `tool_result`, Codex `custom_tool_call_output`, and Antigravity tool output entries matching `=====\n<path>:L<n>\n<comment>`. Blocks mix authors: the agent preloads its own findings with `difit --comment`. A block is user feedback only when it sits under a `Reply N (User)` marker or reads in the user's terse imperative voice; multi-sentence explanatory prose and "Applied — …" notes are agent-authored and are not evidence.
 
 Skip transcripts whose only user turns are scheduled-task prompts — they contain no live feedback. A retro run re-reads earlier transcripts, so the same difit batch can show up under two sessions; check yesterday's skill commits before adopting something already absorbed.
 

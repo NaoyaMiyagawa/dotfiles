@@ -1,6 +1,7 @@
 ---
 name: custom-gh-comment-footer
 description: Standard footer for autonomous agent-posted GitHub comments (assessments, summaries). Skip on replies to people.
+disable-model-invocation: true
 ---
 
 # Agent Comment Footer

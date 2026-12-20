@@ -1,6 +1,7 @@
 ---
 name: custom-code-review-html
 description: Render a code review as a self-contained, triageable HTML report with markdown hand-off. Use when asked for an HTML code review page or invoked by custom-pr-review-brief HTML mode.
+disable-model-invocation: true
 ---
 
 # Code Review HTML Report

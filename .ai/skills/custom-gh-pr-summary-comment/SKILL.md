@@ -1,6 +1,7 @@
 ---
 name: custom-gh-pr-summary-comment
 description: Post a "changes summary" comment on the current branch's GitHub PR — a scannable, timeline-style entry describing what changed since the last summary, with deep links to any spec/doc/source it references. Use when the user asks to leave, post, or update a changes summary / progress summary comment on a PR.
+disable-model-invocation: true
 metadata:
   short-description: Post a scannable changes-summary comment on a PR
 ---

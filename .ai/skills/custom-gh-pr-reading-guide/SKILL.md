@@ -1,6 +1,7 @@
 ---
 name: custom-gh-pr-reading-guide
 description: Add a Mermaid mental-model diagram and ordered reading table to a GitHub PR description for unfamiliar subsystems, protocols, or type vocabularies.
+disable-model-invocation: true
 ---
 
 # PR Reading Guide

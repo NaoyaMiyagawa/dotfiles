@@ -6,6 +6,8 @@
 # Hand-maintained on purpose (NOT `brew bundle dump`) — add tools deliberately.
 #
 # Not on Homebrew, install separately:
+#   ccstatusline (Claude statusline, avoids npx @latest startup delay):
+#     pnpm add -g ccstatusline
 #   sonar (SonarQube CLI):
 #     curl -fsSL https://raw.githubusercontent.com/SonarSource/sonarqube-cli/refs/heads/master/user-scripts/install.sh | bash
 
