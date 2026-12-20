@@ -11,7 +11,7 @@
 Invoke these explicitly before starting; don't rely on automatic triggering:
 
 - Chained PRs: `gh-stack`. Root on the trunk from Branching (`gh stack init --base develop <first-branch>` or `--base main`); adopt a manual chain with `gh stack link <pr> <pr> ...`.
-- Project/module questions, planning or working in an unfamiliar module, or mapping product terms to code: `custom-obsidian-wiki-query` before reading code (holds specs, invariants, flags, and decisions).
+- Project/module questions, planning or working in an unfamiliar module, or mapping product terms to code (when `$OBSIDIAN_VAULT` is set): `custom-obsidian-wiki-query` before reading code (holds specs, invariants, flags, and decisions).
 - PHP: `custom-laravel-coding` (plus `custom-laravel-writing-tests` for Pest); its review gate is mandatory before presenting or committing.
 - React/TypeScript components, pages, or UI specs: `custom-react-coding`.
 - Shell scripts: `custom-shell-scripting`.

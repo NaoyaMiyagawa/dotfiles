@@ -10,6 +10,7 @@ Implements the **query** workflow of the vault's LLM Wiki method. The vault's ow
 
 ## Scope
 
+- Skip immediately if `$OBSIDIAN_VAULT` is unset (no Obsidian vault on this machine) and no `qmd` MCP `obsidian` collection is exposed.
 - Use for domain / spec / architecture / codebase questions that a project wiki may already answer.
 - Skip if the user wants a fresh code search unrelated to documented knowledge, or names the **LLM Wiki** app (outside this skill's scope).
 - Read-only by default. Only write pages back when the user asks or confirms.

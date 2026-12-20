@@ -11,6 +11,7 @@ conventions and workflows.
 
 ## Scope
 
+- Skip immediately if `$OBSIDIAN_VAULT` is unset (no Obsidian vault on this machine).
 - Use to add or update durable knowledge: requirements, specs, business rules, decisions, architecture, or a reusable answer.
 - Capture the *what* and *why* (intent, rules, constraints) — NOT code mechanics; those live in git.
 - Names the **LLM Wiki** app → outside this skill's scope. Pure Markdown-syntax questions → `obsidian:obsidian-markdown`.

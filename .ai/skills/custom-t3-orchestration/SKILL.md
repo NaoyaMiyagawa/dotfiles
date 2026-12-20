@@ -22,7 +22,7 @@ The orchestrator plans, briefs, merges, settles, and reports. It writes no imple
 
 ## Starting a child
 
-1. File the issue. Create its TaskNote (`custom-obsidian-tasknotes`).
+1. File the issue. When `$OBSIDIAN_VAULT` is set, create its TaskNote (`custom-obsidian-tasknotes`).
 2. Write the brief per [Briefs](#briefs).
 3. Call `t3_thread_launch` with `workspaceStrategy: {type: "worktree", baseRef: "origin/<default>", startFromOrigin: true, branch: "feat/<issue>-<slug>"}`, the orchestrator's runtime mode, an explicit model, and `notifyOnCompletion: true` as a backup wake. Ticket-sized children must be top-level threads so they show in the user's sidebar. Do not use `delegate_task` for them: its sub-agents never appear there.
 4. Call `link_issue` on the child thread.
@@ -57,13 +57,13 @@ When a child reports ready:
 
 1. Run the repo's merge check. Confirm that the suite passed on the exact head SHA you are merging and that a review file exists for that head. If the check returns "rerun suite" or "conflict", call `t3_thread_send` to tell the child to rebase.
 2. Call `pull_request_merge` with squash and `expectedHeadSha`.
-3. Settle the child (`t3_thread_organize settle`) and set its TaskNote to done.
+3. Settle the child (`t3_thread_organize settle`) and, when `$OBSIDIAN_VAULT` is set, set its TaskNote to done.
 4. Pull the default branch, then sweep the app's dev log for new errors. For each new error, file an issue and start a child without asking the user.
 5. Post unfixed review notes to the repo's running notes issue.
 6. Route each lesson in the child's report to one place. Drop anything the code, git history, or rules already record.
    - A fact children need goes in the repo's rules file, by PR, so every model sees it.
    - An orchestrator habit goes to the project's memory.
-   - A spec or decision goes to the wiki (`custom-obsidian-wiki-write`).
+   - A spec or decision goes to the wiki (`custom-obsidian-wiki-write`) when `$OBSIDIAN_VAULT` is set, else to repo docs.
    - A lesson that comes up a second time becomes an issue for a script or check that enforces it. Delete the prose once that check lands.
 
 Children never merge, even when the user approves in the child thread.
