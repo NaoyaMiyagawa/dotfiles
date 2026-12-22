@@ -64,7 +64,7 @@ A self-review by the same model that wrote the code shares its blind spots. Get 
 
 ```bash
 cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
-timeout 600 codex exec -p delegated -m gpt-6.2-sol -c model_reasoning_effort=medium -o <scratchpad>/codex-review.md "Review the diff from \`git diff <base>...HEAD\` (or \`gh pr diff\`). Check bugs, edge cases, risks, and missing tests against these standards files: <exact list of loaded skill paths>. Flag violations with file:line and a concrete fix. Do not edit files." < /dev/null
+timeout 600 codex exec -p delegated --sandbox read-only -m gpt-6.2-sol -c model_reasoning_effort=medium -o <scratchpad>/codex-review.md "Review the diff from \`git diff <base>...HEAD\` (or \`gh pr diff\`). Check bugs, edge cases, risks, and missing tests against these standards files: <exact list of loaded skill paths>. Flag violations with file:line and a concrete fix. Do not edit files." < /dev/null
 ```
 
 Fold Codex's findings into the output: **attribute them** (e.g. "Codex flagged …") and reconcile disagreements with your own pass rather than blindly accepting or discarding them. You own correctness.

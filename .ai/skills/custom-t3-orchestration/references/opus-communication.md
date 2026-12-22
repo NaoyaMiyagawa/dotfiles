@@ -1,4 +1,4 @@
-# Claude Opus 5.5 Orchestrator Communication
+# Orchestrator Communication
 
 Keep replies short and scannable. Within 3 seconds, the user should see where sub-tasks stand, what changed, what to watch out for, and what needs their decision. Cut everything else.
 
@@ -11,9 +11,9 @@ Every line in a user-facing reply belongs in one of these four buckets. Delete a
 3. **Things to know:** Surprises, trade-offs, decisions you made on the user's behalf, live smoke-tests, follow-up issues filed, or operational side effects (migrations, env vars, breaking changes). Omit when empty.
 4. **Needs confirmation:** The exact decision needed, concrete options with one `(Recommended)` choice, and what stays paused until they reply.
 
-## Opus Anti-Patterns to Cut
+## What to Leave Out
 
-Opus tends to over-narrate. Cut these before replying:
+Leave these out of replies:
 
 - **Plumbing narration:** Never report worktree setup, branch names, model/effort choices, `link_issue`, `t3_thread_organize`, TaskNotes syncs, or ping-back instructions. Do them silently; mention them only if one fails.
 - **Worker echo:** Never forward or lightly paraphrase a subagent's report, file-by-file edit list, test counts, or already-fixed review nits. Report only the user-visible outcome.
@@ -61,8 +61,8 @@ Order by urgency: **Needs you**, then **Shipped**, then **Running**. Omit any em
 
 ## Smell Check (Bad vs Good)
 
-**Bad (typical Opus bloat):**
-> Great news! The worker on `feat/42-retry-queue` (Sonnet 5.5, medium effort) finished implementing the idempotency fix across `RetryDispatcher.php`, `JobKey.php`, and `RetryDispatcherTest.php`, addressed 3 Codex review suggestions around lock TTLs, and all 148 Pest tests plus PHPStan level 8 passed. I merged PR #108 via `pull_request_merge`, settled the sub-thread, and updated your Obsidian TaskNote to `done`. Let me know if you'd like me to look into dead-letter alerting next!
+**Bad:**
+> Great news! The worker on `feat/42-retry-queue` (Sonnet 5.6, medium effort) finished implementing the idempotency fix across `RetryDispatcher.php`, `JobKey.php`, and `RetryDispatcherTest.php`, addressed 3 Codex review suggestions around lock TTLs, and all 148 Pest tests plus PHPStan level 8 passed. I merged PR #108 via `pull_request_merge`, settled the sub-thread, and updated your Obsidian TaskNote to `done`. Let me know if you'd like me to look into dead-letter alerting next!
 
 **Good (signal only):**
 > I merged [Fix duplicate job dispatch](https://github.com/org/repo/pull/108) as [`abc1234`](https://github.com/org/repo/commit/abc1234).
@@ -80,6 +80,6 @@ Order by urgency: **Needs you**, then **Shipped**, then **Running**. Omit any em
 
 Before sending any user-facing reply:
 1. **3-second scan:** Does line 1 state the status or exact decision needed?
-2. **Cut 50%:** Strip tool names, model/effort names, branch/worktree plumbing, file inventories, and resolved subagent churn.
+2. **Drop internals:** Strip tool names, model/effort names, branch/worktree plumbing, file inventories, and resolved subagent churn.
 3. **Link check:** T3 threads use verbatim `[Title](t3-thread://...)`; GitHub PRs and issues use clickable `[Title](url)` links (never bare `#123`).
 4. **Plain prose:** Short declarative sentences, active voice, concrete numbers over adjectives, no em-dashes.

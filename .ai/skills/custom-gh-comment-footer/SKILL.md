@@ -13,10 +13,10 @@ End every GitHub comment you post on your own with this line:
 ```
 
 - `{tool}`: the agent that ran (`Claude Code`, `Codex`, `Antigravity`, or `T3 Code`).
-- `{model}`: the model ID you are running as, from your own system context, without a context-size suffix (`claude-opus-5-5`, not `claude-opus-5-5[1m]`).
+- `{model}`: the model ID you are running as, from your own system context, without a context-size suffix (`claude-opus-5-6`, not `claude-opus-5-6[1m]`).
 - `{datetime}`: Singapore time from `TZ=Asia/Singapore date '+%Y-%m-%d %H:%M +08 (SGT)'`, taken just before posting.
 
-Example: `<sub>Posted by Claude Code (claude-opus-5-5) at 2026-09-24 14:05 +08 (SGT)</sub>`
+Example: `<sub>Posted by Claude Code (claude-opus-5-6) at 2026-09-24 14:05 +08 (SGT)</sub>`
 
 Skip it on replies to a person (review-comment replies, answers in a thread). Those read as the user's own voice.
 

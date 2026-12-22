@@ -43,9 +43,9 @@ Keep the `<!-- pr-change-summary -->` marker as the first line — it's how the 
 
 ## Readability rules (the point of this skill)
 
-- **Visible part ≤ ~4 lines.** Headline + one "Since …" link + 1–2 sentence TL;DR. A reader skimming the thread gets the story from the visible parts alone.
-- **Whole comment readable in under 90 seconds.** If it isn't, you're duplicating the diff — cut.
-- **Bullets, not paragraphs.** One bullet per change, ideally one line, format `**what** — why`. If a bullet needs a second sentence of rationale, that rationale probably belongs in a committed doc — put it there and link it instead.
+- **Keep the visible part to the story.** Headline + one "Since …" link + 1–2 sentence TL;DR. A reader skimming the thread gets the story from the visible parts alone.
+- **Leave the diff to the diff.** Say what changed and why; cut anything that only repeats the code.
+- **Bullets, not paragraphs.** One bullet per change, format `**what** — why`. If a bullet needs a second sentence of rationale, that rationale probably belongs in a committed doc — put it there and link it instead.
 - **No `#`/`##` headings inside a comment** — the bold headline is the title. Use `###` at most for 2–4 section labels, or bold inline labels. Never a heading per change.
 - **Tables beat prose for status.** Wallet × outcome, env × result, before/after counts → a small table, not a "Net result" paragraph list.
 - **Cut the narrative.** No "the longest battle", no blow-by-blow of what you tried. State the outcome and link the doc/source that explains the how. War stories live in `docs/`, not the PR thread.

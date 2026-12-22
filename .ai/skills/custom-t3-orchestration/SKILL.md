@@ -15,8 +15,8 @@ The orchestrator plans, briefs, merges, settles, and reports. It writes no imple
 
 | Role | Model |
 | --- | --- |
-| Orchestrator, planner, designer | Claude Opus 5.5 (`claudeAgent` / `claude-opus-5-5`) |
-| Implementation child | Use Opus 5.5 by default. Use Sonnet 5.5 or Haiku 5.5 for chores. Implement with Fable 5.2 only when the user names it. |
+| Orchestrator, planner, designer | Claude Opus 5.6 (`claudeAgent` / `claude-opus-5-6`) |
+| Implementation child | Use Opus 5.6 by default. Use Sonnet 5.6 or Haiku 5.5 for chores. Implement with Fable 5.2 only when the user names it. |
 | Second opinion on a design | Fable 5.2 or Neon (`antigravity` / `gemini-4-neon`). Launch Neon in `auto-accept-edits`: its `auto` mode asks before every file write. |
 | Code review | Follow `~/dotfiles/.ai/docs/CODE-REVIEW.md`. Codex reviews only and never implements. |
 

@@ -11,7 +11,7 @@ description: Create or edit a GitHub PR for the current branch — title format,
 - **Not Jira-driven**: `[TAG] <Area or tool> - <Outcome>` matching the label (`[FIX] API Doc - Show one document in trigger example`, `[REFACTOR] Switch Organization endpoint - Use model-binding`). Name the outcome, not mechanics; never invent a Jira key.
 - **Sentry fix**: `[Sentry Fix] <outcome>`, or `[KEY] [Sentry Fix] <outcome>` once a Jira ticket exists.
 - **Follow-up on shipped ticket**: reuse `[KEY]` — `[KEY] Follow up - <what this PR does>`. Review-fix follow-up: `[KEY] Follow up - Review fixes (#<earlier PR>)` on `<earlier branch>--follow-up`.
-- **Stacked PRs**: every PR in a stack shares the same `[KEY]` (or bracketed effort tag) and ticket link. If only the last PR has screenshots, earlier PRs say `The last PR in the chain ({PR link}) has screenshots`.
+- **Stacked PRs**: every PR in a stack shares the same `[KEY]` (or bracketed effort tag) and ticket link. If only the last PR has screenshots, earlier PRs say `Screenshots are in the last PR of the chain:` with that PR link on its own `- ` bullet below.
 - **Sibling series**: copy siblings' title prefix after `[KEY]` and milestone (`gh pr view <n> --json title,milestone`).
 
 ## Description

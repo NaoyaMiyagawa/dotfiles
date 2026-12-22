@@ -21,7 +21,7 @@ Prereq: `gh auth status` passes. Repo = current directory.
    Show number, title, `assessed`, `human_comments`. Skip `assessed` PRs unless `reassess` was passed (one-line skip note), unless title versions moved (stale) or a CI-ruled Medium now has finished CI on the same commit. Non-interactive: print list and stop. For merge conflicts, ask before posting `@dependabot recreate` (unless processing the queue), then assess after Dependabot pushes.
 2. **Assess.** Use the [scripted path](#scripted-path) whenever `collect-evidence-for-dependency-pr.sh` reports `"supported": true` (one `composer.lock`, `pnpm-lock.yaml`, or `package-lock.json` in the diff). Otherwise read [references/manual-assessment.md](references/manual-assessment.md) and fill `templates/single.md` or `templates/group.md` by hand.
 3. **Post.** Write the body to a scratch file, read it before posting, then `gh pr comment <n> --body-file <file>`. On `reassess`, PATCH the existing `<!-- dependabot-assessment -->` comment (`gh api --paginate "repos/{owner}/{repo}/issues/<n>/comments"` → `gh api -X PATCH /repos/{owner}/{repo}/issues/comments/<id> -F body=@<file>`). One assessment per PR, always.
-4. **Report.** One line per PR in chat: number, risk badge, recommendation, comment URL (or skip reason).
+4. **Report.** One line per PR in chat: clickable title link, risk badge, recommendation, comment URL (or skip reason).
 
 Work PRs sequentially by default. The orchestrator reads every comment body before posting.
 

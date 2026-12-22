@@ -15,7 +15,7 @@ Maintain a live overview of tracked engineering work in the personal Obsidian va
 Skip TaskNotes entirely if `$OBSIDIAN_VAULT` is unset (no Obsidian vault on this machine) and no Obsidian MCP connector is exposed.
 
 1. **Primary:** Use the official **Obsidian Connectors** MCP tools when available in the current session.
-2. **Fallback (when sandboxed without Obsidian MCP):** Delegate a lightweight `claudeAgent` (`claude-haiku-5-5` or `claude-sonnet-5-5`) task to read and write files directly under `$OBSIDIAN_VAULT/tasks/items/`. Resolve `$OBSIDIAN_VAULT` once (`echo "${OBSIDIAN_VAULT:?set OBSIDIAN_VAULT in your shell env}"`).
+2. **Fallback (when sandboxed without Obsidian MCP):** Delegate a lightweight `claudeAgent` (`claude-haiku-5-5` or `claude-sonnet-5-6`) task to read and write files directly under `$OBSIDIAN_VAULT/tasks/items/`. Resolve `$OBSIDIAN_VAULT` once (`echo "${OBSIDIAN_VAULT:?set OBSIDIAN_VAULT in your shell env}"`).
 
 ## File and Naming Convention
 

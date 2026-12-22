@@ -31,7 +31,7 @@ Lead with a one-line verdict: whether anything is required **before** deploy. Th
 - **Checked, nothing needed:** one short line per surface that came back clean, so the reader can see it was checked.
 - **Tell customers/CS:** externally visible behaviour changes, such as API shape, rejected requests, or UI rules.
 
-Cite PR numbers. Keep the whole report short enough to read in one pass.
+Cite each PR as a clickable title link. Keep the whole report short enough to read in one pass.
 
 ## Rules
 

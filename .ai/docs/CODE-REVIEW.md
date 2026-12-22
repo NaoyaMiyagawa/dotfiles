@@ -7,7 +7,7 @@ One source for reviewer choice. Other files point here; don't copy the table.
 | Reviewer | Use it for | Cost |
 |---|---|---|
 | Claude author read | The session that wrote the change reads its own diff. | None extra. |
-| Claude fresh review | Requirements, design and cross-module impact, read without the author's context. One Claude Opus 5.5 subagent at medium effort, given the ticket or PR description (the intent), the diff, and read access to the repo, but not the author session's conversation. | Claude is the largest plan, so this is the default second opinion. |
+| Claude fresh review | Requirements, design and cross-module impact, read without the author's context. One Claude Opus 5.6 subagent at medium effort, given the ticket or PR description (the intent), the diff, and read access to the repo, but not the author session's conversation. | Claude is the largest plan, so this is the default second opinion. |
 | Codex | Bug hunting and deep tracing. `gpt-6.2-sol`, invoked per `CODEX.md`. | ChatGPT Plus, one weekly window. A review costs about 0.7% of it at `medium` or `high` (measured 2026-12: 34 runs at medium, 9 at high). The scarce one. |
 | Gemini | Wording and intent of docs and specs only. Never business logic or cross-module impact. | Small plan, no measured record here. |
 
