@@ -79,7 +79,8 @@ makes them worse.
 
 Severity first, category second. Omit empty severities and categories. Number findings once
 across the whole list (1, 2, 3, …) so the user can follow up with "explain #3" or "post #2".
-Posting goes through `difit-review` or `custom-gh-address-comments`, only when asked.
+Post only when asked: add the chosen findings with `crit comment`, show `crit push --dry-run`,
+then run `crit push` to post them as one PR review (`crit:crit-cli` skill).
 
 - **Blocking** — breaks behavior, loses or exposes data, or fails in production.
 - **Should fix** — wrong in an edge case, missing test for new logic, or a reuse that avoids a real divergence.

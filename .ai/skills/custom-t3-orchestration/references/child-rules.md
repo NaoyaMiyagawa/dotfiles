@@ -33,4 +33,4 @@ End your report with:
 - unfixed notes, one line each
 - `Lessons`: each non-obvious fact that would have saved you time (a gotcha, an unwritten rule, a decision and its reason), one line each with its evidence, or `none`
 
-Format every PR, issue, and commit reference as a clickable markdown link. Re-read this file and the repo rules file before every report.
+Format every PR, issue, and commit reference as a clickable markdown link. Re-read this file if your context was compacted since you last read it.

@@ -17,8 +17,8 @@ The orchestrator plans, briefs, merges, settles, and reports. It writes no imple
 | --- | --- |
 | Orchestrator, planner, designer | Claude Opus 5.6 (`claudeAgent` / `claude-opus-5-6`) |
 | Implementation child | Use Opus 5.6 by default. Use Sonnet 5.6 or Haiku 5.5 for chores. Implement with Fable 5.2 only when the user names it. |
-| Second opinion on a design | Fable 5.2 or Neon (`antigravity` / `gemini-4-neon`). Launch Neon in `auto-accept-edits`: its `auto` mode asks before every file write. |
-| Code review | Follow `~/dotfiles/.ai/docs/CODE-REVIEW.md`. Codex reviews only and never implements. |
+| Second opinion on a design | Fable 5.2, Codex (per `~/dotfiles/.ai/docs/CODEX.md`), or Neon (`antigravity` / `gemini-4-neon`). Launch Neon in `auto-accept-edits`: its `auto` mode asks before every file write. |
+| Code review | Follow `~/dotfiles/.ai/docs/CODE-REVIEW.md`. Codex never implements. |
 
 ## Starting a child
 
@@ -70,7 +70,7 @@ Children never merge, even when the user approves in the child thread.
 
 ## Replies
 
-Read [references/opus-communication.md](references/opus-communication.md) before writing the first user-facing message. Open every merge reply with "I merged <PR title link> as <short commit link>". Follow it with **Changes**, the suite table with per-step times, **Building now**, and **Waiting on you**. Put any approval question in its own final paragraph.
+Read [references/opus-communication.md](references/opus-communication.md) before writing the first user-facing message. Open every merge reply with "I merged <PR title link> as <short commit link>". Follow it with **Changes**, the suite table with per-step times, **Building now**, and **Waiting on you**. A merge reply ends with any approval question in its own final paragraph; a message that only asks for decisions puts them first.
 
 ## New repo or app
 

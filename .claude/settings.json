@@ -316,6 +316,7 @@
     ],
     "defaultMode": "auto",
     "deny": [
+      "Agent(codex:codex-rescue)",
       "Bash(*.aws/credentials*)",
       "Bash(*.codex/auth.json*)",
       "Bash(*.ssh/id_*)",

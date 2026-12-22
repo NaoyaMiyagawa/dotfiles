@@ -4,7 +4,7 @@ Local rules for running Codex. They win over the `codex` skill where the two
 disagree. The skill is third-party (`dzhng/skills`) and `npx skills update -g`
 overwrites it, so local rules live here, not in the skill.
 
-- Use for code and PR reviews only when `CODE-REVIEW.md` (same folder) routes the diff to Codex. That overrides the skill's "proactively review every substantive change". Keep general delegation on Claude Sonnet/Haiku.
+- Use for code and PR reviews only when `CODE-REVIEW.md` (same folder) routes the diff to Codex. That overrides the skill's "proactively review every substantive change". Outside reviews, use it only to explore ideas or get a second perspective on a design ("Deep reasoning" row). Keep general delegation on Claude Sonnet/Haiku.
 - Pin model and effort per the table below; the skill says to leave both at their defaults.
 - Done = process exited and the `-o` file is non-empty.
 

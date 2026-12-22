@@ -9,7 +9,7 @@
 
 Keep design/architecture calls, context-dependent debugging, nuanced logic, small or medium edits cheaper to do than brief, and final verification **in-session**. Delegate isolated noisy or parallelizable work to cheaper subagents, and never ship a worker's result unread.
 
-**Codex (reviews only):** Follow `~/dotfiles/.ai/docs/CODE-REVIEW.md` before any review and `~/dotfiles/.ai/docs/CODEX.md` before the first Codex run of a session; treat an empty `-o` file as a usage-limit error. Never use Codex for exploration, triage, or unasked implementation.
+**Codex (mainly reviews):** Follow `~/dotfiles/.ai/docs/CODE-REVIEW.md` before any review and `~/dotfiles/.ai/docs/CODEX.md` before the first Codex run of a session; treat an empty `-o` file as a usage-limit error. It can also explore ideas or give a second perspective on a design (read-only, "Deep reasoning" row in `CODEX.md`). Never use it for codebase searches, triage, or unasked implementation.
 
 **Claude workers (Sonnet default; at most two in parallel; delegate only when a large read/run returns a small result):**
 - `verifier` (Sonnet, read/run-only): noisy test, build, or static-analysis verification; run quiet checks inline.

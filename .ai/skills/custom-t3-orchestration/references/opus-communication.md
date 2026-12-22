@@ -17,7 +17,7 @@ Leave these out of replies:
 
 - **Plumbing narration:** Never report worktree setup, branch names, model/effort choices, `link_issue`, `t3_thread_organize`, TaskNotes syncs, or ping-back instructions. Do them silently; mention them only if one fails.
 - **Worker echo:** Never forward or lightly paraphrase a subagent's report, file-by-file edit list, test counts, or already-fixed review nits. Report only the user-visible outcome.
-- **Buried lede:** Never open with context, exploration history, or "what I did" before the status or question. Put the verdict or ask on line 1, with brief context below only if it affects a decision.
+- **Buried lede:** Never open with context, exploration history, or "what I did" before the status or question. Put the verdict or ask on line 1 (a merge reply opens with the merge and ends with the ask), with brief context below only if it affects a decision.
 - **Preambles and closers:** Cut "Here is an update on...", "I have launched...", "Everything looks solid.", and "Let me know if you want any changes!". Start directly with the fact or ask.
 - **Open-ended asks:** Never ask "How would you like to proceed?" or write multi-paragraph trade-offs without taking a stance. Give concrete lettered options, mark one `(Recommended)`, and format the ask for a one-word reply (`A`, `yes`, `1A, 2B`).
 - **Empty sections:** Never print `Blockers: none`, `Things to know: none`, or `Questions: none`. Delete empty buckets.
