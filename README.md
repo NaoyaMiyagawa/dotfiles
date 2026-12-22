@@ -50,7 +50,7 @@ This repo is public. Keep employer names, work emails, and secrets in untracked 
 | --- | --- |
 | `.git/private-terms.txt` | Optional local blocklist (one term per line) checked by `.githooks/pre-commit` to block accidental leaks |
 | `.config/git/conf.d/work.conf` | Work `[user]` identity, included automatically for repos under `~/dev/work/` |
-| `.config/zsh/secrets.local.zsh` | CLI tokens needed by both humans and agent CLIs (e.g., Jira, Sentry) |
+| `.config/zsh/secrets.local.zsh` | CLI tokens needed by both humans and agent CLIs (e.g., Jira, Sentry); the Jira token is not exported, only `bin/jira` passes it on |
 | `.config/zsh/secrets.human.local.zsh` | Optional human-only secrets (never sourced in agent shells, denied in Claude `settings.json`) |
 | `.claude/settings.local.json` | Machine- or work-specific Claude Code overrides |
 | `.claude/scheduled-tasks/*/local.md` | Private repo/org lists referenced by tracked scheduled task skills |

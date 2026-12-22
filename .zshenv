@@ -70,5 +70,8 @@ source "$DOTFILES_PATH/.config/zsh/env.zsh"
 if _dotfiles_is_human && [[ -f "$DOTFILES_PATH/.config/zsh/secrets.human.local.zsh" ]]; then
     source "$DOTFILES_PATH/.config/zsh/secrets.human.local.zsh"
 fi
+# Keep the Jira token out of child processes (package installs, build scripts).
+# bin/jira passes it to the real CLI only.
+(( ${+JIRA_API_TOKEN} )) && typeset -g +x JIRA_API_TOKEN
 
 [[ -f "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"

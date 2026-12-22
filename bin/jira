@@ -1,0 +1,17 @@
+#!/bin/zsh
+#
+# Runs the Homebrew jira CLI with JIRA_API_TOKEN in its environment.
+#
+# .zshenv loads the token but does not export it, so other commands (package
+# installs, build scripts) never inherit it. This wrapper sits before Homebrew
+# in PATH and hands the token to the jira CLI alone.
+#
+# Flow:
+#   1. zsh sources .zshenv before this script, which sets the unexported token.
+#   2. Replace this process with the real CLI, with the token in its environment.
+#
+# The exit code is the jira CLI's own. No result separator is printed, so the
+# CLI's output stays parseable.
+
+# 2. Run the real CLI with the token (step 1 already happened at startup).
+JIRA_API_TOKEN="${JIRA_API_TOKEN:-}" exec "${HOMEBREW_PREFIX:-/opt/homebrew}/bin/jira" "$@"
