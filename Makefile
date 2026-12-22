@@ -62,6 +62,7 @@ test: ## Verify shell/JSON syntax, login/agent shell invariants, and Claude hook
 		[[ "$$EDITOR" == "true" && "$$PAGER" == "cat" ]] || { echo "FAIL: EDITOR=$$EDITOR PAGER=$$PAGER" >&2; exit 1; }; \
 		n=$$(alias | grep -vE "^(run-help|which-command)=" | wc -l | tr -d " "); \
 		[[ "$$n" == "0" ]] || { echo "FAIL: custom aliases=$$n" >&2; exit 1; }'
+	@JIRA_API_TOKEN=dummy zsh -c '! printenv JIRA_API_TOKEN >/dev/null' || { echo "FAIL: JIRA_API_TOKEN is exported to child processes" >&2; exit 1; }
 	@echo '==> Checking cached interactive init helper...'
 	@tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; \
 		XDG_CACHE_HOME="$$tmp" DOTPATH="$(DOTPATH)" zsh -f -i -c ' \
