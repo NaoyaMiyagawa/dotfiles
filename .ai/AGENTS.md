@@ -3,6 +3,7 @@
 ## Planning & Branching
 
 - Prefer plan mode for multi-step or architectural work (including verification passes). If an approach stops working, stop and re-plan rather than pushing through.
+- Before long-running multi-step work: settle the open decisions with the user (`mattpocock-skills:grilling`), write the plan to a file, and open it for their comments with `crit <plan-file>` (`crit:crit`). Start once they approve.
 - For a new branch, run `git fetch --all` first, then branch from `origin/develop` (or `origin/main` if `origin/develop` does not exist).
 - Read `~/dotfiles/.ai/docs/CODE-REVIEW.md` before any code review pass to pick the right reviewer (`Codex`, fresh `Claude`, self-review, or none); read `~/dotfiles/.ai/docs/CODEX.md` before running Codex.
 
@@ -27,7 +28,7 @@ Invoke these explicitly before starting; don't rely on automatic triggering:
 - **Others' PRs are read-only**: When reviewing someone else's PR, report findings in chat; don't comment, edit, commit, or push to its branch unless explicitly asked.
 - **Start local services for checks**: When a check needs a stopped local service (DB, search, queue), start it and run the check.
 - **Clean up your own mess**: Delete temp files, scratch dirs, test output, and worktrees you created in this session without asking. Ask only before deleting something you did not create.
-- **Separate pre-existing from introduced**: Distinguish defects you introduced from pre-existing ones. Scope code, style, and theme changes strictly to the component or area requested. Don't fold drive-by fixes, unrelated renames, whole-file reformatting, or dropped comments into the branch; park deferred work in a GitHub issue or wiki note, not chat. Split larger work into sequenced PRs.
+- **Separate pre-existing from introduced**: Distinguish defects you introduced from pre-existing ones. Scope code, style, and theme changes strictly to the component or area requested. Don't fold drive-by fixes, unrelated renames, whole-file reformatting, or dropped comments into the branch; park deferred work in a GitHub issue or wiki note, not chat. Keep each PR to one semantic change so it reviews easily; split larger work into the fewest sequenced PRs that honour that.
 - **Keep reviewed PRs in scope**: Put non-blocking review feedback and small fixes on the approved PR; put only new scope in a later PR in the stack.
 - **Newest model in a series**: For any AI provider, use only the newest version in a series; don't name older versions in docs or configs.
 - **GitHub links**: In GitHub comments, issues, and PR bodies, put each issue/PR link on its own `- ` bullet so GitHub expands its title (never inline). In chat, never write a bare PR/issue number: use a clickable title link, one per sub-bullet under its group. Link commits by short hash, never a bare hash or full URL.

@@ -5,7 +5,7 @@ description: Laravel/Pest testing conventions (TDD, structure, fixtures, control
 
 Write tests test-first in the project's Pest shape. Hold the core structural rules below in mind while writing; formatting, assertion, factory, and dataset style details live in [references/checklist.md](references/checklist.md) and are enforced by the review gate.
 
-Run tests per `custom-php-sail` (`~/dotfiles/.ai/skills/custom-php-sail/SKILL.md`) — Sail only, minimal containers, no `--parallel` locally.
+Run tests per `custom-php-sail` (`~/dotfiles/.ai/skills/custom-php-sail/SKILL.md`): pure unit tests on host PHP, DB and feature tests in Sail with minimal containers, no `--parallel` locally.
 
 ## Workflow (t_wada TDD)
 
