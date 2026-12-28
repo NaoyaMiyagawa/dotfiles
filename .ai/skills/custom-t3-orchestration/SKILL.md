@@ -32,6 +32,8 @@ Children report by `t3_thread_send` to the orchestrator thread id given in the b
 
 Mode trap: a thread cannot message, settle, or start a thread in a broader runtime mode than its own. An Auto orchestrator cannot settle a full-access child. A full-access orchestrator cannot receive messages from Auto children. Keep the orchestrator and all children in the same runtime mode. When the user switches the orchestrator's mode, they may need to settle children started before the switch.
 
+Keep at most three children running on this machine, all projects together, because their builds and tests share its memory. Before each start, count the threads with `createdBy: agent` in `t3_thread_list` (`allProjects: true`, `statuses: ["preparing", "queued", "starting", "running"]`). At three, queue the issue and start it when a child finishes. Children that wait on the user do not count.
+
 Before starting a child, check whether any running child edits the same files. If one does, queue the new issue until that child's PR merges. Serialize shared machine resources (an e2e suite or a device) with a FIFO lock script. Never use a `pgrep` wait loop.
 
 ## Briefs
