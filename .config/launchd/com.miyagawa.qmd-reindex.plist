@@ -4,7 +4,9 @@
 <dict>
     <!-- Keeps the qmd search index current with the Obsidian vault, whoever
          wrote to it (agents, scheduled tasks, edits in the Obsidian app).
-         An idle run costs about 1s; embedding changed notes loads a ~2GB model.
+         An idle run costs about 1s; embedding changed notes loads a ~2GB model,
+         so that part runs at most once an hour. Keyword search stays 10 minutes
+         fresh, semantic search up to an hour. Run `qmd embed` to refresh it now.
          Install: symlink into ~/Library/LaunchAgents/ then
            launchctl bootstrap gui/$(id -u) <that symlink>
          Remove: launchctl bootout gui/$(id -u)/com.miyagawa.qmd-reindex
@@ -22,7 +24,10 @@
         <string>/tmp/qmd-reindex.lock</string>
         <string>/bin/sh</string>
         <string>-c</string>
-        <string>qmd update &amp;&amp; qmd embed</string>
+        <string>qmd update || exit
+if [ -z "$(find /tmp/qmd-embed.stamp -mmin -60 2&gt;/dev/null)" ]; then
+  qmd embed &amp;&amp; touch /tmp/qmd-embed.stamp
+fi</string>
     </array>
 
     <key>EnvironmentVariables</key>
