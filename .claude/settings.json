@@ -11,6 +11,7 @@
       "Force-pushing (git push --force or -f) to any branch; --force-with-lease on the user's own feature branch is fine"
     ]
   },
+  "cleanupPeriodDays": 200,
   "effortLevel": "medium",
   "enabledPlugins": {
     "codex@openai-codex": true,
